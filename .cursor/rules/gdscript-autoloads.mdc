@@ -1,0 +1,17 @@
+---
+description: Autoload scripts extend Node, never RefCounted
+globs: "**/*.gd"
+alwaysApply: true
+---
+
+# Autoloads are Nodes
+
+Autoload scripts **must** `extends Node` (or a Node subclass).
+
+- **Never** `extends RefCounted` on an autoload.
+- A GDScript with **no** `extends` line defaults to `RefCounted` — that is wrong for autoloads. Always write `extends Node` explicitly.
+- **Do not** add `class_name` on a script that is registered only as an autoload with the same name.
+
+`RefCounted` is for non-autoload types (tokens, task handles, factories, `IService`).
+
+See `garabage/architecture/coding-practices.md`.
