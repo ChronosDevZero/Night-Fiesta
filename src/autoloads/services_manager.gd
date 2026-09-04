@@ -5,6 +5,7 @@ var _services: Dictionary = {}
 
 func _ready() -> void:
 	register(BackgroundTaskService.new())
+	register(DataService.new())
 
 
 func register(service: IService) -> void:
