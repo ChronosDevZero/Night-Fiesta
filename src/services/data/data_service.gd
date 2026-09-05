@@ -129,20 +129,25 @@ func load_data(
 
 
 func save() -> void:
-	var error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	if error != OK:
+	var make_dir_error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	if make_dir_error != OK:
 		push_error("failed create path reason: %s", DirAccess.get_open_error())
 		return
 	
 	for save_data: SaveData in _entries.values():
 		if is_instance_valid(save_data._owner):
 			save_data.set_data()
-		
-	DirAccess.open()
 	
+	var content := JSON.stringify({"format" : 1, "entries" : _entries})
 	
+	var temp_file := FileAccess.open(SAVE_TEMP_PATH, FileAccess.WRITE)
+	if not temp_file.store_string(content):
+		push_error("failed to write %s", SAVE_TEMP_PATH)
+	temp_file.close()
 	
+	#this should overwrite the save_file if it existe
+	var save_rename_error := FileAccess.remove_extended_attribute(SAVE_TEMP_PATH, SAVE_PATH)
+	if save_rename_error != OK:
+		push_error("failed to rename %s to %s", [SAVE_TEMP_PATH, SAVE_PATH])
 	
-	
-	
-	
+	return
