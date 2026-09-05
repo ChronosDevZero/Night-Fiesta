@@ -11,3 +11,9 @@ enum BackgroundTaskState {
 	CANCELLED,
 	FAILED,
 }
+
+enum TransitionId {
+	NONE,
+	FADE_TO_BLACK,
+	FADE_FROM_BLACK,
+}
