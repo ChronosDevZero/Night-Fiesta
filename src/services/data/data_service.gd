@@ -6,7 +6,7 @@ const SAVE_PATH = "user://saves/save.json"
 const SAVE_TEMP_PATH = "user://saves/save.json.temp"
 const FILE_FORMAT: int = 1
 
-var _factry := SaveDataFactory.new()
+var _factory := SaveDataFactory.new()
 var _entries: Dictionary = {}
 
 func _init() -> void:
@@ -18,19 +18,43 @@ func get_service_type() -> Enums.ServiceType:
 
 
 func _load_file_into_entries() -> void:
-	var data: Dictionary = _json_to_dict(SAVE_PATH)
-	if data.get("format") == null || data.get("format") != FILE_FORMAT:
+	var json_data: Dictionary = _json_to_dict(SAVE_PATH)
+	if json_data.get("format") == null || json_data.get("format") != FILE_FORMAT:
 		push_error("this file format is not intended")
 		return
 	
-	var entries := data.get("entries")
+	var entries = json_data.get("entries")
 	if entries == null || typeof(entries) != TYPE_DICTIONARY:
 		push_error("the file %s is not well formated", SAVE_PATH)
 		return
+	
+	# made a new var with the right type so i can call method or should i just call the fonction on entries ????
 	var dict_entries := entries as Dictionary
-	for (key, value) in dict_entries:
-		if typeof(entrie_value) != TYPE_DICTIONARY:
-			push_error()
+	
+	# now we check every entrie and make sure i's well formated before updateing the _entries
+	for save_id in dict_entries.keys():
+		var entrie = dict_entries.get(save_id)
+		#check type of entries value
+		if typeof(entrie) != TYPE_DICTIONARY:
+			push_error("the value of %s sould be a dict", save_id)
+			continue
+		
+		var save_type = entrie.get("save_type")
+		var version = entrie.get("version")
+		var data = entrie.get("data")
+		#check type inside entries value
+		if (
+		typeof(save_type) != TYPE_STRING ||
+		typeof(version) != TYPE_INT ||
+		typeof(data) != TYPE_DICTIONARY):
+			push_error("the value of %s sould be a dict(type: String, version: Int, data: dict)", save_id)
+			continue
+		
+		var save_data := _factory.creat_from_file(save_type, save_id, version, data)
+		if save_data == null:
+			continue
+		else:
+			_entries[save_id] = save_data
 
 #added this helper for clarity
 func _json_to_dict(path: String) -> Dictionary:
@@ -77,9 +101,48 @@ func load_data(
 		push_error("save_type and save_id field must not be empty")
 		return
 	
-	if not _factry.has_type(save_type):
+	if not _factory.has_type(save_type):
 		push_error("save_type must be registered first")
+	
+	if _entries.has(save_id):
+		# hit
+		var blob: SaveData = _entries.get(save_id)
+		if save_type != blob._save_type:
+			push_error("save_type missmatch")
+			_entries[save_id] = _factory.create(save_type, save_id, version) 
+	else:
+		#miss
+		var blob: SaveData = _factory.create(save_type, save_id, version)
+		if blob == null:
+			push_error("faild to create save data")
+			return
+		else:
+			_entries[save_id] = blob
+	
+	var save_data: SaveData = _entries[save_id]
+	if not is_same(save_data, p_owner):
+		push_error("data belong to another owner")
+		return
+	
+	save_data._owner = p_owner
+	save_data.copy_data()
 
 
 func save() -> void:
-	pass
+	var error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	if error != OK:
+		push_error("failed create path reason: %s", DirAccess.get_open_error())
+		return
+	
+	for save_data: SaveData in _entries.values():
+		if is_instance_valid(save_data._owner):
+			save_data.set_data()
+		
+	DirAccess.open()
+	
+	
+	
+	
+	
+	
+	
