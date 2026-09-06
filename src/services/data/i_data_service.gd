@@ -1,11 +1,11 @@
-extends IService
 class_name IDataService
+extends IService
 
 func load_data (
-	p_owner: Variant,
-	save_type: String,
-	save_id: String,
-	version: int
+	_p_owner: Variant,
+	_save_type: String,
+	_save_id: String,
+	_version: int
 ) -> void:
 	push_error("IDataService.load_data must be overridden")
 	return

@@ -4,7 +4,7 @@ class_name SaveData
 var _save_type: String
 var _save_id: String
 var _version: int
-var _data :Dictionary = {}
+var _data :Dictionary
 var _owner: Variant
 
 
@@ -16,6 +16,8 @@ func _init(
 	_save_type = p_save_type
 	_save_id = p_save_id
 	_version = p_version
+	_data = {}
+	_owner = null
 
 
 func set_data() -> void:

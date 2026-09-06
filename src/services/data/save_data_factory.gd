@@ -19,8 +19,7 @@ func create(save_type: String, save_id: String, version: int) -> SaveData:
 		push_error("save_type must be register first")
 		return null
 	else:
-		#_on_save.get(save_type).new() as SaveData
-		return SaveData.new(save_type, save_id, version)
+		return _on_save.get(save_type).new(save_type, save_id, version) as SaveData
 
 func create_from_file(
 	save_type: String, 
@@ -30,10 +29,10 @@ func create_from_file(
 ) -> SaveData:
 	#this already manage the not has_type case
 	var saved_data: SaveData = create(save_type, save_id, version)
-	if saved_data != null:
-		saved_data._data = data #why not savec_data.set_data() here ?
-	else:
+	if saved_data == null:
 		return null
+	
+	saved_data._data = data
 	return saved_data
 
 func has_type(save_type: String) -> bool:
