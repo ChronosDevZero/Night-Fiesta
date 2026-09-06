@@ -1,7 +1,7 @@
 extends RefCounted
 class_name SaveData
 
-var _save_type: String
+var _save_type: Enums.DataType
 var _save_id: String
 var _version: int
 var _data :Dictionary
@@ -9,7 +9,7 @@ var _owner: Variant
 
 
 func _init(
-	p_save_type: String, 
+	p_save_type: Enums.DataType, 
 	p_save_id: String, 
 	p_version: int
 ) -> void:

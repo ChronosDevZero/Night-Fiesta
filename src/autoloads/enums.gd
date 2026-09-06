@@ -12,3 +12,9 @@ enum BackgroundTaskState {
 	CANCELLED,
 	FAILED,
 }
+
+enum DataType {
+	#these are exemple for test
+	GAME_STATE,
+	CLIENT,
+}

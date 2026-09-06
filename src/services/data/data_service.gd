@@ -7,7 +7,8 @@ const SAVE_TEMP_PATH = "user://saves/save.json.temp"
 const FILE_FORMAT: int = 1
 
 var _factory := SaveDataFactory.new()
-var _entries: Dictionary = {}
+#this dict map save_id to it's save data
+var _entries: Dictionary[String, SaveData] = {}
 
 func _init() -> void:
 	_load_file_into_entries()
@@ -24,7 +25,7 @@ func _load_file_into_entries() -> void:
 		return
 	
 	var entries = json_data.get("entries")
-	if entries == null || typeof(entries) != TYPE_DICTIONARY:
+	if entries == null || entries is not Dictionary:
 		push_error("the file %s is not well formated" % SAVE_PATH)
 		return
 	
@@ -47,7 +48,8 @@ func _load_file_into_entries() -> void:
 			push_error("the value of \"%s\" sould be typed dict(type: String, version: Int, data: dict)" % save_id)
 			continue
 		
-		var save_data := _factory.create_from_file(type, save_id, version, data)
+		#could pass Enums.DataType[str_value.to_upper()] to a separate func 
+		var save_data := _factory.create_from_file(Enums.DataType[type.to_upper()], save_id, version, data)
 		if save_data == null:
 			continue
 		else:
@@ -78,7 +80,7 @@ func _json_to_dict(path: String) -> Dictionary:
 		return {}
 	var parsed_data = json.data
 	#check type
-	if typeof(parsed_data) != TYPE_DICTIONARY:
+	if parsed_data is not Dictionary:
 		push_error("parse to dictionary failed file: %s" % path)
 		return {}
 	
@@ -86,7 +88,7 @@ func _json_to_dict(path: String) -> Dictionary:
 
 func load_data(
 	p_owner: Variant,
-	save_type: String,
+	save_type: Enums.DataType,
 	save_id: String,
 	version: int
 ) -> void:
@@ -131,11 +133,25 @@ func save() -> void:
 		push_error("failed create path")
 		return
 	
-	for save_data: SaveData in _entries.values():
-		if is_instance_valid(save_data._owner):
-			save_data.set_data()
+	var json_formated_entrie: Dictionary
 	
-	var content := JSON.stringify({"format" : 1, "entries" : _entries})
+	for save_id in _entries.keys():
+		var current_save_data: SaveData = _entries.get(save_id)
+		if current_save_data._owner is Object && is_instance_valid(current_save_data._owner):
+			current_save_data.set_data()
+		
+		var test = Enums.DataType.keys()
+		var test2 = current_save_data.get("save_type")
+		var test3 = test[test2]
+		json_formated_entrie[save_id] = {
+			#this cast an enum to a string eponym
+			"type": Enums.DataType.keys()[current_save_data.get("save_type")].to_lower(),
+			"version": current_save_data.get("version"),
+			#this dict should have been serialized by set_data
+			"data": current_save_data.get("data")
+		}
+	
+	var content := JSON.stringify({"format" : FILE_FORMAT, "entries" : json_formated_entrie})
 	
 	var temp_file := FileAccess.open(SAVE_TEMP_PATH, FileAccess.WRITE)
 	if not temp_file.store_string(content):

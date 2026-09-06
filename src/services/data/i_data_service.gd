@@ -3,7 +3,7 @@ extends IService
 
 func load_data (
 	_p_owner: Variant,
-	_save_type: String,
+	_save_type: Enums.DataType,
 	_save_id: String,
 	_version: int
 ) -> void:
