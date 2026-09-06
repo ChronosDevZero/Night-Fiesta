@@ -140,12 +140,9 @@ func save() -> void:
 		if current_save_data._owner is Object && is_instance_valid(current_save_data._owner):
 			current_save_data.set_data()
 		
-		var test = Enums.DataType.keys()
-		var test2 = current_save_data.get("save_type")
-		var test3 = test[test2]
 		json_formated_entrie[save_id] = {
 			#this cast an enum to a string eponym
-			"type": Enums.DataType.keys()[current_save_data.get("save_type")].to_lower(),
+			"type": Enums.DataType.keys()[current_save_data._save_type].to_lower(),
 			"version": current_save_data.get("version"),
 			#this dict should have been serialized by set_data
 			"data": current_save_data.get("data")
