@@ -1,7 +1,7 @@
 extends IService
 class_name IDataService
 
-func load_data(
+func load_data (
 	p_owner: Variant,
 	save_type: String,
 	save_id: String,

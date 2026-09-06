@@ -35,22 +35,19 @@ func _load_file_into_entries() -> void:
 	for save_id in dict_entries.keys():
 		var entrie = dict_entries.get(save_id)
 		#check type of entries value
-		if typeof(entrie) != TYPE_DICTIONARY:
+		if entrie is not Dictionary:
 			push_error("the value of %s sould be a dict" % save_id)
 			continue
 		
-		var save_type = entrie.get("save_type")
+		var type = entrie.get("type")
 		var version = entrie.get("version")
 		var data = entrie.get("data")
 		#check type inside entries value
-		if (
-		typeof(save_type) != TYPE_STRING ||
-		typeof(version) != TYPE_INT ||
-		typeof(data) != TYPE_DICTIONARY):
-			push_error("the value of %s sould be a dict(type: String, version: Int, data: dict)" % save_id)
+		if (type is not String || version is not float || data is not Dictionary):
+			push_error("the value of \"%s\" sould be typed dict(type: String, version: Int, data: dict)" % save_id)
 			continue
 		
-		var save_data := _factory.create_from_file(save_type, save_id, version, data)
+		var save_data := _factory.create_from_file(type, save_id, version, data)
 		if save_data == null:
 			continue
 		else:
@@ -131,7 +128,7 @@ func load_data(
 func save() -> void:
 	var make_dir_error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	if make_dir_error != OK:
-		push_error("failed create path reason: %s" % DirAccess.get_open_error())
+		push_error("failed create path")
 		return
 	
 	for save_data: SaveData in _entries.values():
