@@ -20,12 +20,12 @@ func get_service_type() -> Enums.ServiceType:
 func _load_file_into_entries() -> void:
 	var json_data: Dictionary = _json_to_dict(SAVE_PATH)
 	if json_data.get("format") == null || json_data.get("format") != FILE_FORMAT:
-		push_error("this file format is not intended")
+		push_error("this file format is not intended or not created yet")
 		return
 	
 	var entries = json_data.get("entries")
 	if entries == null || typeof(entries) != TYPE_DICTIONARY:
-		push_error("the file %s is not well formated", SAVE_PATH)
+		push_error("the file %s is not well formated" % SAVE_PATH)
 		return
 	
 	# made a new var with the right type so i can call method or should i just call the fonction on entries ????
@@ -36,7 +36,7 @@ func _load_file_into_entries() -> void:
 		var entrie = dict_entries.get(save_id)
 		#check type of entries value
 		if typeof(entrie) != TYPE_DICTIONARY:
-			push_error("the value of %s sould be a dict", save_id)
+			push_error("the value of %s sould be a dict" % save_id)
 			continue
 		
 		var save_type = entrie.get("save_type")
@@ -47,10 +47,10 @@ func _load_file_into_entries() -> void:
 		typeof(save_type) != TYPE_STRING ||
 		typeof(version) != TYPE_INT ||
 		typeof(data) != TYPE_DICTIONARY):
-			push_error("the value of %s sould be a dict(type: String, version: Int, data: dict)", save_id)
+			push_error("the value of %s sould be a dict(type: String, version: Int, data: dict)" % save_id)
 			continue
 		
-		var save_data := _factory.creat_from_file(save_type, save_id, version, data)
+		var save_data := _factory.create_from_file(save_type, save_id, version, data)
 		if save_data == null:
 			continue
 		else:
@@ -67,7 +67,7 @@ func _json_to_dict(path: String) -> Dictionary:
 	#open and read
 	var raw_data := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if raw_data == null:
-		push_error("loading data failed reason: %s", FileAccess.get_open_error())
+		push_error("loading data failed reason: %s" % FileAccess.get_open_error())
 		return {}
 	
 	var data := raw_data.get_as_text()
@@ -77,12 +77,12 @@ func _json_to_dict(path: String) -> Dictionary:
 	var json = JSON.new()
 	var error := json.parse(data)
 	if error != OK:
-		push_error("parsing failed error : %s lign : %s", [json.get_error_line(), json.get_error_line()])
+		push_error("parsing failed error : %s lign : %s" % [json.get_error_line(), json.get_error_line()])
 		return {}
 	var parsed_data = json.data
 	#check type
 	if typeof(parsed_data) != TYPE_DICTIONARY:
-		push_error("parse to dictionary failed file: %s", path)
+		push_error("parse to dictionary failed file: %s" % path)
 		return {}
 	
 	return parsed_data
@@ -131,7 +131,7 @@ func load_data(
 func save() -> void:
 	var make_dir_error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	if make_dir_error != OK:
-		push_error("failed create path reason: %s", DirAccess.get_open_error())
+		push_error("failed create path reason: %s" % DirAccess.get_open_error())
 		return
 	
 	for save_data: SaveData in _entries.values():
@@ -142,12 +142,12 @@ func save() -> void:
 	
 	var temp_file := FileAccess.open(SAVE_TEMP_PATH, FileAccess.WRITE)
 	if not temp_file.store_string(content):
-		push_error("failed to write %s", SAVE_TEMP_PATH)
+		push_error("failed to write %s" % SAVE_TEMP_PATH)
 	temp_file.close()
 	
 	#this should overwrite the save_file if it existe
-	var save_rename_error := FileAccess.remove_extended_attribute(SAVE_TEMP_PATH, SAVE_PATH)
+	var save_rename_error := DirAccess.rename_absolute(SAVE_TEMP_PATH, SAVE_PATH)
 	if save_rename_error != OK:
-		push_error("failed to rename %s to %s", [SAVE_TEMP_PATH, SAVE_PATH])
+		push_error("failed to rename %s to %s" % [SAVE_TEMP_PATH, SAVE_PATH])
 	
 	return

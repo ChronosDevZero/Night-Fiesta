@@ -22,7 +22,7 @@ func create(save_type: String, save_id: String, version: int) -> SaveData:
 		#_on_save.get(save_type).new() as SaveData
 		return SaveData.new(save_type, save_id, version)
 
-func creat_from_file(
+func create_from_file(
 	save_type: String, 
 	save_id: String, 
 	version: int,
