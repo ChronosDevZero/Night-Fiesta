@@ -2,8 +2,9 @@ extends RefCounted
 class_name SaveDataFactory
 
 const _on_save: Dictionary[Enums.DataType, Script] = {
-	Enums.DataType.GAME_STATE : preload("res://test/data/game_state.gd"), #remove me
-	Enums.DataType.CLIENT : preload("res://test/data/client.gd"), #remove me
+	# exemple
+	# Enums.DataType.GAME_STATE : preload("res://test/data/game_state.gd"),
+	# Enums.DataType.CLIENT : preload("res://test/data/client.gd"),
 	}
 
 func create(save_type: Enums.DataType, save_id: String, version: int) -> SaveData:
