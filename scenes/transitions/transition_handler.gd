@@ -29,3 +29,7 @@ func start_transition(id: Enums.TransitionId, duration: float = -1.0) -> void:
 	_busy = false
 	if played:
 		transition_finished.emit(id)
+
+
+func set_covered(covered: bool) -> void:
+	_transition_nodes.set_covered(covered)

@@ -84,25 +84,31 @@ func _complete_failed() -> void:
 		
 	task_failed.emit()
 
+
 func _complete_cancelled() -> void:
 	_finalize_thread()
 	_state = Enums.BackgroundTaskState.CANCELLED
 	_result = null
 	task_cancelled.emit()
 
+
 func _finalize_thread() -> void:
 	if _thread.is_started():
 		_thread.wait_to_finish()
+
 
 func cancel() -> void:
 	if _token != null:
 		_token.cancel()
 
+
 func is_running() -> bool:
 	return _state == Enums.BackgroundTaskState.RUNNING
 
+
 func get_state() -> Enums.BackgroundTaskState:
 	return _state
+
 
 func get_result() -> Variant:
 	return _result

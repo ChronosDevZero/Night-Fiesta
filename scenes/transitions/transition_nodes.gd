@@ -19,9 +19,13 @@ func get_nodes(id: Enums.TransitionId) -> Array:
 
 func _prepare_black_overlay() -> void:
 	_black_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_black_overlay.color = Color(0.0, 0.0, 0.0, 0.0)
+	_black_overlay.color = Color(0.0, 0.0, 0.0, 1.0)
 	_black_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_black_overlay.offset_left = 0.0
 	_black_overlay.offset_top = 0.0
 	_black_overlay.offset_right = 0.0
 	_black_overlay.offset_bottom = 0.0
+
+
+func set_covered(covered: bool) -> void:
+	_black_overlay.color.a = 1.0 if covered else 0.0
