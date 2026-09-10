@@ -2,31 +2,36 @@ class_name DataService
 extends IDataService
 
 const SAVE_DIR = "user://saves"
-const SAVE_PATH = "user://saves/save.json"
-const SAVE_TEMP_PATH = "user://saves/save.json.temp"
+const SAVE_PATH = SAVE_DIR + "/save.json"
+const SAVE_TEMP_PATH = SAVE_DIR + "/save.json.temp"
 const FILE_FORMAT: int = 1
+const ENUM_TO_STR: Dictionary = {
+	Enums.DataType.GAME_STATE : "game_state",
+	Enums.DataType.CLIENT : "client",
+}
 
 var _factory := SaveDataFactory.new()
 #this dict map save_id to it's save data
 var _entries: Dictionary[String, SaveData] = {}
 
+
 func _init() -> void:
-	_load_file_into_entries()
+	_load_file_into_entries(SAVE_PATH)
 
 
 func get_service_type() -> Enums.ServiceType:
 	return Enums.ServiceType.DATA
 
 
-func _load_file_into_entries() -> void:
-	var json_data: Dictionary = _json_to_dict(SAVE_PATH)
+func _load_file_into_entries(path: String) -> void:
+	var json_data: Dictionary = _json_to_dict(path)
 	if json_data.get("format") == null || json_data.get("format") != FILE_FORMAT:
 		push_error("this file format is not intended or not created yet")
 		return
 	
 	var entries = json_data.get("entries")
 	if entries == null || entries is not Dictionary:
-		push_error("the file %s is not well formated" % SAVE_PATH)
+		push_error("the file %s is not well formated" % path)
 		return
 	
 	# made a new var with the right type so i can call method or should i just call the fonction on entries ????
@@ -48,8 +53,7 @@ func _load_file_into_entries() -> void:
 			push_error("the value of \"%s\" sould be typed dict(type: String, version: Int, data: dict)" % save_id)
 			continue
 		
-		#could pass Enums.DataType[str_value.to_upper()] to a separate func 
-		var save_data := _factory.create_from_file(Enums.DataType[type.to_upper()], save_id, version, data)
+		var save_data := _factory.create_from_file(ENUM_TO_STR.find_key(type), save_id, version, data)
 		if save_data == null:
 			continue
 		else:
@@ -57,26 +61,14 @@ func _load_file_into_entries() -> void:
 
 #added this helper for clarity
 func _json_to_dict(path: String) -> Dictionary:
-	# check if the path iss available
-	if not FileAccess.file_exists(SAVE_PATH):
-		# not sure if i should push an error here since this behavior is expected
-		# push_error("the targetted file doesn't exist")
-		return {}
-	
-	#open and read
-	var raw_data := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if raw_data == null:
-		push_error("loading data failed reason: %s" % FileAccess.get_open_error())
-		return {}
-	
-	var data := raw_data.get_as_text()
-	raw_data.close()
+	# check if the path is available
+	var data: String = _get_str_from_file(path)
 	
 	#then parse the Json as a String to a a Dicitonary
 	var json = JSON.new()
 	var error := json.parse(data)
 	if error != OK:
-		push_error("parsing failed error : %s lign : %s" % [json.get_error_line(), json.get_error_line()])
+		push_error("parsing failed error : %s lign : %s" % [json.get_error_message(), json.get_error_line()])
 		return {}
 	var parsed_data = json.data
 	#check type
@@ -85,6 +77,35 @@ func _json_to_dict(path: String) -> Dictionary:
 		return {}
 	
 	return parsed_data
+
+func _get_str_from_file(path:String) -> String:
+	if not _file_available(path):
+		return ""
+	
+	#open and read
+	var raw_data := FileAccess.open(path, FileAccess.READ)
+	if raw_data == null:
+		push_error("loading data failed reason: %s" % FileAccess.get_open_error())
+		return ""
+	
+	var data := raw_data.get_as_text()
+	raw_data.close()
+	
+	return data
+
+func _file_available(path:String) -> bool:
+	if not DirAccess.dir_exists_absolute(SAVE_DIR):
+		var make_dir_error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+		if make_dir_error != OK:
+			push_error("failed create %s" % path)
+			return false
+	if not FileAccess.file_exists(path):
+		var save_file := FileAccess.open(path, FileAccess.WRITE)
+		if not save_file.store_string(""):
+			push_error("failed to write %s" % path)
+			return false
+		save_file.close()
+	return true
 
 func load_data(
 	p_owner: Variant,
@@ -101,7 +122,8 @@ func load_data(
 		return
 	
 	if not _factory.has_type(save_type):
-		push_error("save_type must be registered first")
+		push_error("script for save_type is not registered in the factory")
+		return
 	
 	if _entries.has(save_id):
 		# hit
@@ -119,7 +141,7 @@ func load_data(
 			_entries[save_id] = blob
 	
 	var save_data: SaveData = _entries[save_id]
-	if not is_same(save_data, p_owner):
+	if not is_same(save_data._owner, p_owner):
 		push_error("data belong to another owner")
 		return
 	
@@ -128,21 +150,16 @@ func load_data(
 
 
 func save() -> void:
-	var make_dir_error: Error = DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	if make_dir_error != OK:
-		push_error("failed create path")
-		return
-	
+	_file_available(SAVE_TEMP_PATH)
 	var json_formated_entrie: Dictionary
 	
 	for save_id in _entries.keys():
 		var current_save_data: SaveData = _entries.get(save_id)
-		if current_save_data._owner is Object && is_instance_valid(current_save_data._owner):
-			current_save_data.set_data()
+		current_save_data.set_data()
 		
 		json_formated_entrie[save_id] = {
 			#this cast an enum to a string eponym
-			"type": Enums.DataType.keys()[current_save_data._save_type].to_lower(),
+			"type": ENUM_TO_STR[current_save_data._save_type],
 			"version": current_save_data.get("version"),
 			#this dict should have been serialized by set_data
 			"data": current_save_data.get("data")
@@ -151,13 +168,18 @@ func save() -> void:
 	var content := JSON.stringify({"format" : FILE_FORMAT, "entries" : json_formated_entrie})
 	
 	var temp_file := FileAccess.open(SAVE_TEMP_PATH, FileAccess.WRITE)
+	if temp_file == null:
+		push_error("failed to open %s" % SAVE_TEMP_PATH)
+		return
 	if not temp_file.store_string(content):
 		push_error("failed to write %s" % SAVE_TEMP_PATH)
+		return
 	temp_file.close()
 	
 	#this should overwrite the save_file if it existe
+	if DirAccess.dir_exists_absolute(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
 	var save_rename_error := DirAccess.rename_absolute(SAVE_TEMP_PATH, SAVE_PATH)
 	if save_rename_error != OK:
 		push_error("failed to rename %s to %s" % [SAVE_TEMP_PATH, SAVE_PATH])
-	
 	return
