@@ -7,6 +7,10 @@ enum ServiceType {
 	INPUT,
 }
 
+enum DataType {
+	NONE,
+}
+
 enum BackgroundTaskState {
 	RUNNING,
 	SUCCEEDED,

@@ -122,17 +122,17 @@ func _apply_dialogue_line() -> void:
 	is_waiting_for_input = false
 	balloon_dialogue_box.set_speaker(dialogue_line.character)
 	balloon_dialogue_box.prepare_line(dialogue_line)
-
+	
 	if balloon_choices.is_open:
 		await _animator.play_choices_out()
 	else:
 		balloon_choices.hide_immediate()
 	_set_confirm_enabled(true)
 	balloon_choices.set_responses(dialogue_line.responses)
-
+	
 	if not balloon_dialogue_box.is_open:
 		await _animator.play_dialogue_box_in()
-
+	
 	await balloon_dialogue_box.present_text()
 	await _continue_after_typing()
 

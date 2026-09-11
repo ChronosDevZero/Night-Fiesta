@@ -22,7 +22,7 @@ func play(id: Enums.TransitionId, duration: float = -1.0) -> bool:
 	var nodes: Array = _transition_nodes.get_nodes(id)
 	if nodes.is_empty():
 		return false
-
+	
 	var action: Callable = _entries[id] as Callable
 	if duration < 0.0:
 		await action.call(nodes)

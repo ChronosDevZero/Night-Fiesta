@@ -1,6 +1,6 @@
 class_name GateService
 extends IService
-## Base for coordinators ([InputService]) that own
+## Base for coordinators ([IInputService]) that own
 ## [GateRegistrar] tokens and register them with a [GateManager] autoload.
 
 

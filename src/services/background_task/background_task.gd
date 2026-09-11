@@ -27,7 +27,7 @@ func start(work: Callable) -> void:
 	if not _validate_work_callable(work):
 		call_deferred("_complete_failed")
 		return
-
+	
 	_state = Enums.BackgroundTaskState.RUNNING
 	_thread.start(_worker.bind(work))
 
@@ -35,30 +35,30 @@ func _validate_work_callable(work: Callable) -> bool:
 	if not work.is_valid():
 		push_error("BackgroundTask work callable is not valid.")
 		return false
-
+	
 	if _token != null:
 		var argument_count := work.get_argument_count()
 		if argument_count == 0:
 			push_error("Background task work must accept a CancellationToken when a token is provided.")
 			return false
-
+	
 	return true
 
 func _worker(work: Callable) -> void:
 	if _token != null and _token.is_cancellation_requested():
 		call_deferred("_complete_cancelled")
 		return
-
+	
 	var result: Variant = null
 	if _token != null:
 		result = work.call(_token)
 	else:
 		result = work.call()
-
+	
 	if _token != null and _token.is_cancellation_requested():
 		call_deferred("_complete_cancelled")
 		return
-
+	
 	if _treat_null_as_failure and result == null:
 		call_deferred("_complete_failed")
 	else:
@@ -78,10 +78,10 @@ func _complete_failed() -> void:
 	_finalize_thread()
 	_state = Enums.BackgroundTaskState.FAILED
 	_result = null
-
+	
 	if _on_error.is_valid():
 		_on_error.call()
-
+	
 	task_failed.emit()
 
 func _complete_cancelled() -> void:

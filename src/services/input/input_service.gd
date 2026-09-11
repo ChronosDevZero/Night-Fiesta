@@ -1,5 +1,5 @@
 class_name InputService
-extends GateService
+extends IInputService
 ## Process-lifetime input coordinator. Registered on [ServicesManager]; samples via [InputGateManager].
 
 

@@ -19,11 +19,11 @@ func cancel() -> void:
 	if _cancelled:
 		_mutex.unlock()
 		return
-
+	
 	_cancelled = true
 	var callbacks := _on_cancelled.values()
 	_mutex.unlock()
-
+	
 	call_deferred("_run_on_cancelled", callbacks)
 
 func _run_on_cancelled(callbacks: Array) -> void:
@@ -39,17 +39,17 @@ func set_on_cancelled(callback: Callable) -> CancellationRegistration:
 	_on_cancelled[key] = callback
 	var already_cancelled := _cancelled
 	_mutex.unlock()
-
+	
 	if already_cancelled:
 		call_deferred("_run_callback_by_key", key)
-
+	
 	return CancellationRegistration.new(self, key)
 
 func _run_callback_by_key(key: int) -> void:
 	_mutex.lock()
 	var callback: Variant = _on_cancelled.get(key)
 	_mutex.unlock()
-
+	
 	if callback is Callable and callback.is_valid():
 		callback.call()
 
