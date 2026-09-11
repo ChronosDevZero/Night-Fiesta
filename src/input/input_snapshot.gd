@@ -1,0 +1,87 @@
+class_name InputSnapshot
+extends RefCounted
+## Internal per-tick Godot sample surface. Gameplay reads via [InputGateManager] dispatch only.
+
+
+const ACTION_ENTER: StringName = &"enter"
+const ACTION_MOUSE_LEFT: StringName = &"mouse_left_click"
+const ACTION_MIDDLE_MOUSE: StringName = &"middle_mouse_button"
+
+var tick_stamp: int = -1
+
+var _host: Node = null
+var _wheel_scroll_speed: float = 0.0
+var _last_wheel_time: float = 0.0
+var _enter_just_pressed: bool = false
+var _mouse_left_just_pressed: bool = false
+
+
+func setup(host: Node) -> void:
+	_host = host
+
+
+func refresh(p_tick_stamp: int) -> void:
+	tick_stamp = p_tick_stamp
+	if p_tick_stamp < 0:
+		_wheel_scroll_speed = 0.0
+		_last_wheel_time = 0.0
+		_enter_just_pressed = false
+		_mouse_left_just_pressed = false
+
+
+func record_enter() -> void:
+	_enter_just_pressed = true
+
+func record_mouse_left() -> void:
+	_mouse_left_just_pressed = true
+
+func record_wheel_scroll(direction: int) -> void:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	var dt: float = 0.05
+	if _last_wheel_time > 0.0:
+		dt = maxf(now - _last_wheel_time, 0.001)
+	_last_wheel_time = now
+	_wheel_scroll_speed = float(direction) * (1.0 / dt)
+
+
+func sample(kind: int) -> Variant:
+	match kind:
+		Enums.InputKind.MOUSE_POSITION:
+			return _sample_mouse_position()
+		Enums.InputKind.MOUSE_LEFT_JUST_PRESSED:
+			return _consume_mouse_left()
+		Enums.InputKind.MIDDLE_MOUSE_BUTTON:
+			return Input.is_action_pressed(ACTION_MIDDLE_MOUSE)
+		Enums.InputKind.MOUSE_WHEEL_SCROLL:
+			return _consume_wheel_scroll()
+		Enums.InputKind.ENTER:
+			return _consume_enter()
+		_:
+			if OS.is_debug_build():
+				push_warning("InputSnapshot.sample: unhandled InputKind %s" % kind)
+			return null
+
+func _sample_mouse_position() -> Vector2:
+	if _host == null or not is_instance_valid(_host):
+		return Vector2.ZERO
+	var viewport: Viewport = _host.get_viewport()
+	if viewport == null:
+		return Vector2.ZERO
+	return viewport.get_mouse_position()
+
+func _consume_mouse_left() -> bool:
+	if _mouse_left_just_pressed:
+		_mouse_left_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_MOUSE_LEFT)
+
+func _consume_wheel_scroll() -> float:
+	var speed: float = _wheel_scroll_speed
+	_wheel_scroll_speed = 0.0
+	return speed
+
+func _consume_enter() -> bool:
+	if _enter_just_pressed:
+		_enter_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_ENTER)

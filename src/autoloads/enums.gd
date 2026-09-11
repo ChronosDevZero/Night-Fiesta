@@ -3,6 +3,7 @@ extends Node
 enum ServiceType {
 	NONE,
 	BACKGROUND_TASK,
+	INPUT,
 }
 
 enum BackgroundTaskState {
@@ -16,4 +17,12 @@ enum TransitionId {
 	NONE,
 	FADE_TO_BLACK,
 	FADE_FROM_BLACK,
+}
+
+enum InputKind {
+	MOUSE_POSITION,
+	MOUSE_LEFT_JUST_PRESSED,
+	MIDDLE_MOUSE_BUTTON,
+	MOUSE_WHEEL_SCROLL,
+	ENTER,
 }

@@ -24,6 +24,10 @@ func _ready() -> void:
 	_rest_offset_bottom = offset_bottom
 	resized.connect(_update_name_underline_width)
 
+func _update_name_underline_width() -> void:
+	var line_width: float = maxf(size.x * _NAME_LINE_BOX_WIDTH_RATIO, 1.0)
+	_name_underline.custom_minimum_size = Vector2(line_width, 2.0)
+
 
 func hide_immediate() -> void:
 	_stop_animation()
@@ -31,6 +35,16 @@ func hide_immediate() -> void:
 	hide()
 	_set_visuals(_rest_offset_top, _rest_offset_bottom, 1.0)
 	_continue_icon.hide()
+
+func _stop_animation() -> void:
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = null
+
+func _set_visuals(p_offset_top: float, p_offset_bottom: float, alpha: float) -> void:
+	offset_top = p_offset_top
+	offset_bottom = p_offset_bottom
+	modulate.a = alpha
 
 
 func set_speaker(character: String) -> void:
@@ -55,14 +69,12 @@ func present_text() -> void:
 func show_continue_icon() -> void:
 	_continue_icon.show()
 
-
 func hide_continue_icon() -> void:
 	_continue_icon.hide()
 
 
 func is_typing() -> bool:
 	return _dialogue_label.is_typing
-
 
 func skip_typing() -> void:
 	_dialogue_label.skip_typing()
@@ -110,20 +122,3 @@ func play_out() -> void:
 	)
 	await _tween.finished
 	hide_immediate()
-
-
-func _update_name_underline_width() -> void:
-	var line_width: float = maxf(size.x * _NAME_LINE_BOX_WIDTH_RATIO, 1.0)
-	_name_underline.custom_minimum_size = Vector2(line_width, 2.0)
-
-
-func _set_visuals(p_offset_top: float, p_offset_bottom: float, alpha: float) -> void:
-	offset_top = p_offset_top
-	offset_bottom = p_offset_bottom
-	modulate.a = alpha
-
-
-func _stop_animation() -> void:
-	if _tween != null and _tween.is_valid():
-		_tween.kill()
-	_tween = null

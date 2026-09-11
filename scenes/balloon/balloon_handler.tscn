@@ -280,5 +280,4 @@ text = "Response example"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=848159662]
 unique_name_in_owner = true
 
-[connection signal="gui_input" from="Balloon/DialogueBox" to="." method="_on_dialogue_box_gui_input"]
 [connection signal="response_selected" from="Balloon/ChoicesHost/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

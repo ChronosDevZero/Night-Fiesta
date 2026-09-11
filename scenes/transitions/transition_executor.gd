@@ -30,7 +30,6 @@ func play(id: Enums.TransitionId, duration: float = -1.0) -> bool:
 		await action.call(nodes, duration)
 	return true
 
-
 func _fade_to_black(nodes: Array, duration: float = 0.5) -> void:
 	var black_overlay: ColorRect = nodes[0] as ColorRect
 	var tween: Tween = TransitionTweenFactory.create(
@@ -40,7 +39,6 @@ func _fade_to_black(nodes: Array, duration: float = 0.5) -> void:
 		duration
 	)
 	await tween.finished
-
 
 func _fade_from_black(nodes: Array, duration: float = 0.5) -> void:
 	var black_overlay: ColorRect = nodes[0] as ColorRect

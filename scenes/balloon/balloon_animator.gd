@@ -15,14 +15,11 @@ func _init(dialogue_box: BalloonDialogueBox, choices: BalloonChoices) -> void:
 func play_dialogue_box_in() -> void:
 	await _dialogue_box.play_in()
 
-
 func play_dialogue_box_out() -> void:
 	await _dialogue_box.play_out()
 
-
 func play_choices_in() -> void:
 	await _choices.play_in()
-
 
 func play_choices_out() -> void:
 	await _choices.play_out()
