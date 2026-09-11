@@ -1,0 +1,109 @@
+class_name GateService
+extends IService
+## Base for coordinators ([InputService]) that own
+## [GateRegistrar] tokens and register them with a [GateManager] autoload.
+
+
+var _consumers: Dictionary[StringName, GateRegistrar] = {}
+## registrar_id → was_blocked, captured by [method block_all_except].
+var _block_snapshot: Dictionary[StringName, bool] = {}
+
+
+func get_service_type() -> Enums.ServiceType:
+	return Enums.ServiceType.NONE
+
+func _service_name() -> String:
+	return "GateService"
+
+func _gate_manager() -> GateManager:
+	push_error("%s._gate_manager: override in subclass" % _service_name())
+	return null
+
+
+func register_with_gate(registrar: GateRegistrar) -> void:
+	if registrar == null:
+		return
+	if not _consumers.has(registrar.registrar_id):
+		push_error(
+			"%s.register_with_gate: registrar '%s' is not owned by this service"
+			% [_service_name(), registrar.registrar_id]
+		)
+		return
+	var gate: GateManager = _gate_manager()
+	if gate == null:
+		return
+	gate.register(registrar)
+
+
+func teardown() -> void:
+	reset()
+
+func reset() -> void:
+	_block_snapshot.clear()
+	unregister_all_consumers()
+	var gate: GateManager = _gate_manager()
+	if gate != null:
+		gate.reset()
+
+func unregister_all_consumers() -> void:
+	var registrars: Array[GateRegistrar] = []
+	for registrar: GateRegistrar in _consumers.values():
+		registrars.append(registrar)
+	for registrar: GateRegistrar in registrars:
+		unregister_consumer(registrar)
+
+func unregister_consumer(registrar: GateRegistrar) -> void:
+	if registrar == null:
+		return
+	if not _consumers.has(registrar.registrar_id):
+		return
+	var gate: GateManager = _gate_manager()
+	if gate != null:
+		gate.unregister(registrar)
+	_consumers.erase(registrar.registrar_id)
+
+
+func set_registrar_blocked(registrar: GateRegistrar, blocked: bool) -> void:
+	var gate: GateManager = _gate_manager()
+	if gate == null:
+		return
+	gate.set_registrar_blocked(registrar, blocked)
+
+func block_all_except(keep: GateRegistrar) -> void:
+	_block_snapshot.clear()
+	for registrar: GateRegistrar in _consumers.values():
+		_block_snapshot[registrar.registrar_id] = registrar.is_blocked
+		set_registrar_blocked(registrar, registrar != keep)
+
+func restore_blocked() -> void:
+	for registrar: GateRegistrar in _consumers.values():
+		if _block_snapshot.has(registrar.registrar_id):
+			set_registrar_blocked(registrar, bool(_block_snapshot[registrar.registrar_id]))
+	_block_snapshot.clear()
+
+
+func get_registrar(registrar_id: StringName) -> GateRegistrar:
+	return _consumers.get(registrar_id, null) as GateRegistrar
+
+
+func _validate_new_consumer(registrar_id: StringName) -> bool:
+	if registrar_id.is_empty():
+		push_error("%s.register_consumer: registrar_id is empty" % _service_name())
+		return false
+	if _consumers.has(registrar_id):
+		push_error(
+			"%s.register_consumer: duplicate registrar_id '%s'"
+			% [_service_name(), registrar_id]
+		)
+		return false
+	var gate: GateManager = _gate_manager()
+	if gate != null and gate.get_registrar(registrar_id) != null:
+		push_error(
+			"%s.register_consumer: gate already has '%s'"
+			% [_service_name(), registrar_id]
+		)
+		return false
+	return true
+
+func _track_registrar(registrar: GateRegistrar) -> void:
+	_consumers[registrar.registrar_id] = registrar
