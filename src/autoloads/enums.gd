@@ -31,3 +31,21 @@ enum InputKind {
 	MOUSE_WHEEL_SCROLL,
 	ENTER,
 }
+
+enum SceneId {
+	NONE,
+	LINE,
+	TENT,
+	TITLE,
+}
+
+enum AssetType {
+	NONE,
+	BACKGROUND,
+	ACTOR_SPRITE,
+	BGM,
+	SFX,
+	DIALOGUE,
+	PACKED_SCENE,
+	VOICE,
+}
