@@ -9,8 +9,9 @@ const _plans: Dictionary = {
 		Enums.AssetType.DIALOGUE: [&"smoke_balloon.dialogue"],
 		Enums.AssetType.PACKED_SCENE: [&"smoke_line_slot.tscn"],
 	},
-	Enums.SceneId.TENT: {},
-	Enums.SceneId.TITLE: {},
+	Enums.SceneId.TENT: {
+		Enums.AssetType.DIALOGUE: [&"smoke_balloon.dialogue"],
+	},
 }
 
 

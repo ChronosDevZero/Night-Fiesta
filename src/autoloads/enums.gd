@@ -36,7 +36,6 @@ enum SceneId {
 	NONE,
 	LINE,
 	TENT,
-	TITLE,
 }
 
 enum AssetType {

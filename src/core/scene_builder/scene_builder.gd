@@ -4,6 +4,7 @@ class_name SceneBuilder
 var _catalogue: SceneBuildingItemsCatalogue
 var _pending_tasks: int = 0
 var _running: bool = false
+var _tasks: Array[BackgroundTask] = []
 
 
 func build(scene_id: Enums.SceneId) -> SceneBuildingItemsCatalogue:
@@ -16,6 +17,7 @@ func build(scene_id: Enums.SceneId) -> SceneBuildingItemsCatalogue:
 	_catalogue = catalogue
 	_running = true
 	_pending_tasks = 0
+	_tasks.clear()
 	_start_type_jobs(plan)
 	if _pending_tasks == 0:
 		_running = false
@@ -32,24 +34,7 @@ func _seed_from_plan(catalogue: SceneBuildingItemsCatalogue, plan: Dictionary) -
 			_bucket(catalogue, row.file_type)[row.file_name] = building_item
 
 func _bucket(catalogue: SceneBuildingItemsCatalogue, file_type: Enums.AssetType) -> Dictionary:
-	match file_type:
-		Enums.AssetType.BACKGROUND:
-			return catalogue.backgrounds
-		Enums.AssetType.ACTOR_SPRITE:
-			return catalogue.actor_sprites
-		Enums.AssetType.BGM:
-			return catalogue.background_music
-		Enums.AssetType.SFX:
-			return catalogue.sound_effects
-		Enums.AssetType.DIALOGUE:
-			return catalogue.dialogues
-		Enums.AssetType.PACKED_SCENE:
-			return catalogue.packed_scenes
-		Enums.AssetType.VOICE:
-			return catalogue.voice_lines
-		_:
-			push_error("SceneBuilder: unknown AssetType %s" % file_type)
-			return {}
+	return catalogue.bucket_for(file_type)
 
 func _start_type_jobs(plan: Dictionary) -> void:
 	for key: Variant in plan:
@@ -70,9 +55,12 @@ func _start_type_task(instructions: Array) -> void:
 		return
 	_pending_tasks += 1
 	var task: BackgroundTask = service.create_task(_load_type.bind(instructions))
-	task.task_finished.connect(_finish_type_task, CONNECT_ONE_SHOT)
-	task.task_failed.connect(_finish_type_task, CONNECT_ONE_SHOT)
-	task.task_cancelled.connect(_finish_type_task, CONNECT_ONE_SHOT)
+	_tasks.append(task)
+	var on_done := func(_payload: Variant = null) -> void:
+		_finish_type_task(task)
+	task.task_finished.connect(on_done, CONNECT_ONE_SHOT)
+	task.task_failed.connect(on_done, CONNECT_ONE_SHOT)
+	task.task_cancelled.connect(on_done, CONNECT_ONE_SHOT)
 
 func _load_type(instructions: Array) -> bool:
 	for item: Variant in instructions:
@@ -100,7 +88,8 @@ func _apply_load(
 	building_item.resource = loaded_resource
 	building_item.loaded = loaded_resource != null
 
-func _finish_type_task(_result: Variant = null) -> void:
+func _finish_type_task(task: BackgroundTask) -> void:
+	_tasks.erase(task)
 	_pending_tasks -= 1
 	if _pending_tasks > 0:
 		return
