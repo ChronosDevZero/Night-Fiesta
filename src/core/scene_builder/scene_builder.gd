@@ -12,16 +12,21 @@ func build(scene_id: Enums.SceneId) -> SceneBuildingItemsCatalogue:
 		push_error("SceneBuilder: build already running")
 		return _catalogue
 	var plan: Dictionary = SceneConstructionPlan.plan_for(scene_id)
-	var catalogue := SceneBuildingItemsCatalogue.new()
-	_seed_from_plan(catalogue, plan)
-	_catalogue = catalogue
+	var load_plan: Dictionary = {}
+	if _catalogue == null:
+		_catalogue = SceneBuildingItemsCatalogue.new()
+		_seed_from_plan(_catalogue, plan)
+		load_plan = plan
+	else:
+		load_plan = _reconcile_catalogue(plan)
 	_running = true
 	_pending_tasks = 0
 	_tasks.clear()
-	_start_type_jobs(plan)
+	_start_type_jobs(load_plan)
 	if _pending_tasks == 0:
 		_running = false
-	return catalogue
+	return _catalogue
+
 
 func _seed_from_plan(catalogue: SceneBuildingItemsCatalogue, plan: Dictionary) -> void:
 	for key: Variant in plan:
@@ -33,8 +38,74 @@ func _seed_from_plan(catalogue: SceneBuildingItemsCatalogue, plan: Dictionary) -
 			var building_item := SceneBuildingItem.new(row.file_name, row.file_type)
 			_bucket(catalogue, row.file_type)[row.file_name] = building_item
 
+
+func _reconcile_catalogue(plan: Dictionary) -> Dictionary:
+	var wanted: Dictionary = _wanted_names_by_type(plan)
+	_drop_catalogue_not_in(wanted)
+	var load_plan: Dictionary = {}
+	for key: Variant in plan:
+		var asset_type: Enums.AssetType = key as Enums.AssetType
+		var instructions: Array = plan[key] as Array
+		var to_load: Array[SceneResourceItem] = []
+		for item: Variant in instructions:
+			var row: SceneResourceItem = item as SceneResourceItem
+			if row == null:
+				continue
+			var bucket: Dictionary = _bucket(_catalogue, row.file_type)
+			if bucket.has(row.file_name):
+				var existing: SceneBuildingItem = bucket[row.file_name] as SceneBuildingItem
+				if existing.loaded and existing.resource != null:
+					continue
+				to_load.append(row)
+				continue
+			bucket[row.file_name] = SceneBuildingItem.new(row.file_name, row.file_type)
+			to_load.append(row)
+		if not to_load.is_empty():
+			load_plan[asset_type] = to_load
+	return load_plan
+
+
+func _wanted_names_by_type(plan: Dictionary) -> Dictionary:
+	var wanted: Dictionary = {}
+	for key: Variant in plan:
+		var asset_type: Enums.AssetType = key as Enums.AssetType
+		var names: Dictionary[StringName, bool] = {}
+		var instructions: Array = plan[key] as Array
+		for item: Variant in instructions:
+			var row: SceneResourceItem = item as SceneResourceItem
+			if row == null:
+				continue
+			names[row.file_name] = true
+		wanted[asset_type] = names
+	return wanted
+
+
+func _drop_catalogue_not_in(wanted: Dictionary) -> void:
+	var types: Array[Enums.AssetType] = [
+		Enums.AssetType.BACKGROUND,
+		Enums.AssetType.ACTOR_SPRITE,
+		Enums.AssetType.BGM,
+		Enums.AssetType.SFX,
+		Enums.AssetType.DIALOGUE,
+		Enums.AssetType.PACKED_SCENE,
+		Enums.AssetType.VOICE,
+	]
+	for asset_type: Enums.AssetType in types:
+		var bucket: Dictionary = _bucket(_catalogue, asset_type)
+		var keep_names: Dictionary = {}
+		if wanted.has(asset_type):
+			keep_names = wanted[asset_type] as Dictionary
+		var drop_names: Array[StringName] = []
+		for file_name: StringName in bucket.keys():
+			if not keep_names.has(file_name):
+				drop_names.append(file_name)
+		for file_name: StringName in drop_names:
+			bucket.erase(file_name)
+
+
 func _bucket(catalogue: SceneBuildingItemsCatalogue, file_type: Enums.AssetType) -> Dictionary:
 	return catalogue.bucket_for(file_type)
+
 
 func _start_type_jobs(plan: Dictionary) -> void:
 	for key: Variant in plan:
@@ -45,6 +116,7 @@ func _start_type_jobs(plan: Dictionary) -> void:
 		if instructions.is_empty():
 			continue
 		_start_type_task(instructions)
+
 
 func _start_type_task(instructions: Array) -> void:
 	var service: BackgroundTaskService = ServicesManager.get_service(
@@ -61,6 +133,7 @@ func _start_type_task(instructions: Array) -> void:
 	task.task_finished.connect(on_done, CONNECT_ONE_SHOT)
 	task.task_failed.connect(on_done, CONNECT_ONE_SHOT)
 	task.task_cancelled.connect(on_done, CONNECT_ONE_SHOT)
+
 
 func _load_type(instructions: Array) -> bool:
 	for item: Variant in instructions:
@@ -87,6 +160,7 @@ func _apply_load(
 	var building_item: SceneBuildingItem = bucket[file_name]
 	building_item.resource = loaded_resource
 	building_item.loaded = loaded_resource != null
+
 
 func _finish_type_task(task: BackgroundTask) -> void:
 	_tasks.erase(task)

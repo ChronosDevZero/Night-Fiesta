@@ -5,7 +5,7 @@ class_name AssetLibrary
 const _paths_by_file_name: Dictionary[StringName, String] = {
 	&"icon.svg": "res://icon.svg",
 	&"smoke_balloon.dialogue": "res://dialogue/smoke_balloon.dialogue",
-	&"smoke_line_slot.tscn": "res://scenes/shell/smoke_line_slot.tscn",
+	&"novel_orchestrator.tscn": "res://scenes/novel/novel_orchestrator.tscn",
 }
 
 

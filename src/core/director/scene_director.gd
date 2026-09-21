@@ -12,6 +12,7 @@ var dialogue_handler: DialogueHandler
 var builder: SceneBuilder
 
 var _catalogue: SceneBuildingItemsCatalogue
+var _stage_owner: Node
 var _busy: bool = false
 var _playing: SceneNode
 var _end_scene: bool = false
@@ -24,18 +25,17 @@ func init(
 	p_dialogue_handler: DialogueHandler,
 	p_builder: SceneBuilder,
 ) -> void:
-	if p_transition_handler == null:
-		push_error("SceneDirector.init: transition_handler is null")
-		return
-	if p_dialogue_handler == null:
-		push_error("SceneDirector.init: dialogue_handler is null")
-		return
 	if p_builder == null:
 		push_error("SceneDirector.init: builder is null")
 		return
+	# Handlers may be null at Orchestrator boot; NovelOrchestrator binds them when spawned.
 	transition_handler = p_transition_handler
 	dialogue_handler = p_dialogue_handler
 	builder = p_builder
+
+
+func set_stage_owner(p_stage_owner: Node) -> void:
+	_stage_owner = p_stage_owner
 
 
 func set_playback_paused(paused: bool) -> void:
@@ -57,6 +57,9 @@ func play_node(node: SceneNode) -> void:
 	_end_scene = false
 	_end_game = false
 	scene_started.emit(node)
+	var plan: Dictionary = SceneConstructionPlan.plan_for(node.scene_id)
+	if _stage_owner != null:
+		_stage_owner.call(&"despawn_packed_not_in", plan)
 	_catalogue = builder.build(node.scene_id)
 	var lines: PackedStringArray = _read_instruction_lines(node.instruction_path)
 	if lines.is_empty() and not node.instruction_path.is_empty():
@@ -89,16 +92,39 @@ func _wait_while_paused() -> void:
 
 
 func run_transition(transition_id: Enums.TransitionId) -> void:
+	if transition_handler == null:
+		push_error("SceneDirector.run_transition: transition_handler is null")
+		return
 	await transition_handler.start_transition(transition_id)
 
 
 func wait_for_resource(asset_type: Enums.AssetType, resource_name: StringName) -> void:
-	await _catalogue.wait_until_loaded(
+	var loaded_ok: bool = await _catalogue.wait_until_loaded(
 		get_tree(),
 		asset_type,
 		resource_name,
 		_RESOURCE_WAIT_TIMEOUT_SEC,
 	)
+	if not loaded_ok:
+		return
+	if asset_type != Enums.AssetType.PACKED_SCENE:
+		return
+	_auto_spawn_packed(resource_name)
+
+
+func _auto_spawn_packed(resource_name: StringName) -> void:
+	if _stage_owner == null:
+		push_error("SceneDirector._auto_spawn_packed: stage owner is null")
+		return
+	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.PACKED_SCENE, resource_name)
+	if item == null or item.resource == null:
+		push_error("SceneDirector._auto_spawn_packed: missing packed resource %s" % resource_name)
+		return
+	var packed: PackedScene = item.resource as PackedScene
+	if packed == null:
+		push_error("SceneDirector._auto_spawn_packed: %s is not a PackedScene" % resource_name)
+		return
+	_stage_owner.call(&"ensure_spawned", resource_name, packed)
 
 
 func play_dialogue(file_name: StringName, cue: String) -> void:
@@ -115,6 +141,9 @@ func play_dialogue(file_name: StringName, cue: String) -> void:
 	var resource: DialogueResource = item.resource as DialogueResource
 	if resource == null:
 		push_error("SceneDirector.play_dialogue: %s is not a DialogueResource" % file_name)
+		return
+	if dialogue_handler == null:
+		push_error("SceneDirector.play_dialogue: dialogue_handler is null")
 		return
 	await dialogue_handler.play(resource, cue)
 

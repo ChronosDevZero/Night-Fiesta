@@ -7,10 +7,11 @@ const _plans: Dictionary = {
 	Enums.SceneId.LINE: {
 		Enums.AssetType.BACKGROUND: [&"icon.svg"],
 		Enums.AssetType.DIALOGUE: [&"smoke_balloon.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"smoke_line_slot.tscn"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_orchestrator.tscn"],
 	},
 	Enums.SceneId.TENT: {
 		Enums.AssetType.DIALOGUE: [&"smoke_balloon.dialogue"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_orchestrator.tscn"],
 	},
 }
 

@@ -3,16 +3,16 @@ extends Node
 
 ## Top-level wiring for play systems.
 ## Later slice: shared event bus for cross-system news (Orchestrator does not own those signals).
+## Stage spawn: plan PACKED_SCENE waits auto-instance under this node (idempotent by file name).
 
-@export var transition_handler: TransitionHandler
-@export var dialogue_handler: DialogueHandler
-@export var log_handler: LogHandler
-
+var transition_handler: TransitionHandler
+var dialogue_handler: DialogueHandler
 var builder: SceneBuilder
 var director: SceneDirector
 var scene_tree: SceneNodeTree
-var _log_push_mover: LogPushMover
-var _log_effect_generation: int = 0
+
+## file_name (with extension) → live instance under this Orchestrator.
+var _stage_instances: Dictionary[StringName, Node] = {}
 
 
 func _ready() -> void:
@@ -20,84 +20,60 @@ func _ready() -> void:
 
 
 func _boot() -> void:
-	if transition_handler == null:
-		transition_handler = get_node_or_null("TransitionHandler") as TransitionHandler
-	if dialogue_handler == null:
-		dialogue_handler = get_node_or_null("DialogueHandler") as DialogueHandler
-	if log_handler == null:
-		log_handler = get_node_or_null("../LogHandler") as LogHandler
-	if transition_handler == null:
-		push_error("Orchestrator: TransitionHandler missing")
-		return
-	if dialogue_handler == null:
-		push_error("Orchestrator: DialogueHandler missing")
-		return
-	if log_handler == null:
-		push_error("Orchestrator: LogHandler missing")
-		return
 	builder = SceneBuilder.new()
 	director = SceneDirector.new()
 	director.name = "SceneDirector"
-	director.init(transition_handler, dialogue_handler, builder)
+	director.init(null, null, builder)
+	director.set_stage_owner(self)
 	director.game_ended.connect(_on_game_ended)
 	add_child(director)
-	_log_push_mover = LogPushMover.new(self)
-	_wire_log()
 	scene_tree = SceneNodeTreeBuilder.build_example()
 	scene_tree.init(director)
-	transition_handler.set_covered(true)
 	scene_tree.start()
 
 
-func _wire_log() -> void:
-	log_handler.open_started.connect(_on_log_open_started)
-	log_handler.close_started.connect(_on_log_close_started)
-	director.scene_started.connect(_on_scene_started_clear_log)
+func ensure_spawned(file_name: StringName, packed: PackedScene) -> Node:
+	if file_name == &"":
+		push_error("Orchestrator.ensure_spawned: file_name is empty")
+		return null
+	if _stage_instances.has(file_name):
+		var existing: Node = _stage_instances[file_name]
+		if is_instance_valid(existing) and existing.is_inside_tree():
+			return existing
+		_stage_instances.erase(file_name)
+	if packed == null:
+		push_error("Orchestrator.ensure_spawned: packed is null for %s" % file_name)
+		return null
+	var instance: Node = packed.instantiate()
+	if instance == null:
+		push_error("Orchestrator.ensure_spawned: instantiate failed for %s" % file_name)
+		return null
+	instance.name = String(file_name).get_basename()
+	add_child(instance)
+	_stage_instances[file_name] = instance
+	if instance.has_method(&"bind_orchestrator"):
+		instance.call(&"bind_orchestrator", self)
+	return instance
 
-func _on_scene_started_clear_log(_node: SceneNode) -> void:
-	log_handler.clear_lines()
 
-func _on_log_open_started() -> void:
-	_log_effect_generation += 1
-	var generation: int = _log_effect_generation
-	director.set_playback_paused(true)
-	var balloon: BalloonHandler = _find_balloon()
-	if balloon != null and is_instance_valid(balloon):
-		balloon.set_input_blocked(true)
-		balloon.set_presentation_frozen(true)
-		var hud: Control = balloon.get_hud_root()
-		_log_push_mover.stop()
-		await _log_push_mover.play_push_out(hud, _viewport_height())
-	if generation != _log_effect_generation:
-		return
-
-func _on_log_close_started() -> void:
-	_log_effect_generation += 1
-	var generation: int = _log_effect_generation
-	var balloon: BalloonHandler = _find_balloon()
-	_log_push_mover.stop()
-	if balloon != null and is_instance_valid(balloon):
-		var hud: Control = balloon.get_hud_root()
-		await _log_push_mover.play_push_in(hud)
-		if generation != _log_effect_generation:
-			return
-		if is_instance_valid(balloon):
-			balloon.set_presentation_frozen(false)
-			balloon.set_input_blocked(false)
-	else:
-		_log_push_mover.reset_rest()
-	if generation != _log_effect_generation:
-		return
-	director.set_playback_paused(false)
-
-func _find_balloon() -> BalloonHandler:
-	return get_tree().get_first_node_in_group(&"balloon_handler") as BalloonHandler
-
-func _viewport_height() -> float:
-	var viewport: Viewport = get_viewport()
-	if viewport == null:
-		return 720.0
-	return viewport.get_visible_rect().size.y
+func despawn_packed_not_in(plan: Dictionary) -> void:
+	var keep: Dictionary[StringName, bool] = {}
+	if plan.has(Enums.AssetType.PACKED_SCENE):
+		var rows: Array = plan[Enums.AssetType.PACKED_SCENE] as Array
+		for item: Variant in rows:
+			var row: SceneResourceItem = item as SceneResourceItem
+			if row == null:
+				continue
+			keep[row.file_name] = true
+	var drop_names: Array[StringName] = []
+	for file_name: StringName in _stage_instances.keys():
+		if not keep.has(file_name):
+			drop_names.append(file_name)
+	for file_name: StringName in drop_names:
+		var instance: Node = _stage_instances[file_name]
+		_stage_instances.erase(file_name)
+		if is_instance_valid(instance):
+			instance.queue_free()
 
 
 func _on_game_ended() -> void:

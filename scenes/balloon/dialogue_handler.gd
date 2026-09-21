@@ -3,18 +3,27 @@ extends Node
 
 ## Gateway for playing DialogueResources through the balloon pipeline.
 
+
 const _DRIVE_TIMEOUT_SEC: float = 20.0
 const _AFTER_PULSE_SEC: float = 2.5
 
 signal dialogue_finished(resource: DialogueResource)
 
+var _log_handler: LogHandler
 var _busy: bool = false
 var _log_smoke: LogHeadlessSmoke = LogHeadlessSmoke.new()
+
+
+func set_log_handler(p_log_handler: LogHandler) -> void:
+	_log_handler = p_log_handler
 
 
 func play(resource: DialogueResource, cue: String) -> void:
 	if _busy:
 		push_error("DialogueHandler.play: already running; ignoring.")
+		return
+	if _log_handler == null:
+		push_error("DialogueHandler.play: log_handler is null")
 		return
 	if resource == null:
 		push_error("DialogueHandler.play: resource is null.")
@@ -35,12 +44,20 @@ func play(resource: DialogueResource, cue: String) -> void:
 		push_error("DialogueHandler.play: balloon is not BalloonHandler")
 		_busy = false
 		return
+	_bind_balloon_to_log(balloon)
 	if DisplayServer.get_name() == "headless":
 		await _drive_headless(balloon)
 	while not ended[0]:
 		await get_tree().process_frame
 	_busy = false
 	dialogue_finished.emit(resource)
+
+
+func _bind_balloon_to_log(balloon: BalloonHandler) -> void:
+	if not balloon.line_typed.is_connected(_log_handler.append_line):
+		balloon.line_typed.connect(_log_handler.append_line)
+	if not balloon.choice_committed.is_connected(_log_handler.append_choice_set):
+		balloon.choice_committed.connect(_log_handler.append_choice_set)
 
 
 func _drive_headless(balloon: BalloonHandler) -> void:

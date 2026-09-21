@@ -1,0 +1,134 @@
+class_name NovelOrchestrator
+extends Node
+
+## VN presentation root: Transition / Dialogue / Log + log open/close wiring.
+
+
+@onready var transition_handler: TransitionHandler = $TransitionHandler
+@onready var dialogue_handler: DialogueHandler = $DialogueHandler
+@onready var log_handler: LogHandler = $LogHandler
+
+var orchestrator: Orchestrator
+
+var _log_push_mover: LogPushMover
+var _log_effect_generation: int = 0
+var _wired: bool = false
+
+
+func bind_orchestrator(p_orchestrator: Orchestrator) -> void:
+	orchestrator = p_orchestrator
+	if is_node_ready():
+		_wire()
+
+
+func _ready() -> void:
+	dialogue_handler.set_log_handler(log_handler)
+	if orchestrator != null:
+		_wire()
+
+
+func _exit_tree() -> void:
+	_clear_orchestrator_handlers()
+
+
+func _clear_orchestrator_handlers() -> void:
+	if orchestrator == null:
+		return
+	if orchestrator.transition_handler == transition_handler:
+		orchestrator.transition_handler = null
+	if orchestrator.dialogue_handler == dialogue_handler:
+		orchestrator.dialogue_handler = null
+	var director: SceneDirector = orchestrator.director
+	if director == null:
+		return
+	if director.transition_handler == transition_handler:
+		director.transition_handler = null
+	if director.dialogue_handler == dialogue_handler:
+		director.dialogue_handler = null
+
+
+func _wire() -> void:
+	if _wired:
+		return
+	if orchestrator == null:
+		push_error("NovelOrchestrator._wire: orchestrator is null")
+		return
+	_wired = true
+	orchestrator.transition_handler = transition_handler
+	orchestrator.dialogue_handler = dialogue_handler
+	var director: SceneDirector = orchestrator.director
+	if director != null:
+		director.transition_handler = transition_handler
+		director.dialogue_handler = dialogue_handler
+	transition_handler.set_covered(true)
+	_log_push_mover = LogPushMover.new(self)
+	_wire_log(director)
+
+
+func _wire_log(director: SceneDirector) -> void:
+	log_handler.open_started.connect(_on_log_open_started)
+	log_handler.close_started.connect(_on_log_close_started)
+	if director == null:
+		push_error("NovelOrchestrator._wire_log: director is null")
+		return
+	director.scene_started.connect(_on_scene_started_clear_log)
+
+
+func _on_scene_started_clear_log(_node: SceneNode) -> void:
+	log_handler.clear_lines()
+
+
+func _on_log_open_started() -> void:
+	_log_effect_generation += 1
+	var generation: int = _log_effect_generation
+	var director: SceneDirector = _director()
+	if director != null:
+		director.set_playback_paused(true)
+	var balloon: BalloonHandler = _find_balloon()
+	if balloon != null and is_instance_valid(balloon):
+		balloon.set_input_blocked(true)
+		balloon.set_presentation_frozen(true)
+		var hud: Control = balloon.get_hud_root()
+		_log_push_mover.stop()
+		await _log_push_mover.play_push_out(hud, _viewport_height())
+	if generation != _log_effect_generation:
+		return
+
+
+func _on_log_close_started() -> void:
+	_log_effect_generation += 1
+	var generation: int = _log_effect_generation
+	var balloon: BalloonHandler = _find_balloon()
+	_log_push_mover.stop()
+	if balloon != null and is_instance_valid(balloon):
+		var hud: Control = balloon.get_hud_root()
+		await _log_push_mover.play_push_in(hud)
+		if generation != _log_effect_generation:
+			return
+		if is_instance_valid(balloon):
+			balloon.set_presentation_frozen(false)
+			balloon.set_input_blocked(false)
+	else:
+		_log_push_mover.reset_rest()
+	if generation != _log_effect_generation:
+		return
+	var director: SceneDirector = _director()
+	if director != null:
+		director.set_playback_paused(false)
+
+
+func _director() -> SceneDirector:
+	if orchestrator == null:
+		return null
+	return orchestrator.director
+
+
+func _find_balloon() -> BalloonHandler:
+	return get_tree().get_first_node_in_group(&"balloon_handler") as BalloonHandler
+
+
+func _viewport_height() -> float:
+	var viewport: Viewport = get_viewport()
+	if viewport == null:
+		return 720.0
+	return viewport.get_visible_rect().size.y

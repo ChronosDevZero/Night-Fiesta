@@ -32,12 +32,8 @@ func _ready() -> void:
 	_animator = LogAnimator.new(self, _panel, _veil)
 	_set_closed_immediate()
 	_register_input()
-	_bind_existing_balloons()
-	get_tree().node_added.connect(_on_tree_node_added)
 
 func _exit_tree() -> void:
-	if get_tree() != null and get_tree().node_added.is_connected(_on_tree_node_added):
-		get_tree().node_added.disconnect(_on_tree_node_added)
 	_unregister_input()
 
 
@@ -173,30 +169,6 @@ func _chrome_clicked(inputs: Dictionary) -> bool:
 		Enums.InputKind.MOUSE_POSITION,
 	)
 	return _chrome_toggle.get_global_rect().has_point(mouse_pos)
-
-
-func _bind_existing_balloons() -> void:
-	for node: Node in get_tree().get_nodes_in_group(&"balloon_handler"):
-		_bind_balloon(node as BalloonHandler)
-
-func _on_tree_node_added(node: Node) -> void:
-	if not node.is_in_group(&"balloon_handler"):
-		return
-	_bind_balloon(node as BalloonHandler)
-
-func _bind_balloon(balloon: BalloonHandler) -> void:
-	if balloon == null:
-		return
-	if not balloon.line_typed.is_connected(_on_balloon_line_typed):
-		balloon.line_typed.connect(_on_balloon_line_typed)
-	if not balloon.choice_committed.is_connected(_on_balloon_choice_committed):
-		balloon.choice_committed.connect(_on_balloon_choice_committed)
-
-func _on_balloon_line_typed(speaker: String, body: String) -> void:
-	append_line(speaker, body)
-
-func _on_balloon_choice_committed(options: PackedStringArray, chosen_index: int) -> void:
-	append_choice_set(options, chosen_index)
 
 
 func _set_closed_immediate() -> void:
