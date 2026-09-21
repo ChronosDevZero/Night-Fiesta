@@ -6,6 +6,7 @@ extends RefCounted
 const ACTION_ENTER: StringName = &"enter"
 const ACTION_MOUSE_LEFT: StringName = &"mouse_left_click"
 const ACTION_MIDDLE_MOUSE: StringName = &"middle_mouse_button"
+const ACTION_TOGGLE_LOG: StringName = &"toggle_log"
 
 var tick_stamp: int = -1
 
@@ -14,6 +15,7 @@ var _wheel_scroll_speed: float = 0.0
 var _last_wheel_time: float = 0.0
 var _enter_just_pressed: bool = false
 var _mouse_left_just_pressed: bool = false
+var _toggle_log_just_pressed: bool = false
 
 
 func setup(host: Node) -> void:
@@ -27,6 +29,7 @@ func refresh(p_tick_stamp: int) -> void:
 		_last_wheel_time = 0.0
 		_enter_just_pressed = false
 		_mouse_left_just_pressed = false
+		_toggle_log_just_pressed = false
 
 
 func record_enter() -> void:
@@ -34,6 +37,9 @@ func record_enter() -> void:
 
 func record_mouse_left() -> void:
 	_mouse_left_just_pressed = true
+
+func record_toggle_log() -> void:
+	_toggle_log_just_pressed = true
 
 func record_wheel_scroll(direction: int) -> void:
 	var now: float = Time.get_ticks_msec() / 1000.0
@@ -56,6 +62,8 @@ func sample(kind: int) -> Variant:
 			return _consume_wheel_scroll()
 		Enums.InputKind.ENTER:
 			return _consume_enter()
+		Enums.InputKind.TOGGLE_LOG:
+			return _consume_toggle_log()
 		_:
 			if OS.is_debug_build():
 				push_warning("InputSnapshot.sample: unhandled InputKind %s" % kind)
@@ -85,3 +93,9 @@ func _consume_enter() -> bool:
 		_enter_just_pressed = false
 		return true
 	return Input.is_action_just_pressed(ACTION_ENTER)
+
+func _consume_toggle_log() -> bool:
+	if _toggle_log_just_pressed:
+		_toggle_log_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_TOGGLE_LOG)

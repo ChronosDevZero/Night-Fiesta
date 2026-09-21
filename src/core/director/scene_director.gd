@@ -1,6 +1,7 @@
 class_name SceneDirector
 extends Node
 
+signal scene_started(node: SceneNode)
 signal scene_finished(node: SceneNode)
 signal game_ended
 
@@ -15,6 +16,7 @@ var _busy: bool = false
 var _playing: SceneNode
 var _end_scene: bool = false
 var _end_game: bool = false
+var _playback_paused: bool = false
 
 
 func init(
@@ -36,6 +38,13 @@ func init(
 	builder = p_builder
 
 
+func set_playback_paused(paused: bool) -> void:
+	_playback_paused = paused
+
+func is_playback_paused() -> bool:
+	return _playback_paused
+
+
 func play_node(node: SceneNode) -> void:
 	if _busy:
 		push_error("SceneDirector.play_node: already running; ignoring.")
@@ -47,6 +56,7 @@ func play_node(node: SceneNode) -> void:
 	_playing = node
 	_end_scene = false
 	_end_game = false
+	scene_started.emit(node)
 	_catalogue = builder.build(node.scene_id)
 	var lines: PackedStringArray = _read_instruction_lines(node.instruction_path)
 	if lines.is_empty() and not node.instruction_path.is_empty():
@@ -54,10 +64,12 @@ func play_node(node: SceneNode) -> void:
 		return
 	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
 	for step: InstructionStep in steps:
+		await _wait_while_paused()
 		if step.should_wait:
 			await step.action.call()
 		else:
 			step.action.call()
+		await _wait_while_paused()
 		if _end_game:
 			_finish_play()
 			game_ended.emit()
@@ -69,6 +81,11 @@ func play_node(node: SceneNode) -> void:
 	_finish_play()
 	if should_emit_finished:
 		scene_finished.emit(finished_node)
+
+
+func _wait_while_paused() -> void:
+	while _playback_paused:
+		await get_tree().process_frame
 
 
 func run_transition(transition_id: Enums.TransitionId) -> void:

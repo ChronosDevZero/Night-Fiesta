@@ -1,10 +1,11 @@
 class_name BalloonChoices
 extends Control
-## Choice list + slide/fade for BalloonHandler. DialogueResponsesMenu stays the addon widget.
+## Choice list + slide/fade for BalloonHandler. DialogueResponsesMenu stays the addon view.
 
 
 const SLIDE_PX: float = 420.0
 const DURATION: float = 0.3
+const _DISABLED_NEXT_ACTION: StringName = &"__nf_choice_accept_disabled__"
 
 @onready var menu: DialogueResponsesMenu = $ResponsesMenu
 
@@ -14,7 +15,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	menu.next_action = InputSnapshot.ACTION_ENTER
+	menu.next_action = _DISABLED_NEXT_ACTION
 
 
 func hide_immediate() -> void:
@@ -38,6 +39,7 @@ func _rest_position() -> Vector2:
 
 func set_responses(responses: Array) -> void:
 	menu.responses = responses
+	_strip_addon_accept()
 
 
 func play_in() -> void:
@@ -46,6 +48,7 @@ func play_in() -> void:
 	menu.show()
 	menu.modulate.a = 0.0
 	await get_tree().process_frame
+	_strip_addon_accept()
 	var rest: Vector2 = _rest_position()
 	menu.position = _offscreen_position(rest)
 	_tween = TransitionTweenFactory.create(
@@ -81,3 +84,56 @@ func play_out() -> void:
 	)
 	await _tween.finished
 	hide_immediate()
+
+
+## View-only: strip addon accept paths. Items are Labels (not BaseButton) so nothing activates.
+func _strip_addon_accept() -> void:
+	menu.next_action = _DISABLED_NEXT_ACTION
+	for item: Variant in menu.get_menu_items():
+		var control: Control = item as Control
+		if control == null:
+			continue
+		_disconnect_signal(control.gui_input)
+
+func _disconnect_signal(sig: Signal) -> void:
+	var connections: Array = sig.get_connections()
+	for connection: Dictionary in connections:
+		var callable: Callable = connection["callable"]
+		if sig.is_connected(callable):
+			sig.disconnect(callable)
+
+
+func get_focused_response() -> DialogueResponse:
+	for item: Variant in menu.get_menu_items():
+		var control: Control = item as Control
+		if control == null or not control.has_focus():
+			continue
+		return _response_from_item(control)
+	return null
+
+func get_response_at_point(global_pos: Vector2) -> DialogueResponse:
+	for item: Variant in menu.get_menu_items():
+		var control: Control = item as Control
+		if control == null:
+			continue
+		if not control.get_global_rect().has_point(global_pos):
+			continue
+		return _response_from_item(control)
+	return null
+
+func _response_from_item(item: Control) -> DialogueResponse:
+	if "Disallowed" in item.name:
+		return null
+	if not item.has_meta("response"):
+		return null
+	var response: DialogueResponse = item.get_meta("response") as DialogueResponse
+	if response == null or not response.is_allowed:
+		return null
+	return response
+
+
+func set_chrome_muted(muted: bool) -> void:
+	if muted:
+		menu.modulate.a = 0.55
+	elif is_open:
+		menu.modulate.a = 1.0

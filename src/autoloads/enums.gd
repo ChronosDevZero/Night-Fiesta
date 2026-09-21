@@ -30,6 +30,7 @@ enum InputKind {
 	MIDDLE_MOUSE_BUTTON,
 	MOUSE_WHEEL_SCROLL,
 	ENTER,
+	TOGGLE_LOG,
 }
 
 enum SceneId {

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_responses"]
 [ext_resource type="Script" uid="uid://yhksqob2i0se" path="res://scenes/balloon/balloon_choices.gd" id="4_choices"]
 [ext_resource type="Script" uid="uid://7u7iyiqmn438" path="res://scenes/balloon/balloon_dialogue_box.gd" id="5_dialogue_box"]
+[ext_resource type="Script" path="res://scenes/balloon/balloon_choice_item.gd" id="6_choice_item"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
 content_margin_left = 19.0
@@ -97,6 +98,12 @@ Button/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
 Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
 Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Label/colors/font_color = Color(0.92, 0.86, 0.74, 1)
+Label/colors/font_focus_color = Color(0.98, 0.9, 0.7, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/font_sizes/font_size = 16
+Label/styles/focus = SubResource("StyleBoxFlat_btn_focus")
+Label/styles/normal = SubResource("StyleBoxFlat_btn_normal")
 MarginContainer/constants/margin_bottom = 14
 MarginContainer/constants/margin_left = 12
 MarginContainer/constants/margin_right = 36
@@ -272,10 +279,13 @@ alignment = 1
 script = ExtResource("3_responses")
 response_template = NodePath("ResponseExample")
 
-[node name="ResponseExample" type="Button" parent="Balloon/ChoicesHost/ResponsesMenu" unique_id=1719812841]
+[node name="ResponseExample" type="Label" parent="Balloon/ChoicesHost/ResponsesMenu" unique_id=1719812841]
 custom_minimum_size = Vector2(384, 38)
 layout_mode = 2
+mouse_filter = 0
 text = "Response example"
+vertical_alignment = 1
+script = ExtResource("6_choice_item")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=848159662]
 unique_name_in_owner = true
