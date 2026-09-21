@@ -20,6 +20,7 @@ const _CHOICE_SET_SCENE: PackedScene = preload("res://scenes/log/log_choice_set.
 @onready var _chrome_toggle: Control = %ChromeToggle
 
 var _animator: LogAnimator
+var _chrome_animator: LogChromeAnimator
 var _is_open: bool = false
 var _wants_open: bool = false
 var _entry_count: int = 0
@@ -30,10 +31,14 @@ var _input_registrar: InputRegistrar
 func _ready() -> void:
 	add_to_group(&"log_handler")
 	_animator = LogAnimator.new(self, _panel, _veil)
+	_chrome_animator = LogChromeAnimator.new(self, _chrome_toggle)
 	_set_closed_immediate()
+	_chrome_animator.bind()
 	_register_input()
 
 func _exit_tree() -> void:
+	if _chrome_animator != null:
+		_chrome_animator.stop()
 	_unregister_input()
 
 

@@ -1,9 +1,10 @@
 class_name NovelOrchestrator
 extends Node
 
-## VN presentation root: Transition / Dialogue / Log + log open/close wiring.
+## VN presentation root: Background / Transition / Dialogue / Log + log open/close wiring.
 
 
+@onready var background_handler: BackgroundHandler = $BackgroundHandler
 @onready var transition_handler: TransitionHandler = $TransitionHandler
 @onready var dialogue_handler: DialogueHandler = $DialogueHandler
 @onready var log_handler: LogHandler = $LogHandler
@@ -41,10 +42,14 @@ func _clear_orchestrator_handlers() -> void:
 	var director: SceneDirector = orchestrator.director
 	if director == null:
 		return
+	if director.background_handler == background_handler:
+		director.background_handler = null
 	if director.transition_handler == transition_handler:
 		director.transition_handler = null
 	if director.dialogue_handler == dialogue_handler:
 		director.dialogue_handler = null
+	if director.log_handler == log_handler:
+		director.log_handler = null
 
 
 func _wire() -> void:
@@ -58,24 +63,18 @@ func _wire() -> void:
 	orchestrator.dialogue_handler = dialogue_handler
 	var director: SceneDirector = orchestrator.director
 	if director != null:
+		director.background_handler = background_handler
 		director.transition_handler = transition_handler
 		director.dialogue_handler = dialogue_handler
+		director.log_handler = log_handler
 	transition_handler.set_covered(true)
 	_log_push_mover = LogPushMover.new(self)
-	_wire_log(director)
+	_wire_log()
 
 
-func _wire_log(director: SceneDirector) -> void:
+func _wire_log() -> void:
 	log_handler.open_started.connect(_on_log_open_started)
 	log_handler.close_started.connect(_on_log_close_started)
-	if director == null:
-		push_error("NovelOrchestrator._wire_log: director is null")
-		return
-	director.scene_started.connect(_on_scene_started_clear_log)
-
-
-func _on_scene_started_clear_log(_node: SceneNode) -> void:
-	log_handler.clear_lines()
 
 
 func _on_log_open_started() -> void:

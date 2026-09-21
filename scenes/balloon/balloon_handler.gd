@@ -32,6 +32,7 @@ var _presentation_frozen: bool = false
 var _input_service: InputService
 var _input_registrar: InputRegistrar
 var _accepting_choice: bool = false
+var _pending_choices: bool = false
 
 var dialogue_line: DialogueLine:
 	set(value):
@@ -118,6 +119,7 @@ func start(
 	_set_confirm_enabled(true)
 	_set_choice_accept_enabled(false)
 	_accepting_choice = false
+	_pending_choices = false
 	if not cue.is_empty():
 		start_from_cue = cue
 	show()
@@ -161,6 +163,9 @@ func _set_action_enabled(action_id: StringName, enabled: bool) -> void:
 
 func _apply_dialogue_line() -> void:
 	is_waiting_for_input = false
+	_pending_choices = false
+	_set_confirm_enabled(false)
+	_set_choice_accept_enabled(false)
 	balloon_dialogue_box.set_speaker(dialogue_line.character)
 	balloon_dialogue_box.prepare_line(dialogue_line)
 	
@@ -168,15 +173,18 @@ func _apply_dialogue_line() -> void:
 		await _animator.play_choices_out()
 	else:
 		balloon_choices.hide_immediate()
-	_set_confirm_enabled(true)
-	_set_choice_accept_enabled(false)
 	balloon_choices.set_responses(dialogue_line.responses)
 	
-	if not balloon_dialogue_box.is_open:
+	var has_text: bool = not dialogue_line.text.strip_edges().is_empty()
+	var choice_only: bool = dialogue_line.responses.size() > 0 and not has_text
+	if not balloon_dialogue_box.is_open and not choice_only:
 		await _animator.play_dialogue_box_in()
 	
+	if not choice_only:
+		_set_confirm_enabled(true)
 	await balloon_dialogue_box.present_text()
-	_emit_line_typed()
+	if has_text:
+		_emit_line_typed()
 	await _continue_after_typing()
 
 func _emit_line_typed() -> void:
@@ -211,10 +219,20 @@ func _continue_voice() -> void:
 	next(dialogue_line.next_id)
 
 func _continue_choices() -> void:
+	if dialogue_line.text.strip_edges().is_empty():
+		await _reveal_choices()
+		return
+	_pending_choices = true
+	_continue_wait_for_input()
+
+func _reveal_choices() -> void:
 	_set_confirm_enabled(false)
-	_set_choice_accept_enabled(true)
+	_set_choice_accept_enabled(false)
 	balloon_dialogue_box.release_gui_focus()
+	if balloon_dialogue_box.is_open:
+		await _animator.play_dialogue_box_out()
 	await _animator.play_choices_in()
+	_set_choice_accept_enabled(true)
 
 func _continue_timed() -> void:
 	var wait_sec: float = (
@@ -242,6 +260,7 @@ func _begin_close() -> void:
 	if _is_closing:
 		return
 	_is_closing = true
+	_pending_choices = false
 	_set_choice_accept_enabled(false)
 	_set_confirm_enabled(false)
 	_set_input_blocked(true)
@@ -262,6 +281,8 @@ func _close_sequence() -> void:
 
 
 func _on_dialogue_confirm(inputs: Dictionary) -> void:
+	if _is_hud_animating():
+		return
 	if not _dialogue_confirm_fired(inputs):
 		return
 	if balloon_dialogue_box.is_typing():
@@ -271,6 +292,10 @@ func _on_dialogue_confirm(inputs: Dictionary) -> void:
 		return
 	is_waiting_for_input = false
 	balloon_dialogue_box.hide_continue_icon()
+	if _pending_choices:
+		_pending_choices = false
+		await _reveal_choices()
+		return
 	next(dialogue_line.next_id)
 
 func _dialogue_confirm_fired(inputs: Dictionary) -> bool:
@@ -291,6 +316,8 @@ func _dialogue_box_clicked(inputs: Dictionary) -> bool:
 
 
 func _on_dialogue_choice_accept(inputs: Dictionary) -> void:
+	if _is_hud_animating():
+		return
 	if not balloon_choices.is_open or _accepting_choice:
 		return
 	var response: DialogueResponse = _choice_response_from_inputs(inputs)
@@ -314,11 +341,15 @@ func _accept_choice(response: DialogueResponse) -> void:
 		return
 	_accepting_choice = true
 	_set_choice_accept_enabled(false)
+	_set_confirm_enabled(false)
 	_emit_choice_committed(response)
 	if balloon_choices.is_open:
 		await _animator.play_choices_out()
 	_accepting_choice = false
 	next(response.next_id)
+
+func _is_hud_animating() -> bool:
+	return balloon_dialogue_box.is_animating() or balloon_choices.is_animating()
 
 func _emit_choice_committed(response: DialogueResponse) -> void:
 	if dialogue_line == null:

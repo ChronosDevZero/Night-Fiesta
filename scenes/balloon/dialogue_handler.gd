@@ -11,7 +11,6 @@ signal dialogue_finished(resource: DialogueResource)
 
 var _log_handler: LogHandler
 var _busy: bool = false
-var _log_smoke: LogHeadlessSmoke = LogHeadlessSmoke.new()
 
 
 func set_log_handler(p_log_handler: LogHandler) -> void:
@@ -81,18 +80,10 @@ func _drive_headless(balloon: BalloonHandler) -> void:
 		get_tree().quit(1)
 		return
 	var used_box_click: bool = false
-	var did_log_smoke: bool = false
 	var elapsed: float = 0.0
 	while elapsed < _DRIVE_TIMEOUT_SEC:
 		if not is_instance_valid(balloon) or not balloon.visible:
 			return
-		if (
-			not did_log_smoke
-			and not balloon.balloon_dialogue_box.is_typing()
-			and _log_smoke.entry_count(self) > 0
-		):
-			did_log_smoke = true
-			await _log_smoke.run_once(self)
 		if balloon.balloon_dialogue_box.is_typing() or balloon.is_waiting_for_input:
 			if not used_box_click:
 				used_box_click = true

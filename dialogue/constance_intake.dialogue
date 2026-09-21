@@ -1,0 +1,86 @@
+using GameStateManager
+
+~ start
+do reset_for_client("constance", 2)
+Constance: Santa Maria, what have I gotten myself into…
+Constance: You are familiar with curses, I trust?
+Cia: Intimately.
+Constance: Good. My name is Constance, perhaps you can help me.
+Cia: Perhaps. I'll need you to answer a few questions first.
+Constance: Of course. Of course.
+=> opening
+
+~ opening
+- What is your date of birth?
+	do add_info(1)
+	Constance: Easter Sunday of 1891. I was a miracle.
+	Cia: Noted.
+	=> after_opening
+- Your occupation?
+	do add_info(1)
+	Constance: I give faith and hope to the dispossessed of Chaves.
+	Cia: Missionary then?
+	Constance: Yes, all my life.
+	=> after_opening
+- Your place of birth?
+	do add_info(1)
+	Constance: San Bruno, madam.
+	Cia: Ever take a trip to the states?
+	Constance: Yes, once to New Orleans. It was all quite too much for me.
+	Cia: Not surprising. New Orleans is a lot for anyone.
+	=> after_opening
+
+~ after_opening
+Cia: [i]What the hell is a nun doing in a place like this?[/i]
+=> probing
+
+~ probing
+- You asked if I knew about curses?
+	do add_info(4)
+	Constance: Yes? You do?
+	Cia: Are you asking for you or someone else?
+	Constance: For myself. I fear something terrible has gotten ahold of me, and I'm not powerful enough to stop it. I was hoping you were the lord's answer to my prayers.
+	Cia: I'd be surprised.
+	Constance: Then you discount yourself.
+	=> piercing
+- Tell me about your mission work.
+	do add_info(2)
+	Constance: It is deeply fulfilling, but spiritually dangerous.
+	Cia: But not physically.
+	Constance: Not often. But occasionally there are accidents.
+	=> piercing
+- What're you doing messing with spirit magic?
+	do add_info(4)
+	Constance: I prayed and this place appeared. I needed advice, and it seems you may hold the answer.
+	Cia: What were you praying for advice about?
+	Constance: A terrible curse that afflicts me. I fear it is more than I can bear on my own.
+	=> piercing
+
+~ piercing
+- This curse. Do you know how you got it? [if info >= 6 /]
+	do add_info(10)
+	Constance: I have my suspicions…
+	Cia: I need to know before I pass this along to my employer.
+	Constance: There was an accident on the cliffside one day, and I… I fear the spirit blamed me.
+	Cia: That sounds quite troubling. I can see why you came here.
+	Constance: I'm glad you understand. Perhaps you can fix this?
+	Cia: [i]I've killed plenty of people and never been cursed. Mine weren't accidents, either.[/i]
+	=> END
+- Do you know anyone who would want to hurt you? [if info >= 4 /]
+	do add_info(4)
+	Constance: Not living, no…
+	Cia: Dead, then.
+	Constance: There was an accident on the cliffside… I may have been blamed.
+	Cia: And you think the spirit cursed you.
+	Constance: It has! I swear it, things haven't been the same since that day.
+	Constance: Please, you are my last hope for redemption. You must be the divine intervention I prayed for.
+	Cia: [i]I've killed plenty of people and never been cursed. Mine weren't accidents, either.[/i]
+	=> END
+- Do you know how much danger you're putting yourself in coming here?
+	do add_info(4)
+	Constance: I'm aware of the risk, there is no need to lecture me.
+	Constance: I cannot abandon my mission, yet you are my only supplier of spiritual weaponry.
+	Constance: I cannot fight this curse alone.
+	=> END
+- Say nothing.
+	=> END

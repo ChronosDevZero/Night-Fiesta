@@ -3,7 +3,7 @@ extends MarginContainer
 ## Nameplate, typewriter, continue icon, and slide/fade for BalloonHandler.
 
 
-const _NAME_LINE_BOX_WIDTH_RATIO: float = 0.04
+const _NAME_LINE_BOX_WIDTH_RATIO: float = 0.12
 const DURATION: float = 0.35
 
 @onready var _character_label: RichTextLabel = %CharacterLabel
@@ -35,6 +35,9 @@ func hide_immediate() -> void:
 	hide()
 	_set_visuals(_rest_offset_top, _rest_offset_bottom, 1.0)
 	_continue_icon.hide()
+
+func is_animating() -> bool:
+	return _tween != null and _tween.is_valid()
 
 func _stop_animation() -> void:
 	if _tween != null and _tween.is_valid():

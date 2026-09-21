@@ -38,9 +38,15 @@ static func _compile_line(raw: String, director: SceneDirector) -> InstructionSt
 			return _compile_builder(tokens, should_wait, director, raw)
 		"dialogue":
 			return _compile_dialogue(tokens, should_wait, director, raw)
+		"background":
+			return _compile_background(tokens, should_wait, director, raw)
+		"delay":
+			return _compile_delay(tokens, should_wait, director, raw)
+		"clear_log":
+			return _bind_method(director, "clear_log", [], should_wait, raw)
 		"end_scene":
 			return _bind_method(director, "request_end_scene", [], should_wait, raw)
-		"end_game":
+		"end_game", "quit":
 			return _bind_method(director, "request_end_game", [], should_wait, raw)
 		_:
 			push_error("InstructionCompiler: unknown kind '%s' in '%s'" % [kind, raw])
@@ -110,6 +116,49 @@ static func _compile_dialogue(
 		should_wait,
 		raw,
 	)
+
+
+static func _compile_background(
+	tokens: PackedStringArray,
+	should_wait: bool,
+	director: SceneDirector,
+	raw: String,
+) -> InstructionStep:
+	if tokens.size() != 3 or tokens[1] != "set":
+		push_error(
+			"InstructionCompiler: background expects [background] [set] [file_name], got '%s'"
+			% raw
+		)
+		return null
+	if tokens[2].is_empty():
+		push_error("InstructionCompiler: background file_name is empty in '%s'" % raw)
+		return null
+	return _bind_method(
+		director,
+		"set_background",
+		[StringName(tokens[2])],
+		should_wait,
+		raw,
+	)
+
+
+static func _compile_delay(
+	tokens: PackedStringArray,
+	should_wait: bool,
+	director: SceneDirector,
+	raw: String,
+) -> InstructionStep:
+	if tokens.size() != 2:
+		push_error("InstructionCompiler: delay expects [delay] [milliseconds], got '%s'" % raw)
+		return null
+	if not tokens[1].is_valid_int():
+		push_error("InstructionCompiler: delay ms must be an int, got '%s' in '%s'" % [tokens[1], raw])
+		return null
+	var milliseconds: int = tokens[1].to_int()
+	if milliseconds < 0:
+		push_error("InstructionCompiler: delay ms must be >= 0, got '%s'" % raw)
+		return null
+	return _bind_method(director, "delay_ms", [milliseconds], should_wait, raw)
 
 
 static func _bind_method(

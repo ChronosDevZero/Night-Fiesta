@@ -1,0 +1,80 @@
+using GameStateManager
+
+~ start
+do reset_for_client("pepper", 0)
+Pepper: I'm Pepper! Pepper Wilde. Because I'm spicy, and wild!
+Cia: What an ignominious start.
+Pepper: Whatever you say! I hear you can talk to dead people. I'll bet that'd show up the people at the King Tut excavation.
+Cia: I'm sure my employer would be happy to help. I have a few questions before we get started.
+=> opening
+
+~ opening
+- Age, please.
+	do add_info(1)
+	Pepper: Hehe, you know that's impolite to ask a lady.
+	Cia: Miss Pepper, both of us have some work to do before we live up to that title.
+	Pepper: Yeah, yeah. I was born in '07, so I'm twenty now.
+	Cia: [i]Interesting. Very young to be showing up the King Tut excavation, or to be on expeditions in the first place.[/i]
+	=> probing
+- Occupation?
+	do add_info(1)
+	Pepper: Student of archaeology at the University of Pennsylvania! Soon to be an expert adventurer!
+	Cia: Of course. And clearly not afraid of spiritual consequences.
+	Pepper: That's because I'm the bravest.
+	Cia: That's a word for it.
+	Cia: [i]Hm, I probably could have guessed that from her previous answer.[/i]
+	=> probing
+- Place of birth?
+	do add_info(2)
+	Pepper: Oh, um… Is that really necessary?
+	Cia: It helps the process, yes.
+	Pepper: It's Plainwell, Michigan…
+	Pepper: Promise not to tell anyone?
+	Cia: Outside my employer, yes.
+	Cia: [i]That was an oddly cagey response. I wonder if she's hiding anything else.[/i]
+	=> probing
+
+~ probing
+- Who are you hoping to contact?
+	do add_info(2)
+	Pepper: Oh, anyone important from a long time ago! Preferably someone that knows about primo dig sites.
+	Cia: You know, most people have someone in mind before they come here.
+	Pepper: That's me! Full of surprises!
+	Cia: [i]She lacks direction. Someone interested in archaeology should be able to give a name.[/i]
+	=> piercing
+- What's your hometown like?
+	do add_info(4)
+	Pepper: Well, Plainwell gave me this great opportunity to study in Pennsylvania.
+	Pepper: Wouldn't be here if it wasn't for them, right?
+	Cia: [i]Very insecure about her hometown. That might be my opening.[/i]
+	=> piercing
+- Where exactly did you get that coat?
+	do add_info(1)
+	Pepper: Oh, this old thing?
+	Pepper: I got it off a magazine. Makes me look distinguished, but fun, doesn't it?
+	Cia: Of course.
+	Cia: [i]Sounds like she wants to be trendy, but doesn't know how.[/i]
+	=> piercing
+
+~ piercing
+- Why are you ashamed of your hometown? [if info >= 4 /]
+	do add_info(10)
+	Pepper: W-What? Hehe, I'm not…
+	Pepper: Um…
+	Pepper: I'm more than a Plainwell girl, aren't I?
+	Cia: We'll find out.
+	=> END
+- Why come here instead of studying harder? [if info >= 3 /]
+	do add_info(4)
+	Pepper: Well, why not come to the source, right?
+	Pepper: Besides, this is better than reading some dusty old books.
+	Cia: A bold viewpoint for an academic.
+	=> END
+- What are you running from?
+	Pepper: What? I'm not running from anything.
+	Pepper: I'm running toward the future!
+	Cia: Right.
+	Cia: [i]That might have been projection on my part.[/i]
+	=> END
+- Say nothing.
+	=> END

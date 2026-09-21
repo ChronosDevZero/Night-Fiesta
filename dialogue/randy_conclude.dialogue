@@ -1,0 +1,29 @@
+using GameStateManager
+
+~ start
+{{ client_speaker }}: Promise you won't shoot me on the way out?
+Cia: I'm not the one you need to worry about.
+=> endings
+
+~ endings
+- Admit you're a rum-running front. [if info >= 12 /]
+	do mark_left()
+	Cia: You're right, we're a rum running front. But there's not an investigator in town who'll do anything about it.
+	{{ client_speaker }}: Disappointing, but not surprising. I only wish you'd find a more respectable front.
+	{{ client_speaker }}: Trading in spirits is one thing, but convincing folks you can talk to them?
+	{{ client_speaker }}: Have a nice day, madam.
+	Cia: Likewise.
+	: ({{ client_speaker }} leaves.)
+	=> END
+- Accept his challenge for the employer. [if info >= 12 /]
+	do mark_joined()
+	Cia: My employer accepts your challenge. Head on in.
+	{{ client_speaker }}: I'm so glad.
+	: ({{ client_speaker }} heads inside the tent.)
+	=> END
+- Say his business is none of yours.
+	do mark_joined()
+	Cia: Whatever your business, it's none of mine. Head on in.
+	{{ client_speaker }}: I'm sure I haven't the faintest idea what you mean.
+	: ({{ client_speaker }} heads inside the tent.)
+	=> END

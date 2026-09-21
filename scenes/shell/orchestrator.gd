@@ -27,7 +27,7 @@ func _boot() -> void:
 	director.set_stage_owner(self)
 	director.game_ended.connect(_on_game_ended)
 	add_child(director)
-	scene_tree = SceneNodeTreeBuilder.build_example()
+	scene_tree = SceneNodeTreeBuilder.build_scene_nodes()
 	scene_tree.init(director)
 	scene_tree.start()
 

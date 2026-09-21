@@ -9,6 +9,8 @@ const _RESOURCE_WAIT_TIMEOUT_SEC: float = 10.0
 
 var transition_handler: TransitionHandler
 var dialogue_handler: DialogueHandler
+var background_handler: BackgroundHandler
+var log_handler: LogHandler
 var builder: SceneBuilder
 
 var _catalogue: SceneBuildingItemsCatalogue
@@ -146,6 +148,46 @@ func play_dialogue(file_name: StringName, cue: String) -> void:
 		push_error("SceneDirector.play_dialogue: dialogue_handler is null")
 		return
 	await dialogue_handler.play(resource, cue)
+
+
+
+func set_background(file_name: StringName) -> void:
+	if file_name == &"":
+		push_error("SceneDirector.set_background: file_name is empty")
+		return
+	if background_handler == null:
+		push_error("SceneDirector.set_background: background_handler is null")
+		return
+	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.BACKGROUND, file_name)
+	if item == null:
+		push_error("SceneDirector.set_background: missing %s in catalogue" % file_name)
+		return
+	if not item.loaded or item.resource == null:
+		push_error("SceneDirector.set_background: %s not loaded" % file_name)
+		return
+	var texture: Texture2D = item.resource as Texture2D
+	if texture == null:
+		push_error("SceneDirector.set_background: %s is not a Texture2D" % file_name)
+		return
+	background_handler.set_background(texture)
+
+
+
+func delay_ms(milliseconds: int) -> void:
+	if milliseconds < 0:
+		push_error("SceneDirector.delay_ms: milliseconds must be >= 0 (got %s)" % milliseconds)
+		return
+	if milliseconds == 0:
+		return
+	var seconds: float = milliseconds / 1000.0
+	await get_tree().create_timer(seconds).timeout
+
+
+func clear_log() -> void:
+	if log_handler == null:
+		push_error("SceneDirector.clear_log: log_handler is null")
+		return
+	log_handler.clear_lines()
 
 
 func request_end_scene() -> void:

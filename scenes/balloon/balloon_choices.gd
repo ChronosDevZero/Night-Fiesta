@@ -16,6 +16,7 @@ var _tween: Tween
 
 func _ready() -> void:
 	menu.next_action = _DISABLED_NEXT_ACTION
+	menu.hide_failed_responses = true
 
 
 func hide_immediate() -> void:
@@ -24,6 +25,9 @@ func hide_immediate() -> void:
 	menu.hide()
 	menu.position = _rest_position()
 	menu.modulate.a = 1.0
+
+func is_animating() -> bool:
+	return _tween != null and _tween.is_valid()
 
 func _stop_animation() -> void:
 	if _tween != null and _tween.is_valid():

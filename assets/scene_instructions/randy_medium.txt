@@ -1,0 +1,8 @@
+[builder] [wait_resource] [packed_scene] [novel_orchestrator.tscn] [wait]
+[builder] [wait_resource] [background] [tent_bg.png] [wait]
+[background] [set] [tent_bg.png] [wait]
+[transition] [fade_from_black] [wait]
+[builder] [wait_resource] [dialogue] [randy_medium.dialogue] [wait]
+[dialogue] [play] [randy_medium.dialogue] [start] [wait]
+[transition] [fade_to_black] [wait]
+[end_scene]
