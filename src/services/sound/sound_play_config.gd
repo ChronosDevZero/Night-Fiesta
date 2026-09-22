@@ -37,8 +37,8 @@ func _init(
 	stream = p_stream
 	kind = p_kind
 	id = p_id
-	position = p_position
 	loop = p_loop
+	position = p_position
 	volume_db = p_volume_db
 	pitch_scale = p_pitch_scale
 	from_position = p_from_position
