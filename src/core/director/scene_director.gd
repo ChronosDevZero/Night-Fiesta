@@ -14,6 +14,8 @@ var actor_handler: ActorHandler
 var log_handler: LogHandler
 var builder: SceneBuilder
 var game_state: GameState
+## Linked from tree.token. Reused on normal advance; reminted after god hop.
+var play_token: CancellationToken
 
 var _catalogue: SceneBuildingItemsCatalogue
 var _stage_owner: Node
@@ -22,6 +24,9 @@ var _playing: SceneNode
 var _end_scene: bool = false
 var _end_game: bool = false
 var _playback_paused: bool = false
+## Captured at play start — remint must not revive a cancelled coroutine.
+var _active_play_token: CancellationToken
+var _play_generation: int = 0
 
 
 func init(
@@ -43,8 +48,25 @@ func init(
 	game_state = p_game_state
 
 
+func bind_play_token(tree_token: CancellationToken) -> void:
+	if tree_token == null:
+		push_error("SceneDirector.bind_play_token: tree_token is null")
+		return
+	play_token = CancellationToken.create_linked(tree_token)
+	builder.bind_play_token(play_token)
+
+
+func remint_play_token(tree_token: CancellationToken) -> void:
+	# Prior play_token is already cancelled via tree cascade.
+	bind_play_token(tree_token)
+
+
 func set_stage_owner(p_stage_owner: Node) -> void:
 	_stage_owner = p_stage_owner
+
+
+func get_stage_owner() -> Node:
+	return _stage_owner
 
 
 func set_playback_paused(paused: bool) -> void:
@@ -54,6 +76,19 @@ func is_playback_paused() -> bool:
 	return _playback_paused
 
 
+func is_busy() -> bool:
+	return _busy
+
+
+## God hop: invalidate in-flight play_node so a new play can start immediately.
+func abort_play_for_hop() -> void:
+	_play_generation += 1
+	_end_scene = false
+	_end_game = false
+	_playback_paused = false
+	_finish_play()
+
+
 func play_node(node: SceneNode) -> void:
 	if _busy:
 		push_error("SceneDirector.play_node: already running; ignoring.")
@@ -61,6 +96,12 @@ func play_node(node: SceneNode) -> void:
 	if node == null:
 		push_error("SceneDirector.play_node: node is null.")
 		return
+	if play_token == null:
+		push_error("SceneDirector.play_node: play_token is null")
+		return
+	_play_generation += 1
+	var generation: int = _play_generation
+	_active_play_token = play_token
 	_busy = true
 	_playing = node
 	_end_scene = false
@@ -70,24 +111,34 @@ func play_node(node: SceneNode) -> void:
 	if _stage_owner != null:
 		_stage_owner.call(&"despawn_packed_not_in", plan)
 	_catalogue = builder.build(node.scene_id)
+	if _is_play_stale(generation):
+		return
 	var lines: PackedStringArray = _read_instruction_lines(node.instruction_path)
 	if lines.is_empty() and not node.instruction_path.is_empty():
-		_finish_play()
+		if generation == _play_generation:
+			_finish_play()
 		return
 	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
 	for step: InstructionStep in steps:
 		await _wait_while_paused()
+		if _is_play_stale(generation):
+			return
 		if step.should_wait:
 			await step.action.call()
 		else:
 			step.action.call()
 		await _wait_while_paused()
+		if _is_play_stale(generation):
+			return
 		if _end_game:
-			_finish_play()
-			game_ended.emit()
+			if generation == _play_generation:
+				_finish_play()
+				game_ended.emit()
 			return
 		if _end_scene:
 			break
+	if generation != _play_generation:
+		return
 	var finished_node: SceneNode = _playing
 	var should_emit_finished: bool = _end_scene
 	_finish_play()
@@ -97,7 +148,21 @@ func play_node(node: SceneNode) -> void:
 
 func _wait_while_paused() -> void:
 	while _playback_paused:
+		if _is_play_cancelled():
+			return
 		await get_tree().process_frame
+
+
+func _is_play_cancelled() -> bool:
+	return _active_play_token != null and _active_play_token.is_cancellation_requested()
+
+
+func _is_play_stale(generation: int) -> bool:
+	if generation != _play_generation or _is_play_cancelled():
+		if generation == _play_generation:
+			_finish_play()
+		return true
+	return false
 
 
 func run_transition(transition_id: Enums.TransitionId) -> void:
@@ -113,6 +178,7 @@ func wait_for_resource(asset_type: Enums.AssetType, resource_name: StringName) -
 		asset_type,
 		resource_name,
 		_RESOURCE_WAIT_TIMEOUT_SEC,
+		_active_play_token,
 	)
 	if not loaded_ok:
 		return
@@ -174,14 +240,19 @@ func run_many(lines: Array) -> void:
 
 
 func _run_compiled(lines: PackedStringArray) -> void:
+	var generation: int = _play_generation
 	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
 	for step: InstructionStep in steps:
 		await _wait_while_paused()
+		if generation != _play_generation or _is_play_cancelled():
+			return
 		if step.should_wait:
 			await step.action.call()
 		else:
 			step.action.call()
 		await _wait_while_paused()
+		if generation != _play_generation or _is_play_cancelled():
+			return
 
 
 
@@ -266,8 +337,12 @@ func delay_ms(milliseconds: int) -> void:
 		return
 	if milliseconds == 0:
 		return
-	var seconds: float = milliseconds / 1000.0
-	await get_tree().create_timer(seconds).timeout
+	var generation: int = _play_generation
+	var deadline_msec: int = Time.get_ticks_msec() + milliseconds
+	while Time.get_ticks_msec() < deadline_msec:
+		if generation != _play_generation or _is_play_cancelled():
+			return
+		await get_tree().process_frame
 
 
 func clear_log() -> void:

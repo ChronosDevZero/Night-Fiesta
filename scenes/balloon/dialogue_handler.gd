@@ -11,6 +11,7 @@ signal dialogue_finished(resource: DialogueResource)
 
 var _log_handler: LogHandler
 var _busy: bool = false
+var _abort_requested: bool = false
 
 
 func set_log_handler(p_log_handler: LogHandler) -> void:
@@ -35,6 +36,7 @@ func play(
 		push_error("DialogueHandler.play: cue is empty.")
 		return
 	_busy = true
+	_abort_requested = false
 	var ended: Array = [false]
 	var on_ended := func(ended_resource: DialogueResource) -> void:
 		if ended_resource != resource:
@@ -55,9 +57,26 @@ func play(
 	if DisplayServer.get_name() == "headless":
 		await _drive_headless(balloon)
 	while not ended[0]:
+		if _abort_requested:
+			break
 		await get_tree().process_frame
+	if _abort_requested and DialogueManager.dialogue_ended.is_connected(on_ended):
+		DialogueManager.dialogue_ended.disconnect(on_ended)
 	_busy = false
+	_abort_requested = false
+	if not ended[0]:
+		return
 	dialogue_finished.emit(resource)
+
+
+## Force-end in-flight dialogue (god-mode cancel). Unblocks play() await.
+func abort() -> void:
+	if not _busy:
+		return
+	_abort_requested = true
+	var balloon: BalloonHandler = get_tree().get_first_node_in_group(&"balloon_handler") as BalloonHandler
+	if balloon != null and is_instance_valid(balloon):
+		balloon.queue_free()
 
 
 func _bind_balloon_to_log(balloon: BalloonHandler) -> void:

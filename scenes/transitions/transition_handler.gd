@@ -23,12 +23,18 @@ func start_transition(id: Enums.TransitionId, duration: float = -1.0) -> void:
 	if id == Enums.TransitionId.NONE:
 		push_error("TransitionHandler.start_transition: id is NONE.")
 		return
-	
+
 	_busy = true
 	var played: bool = await _executor.play(id, duration)
 	_busy = false
 	if played:
 		transition_finished.emit(id)
+
+
+func stop() -> void:
+	if _executor != null:
+		_executor.stop()
+	_busy = false
 
 
 func set_covered(covered: bool) -> void:

@@ -18,69 +18,54 @@ const _RANDY_CONCLUDE: String = _INSTRUCTIONS_DIR + "randy_conclude.txt"
 
 
 static func build_scene_nodes() -> SceneNodeTree:
-	var randy_conclude: SceneNode = SceneNode.new(
-		Enums.SceneId.RANDY_CONCLUDE,
-		_RANDY_CONCLUDE,
-		null,
-	)
-	var randy_medium: SceneNode = SceneNode.new(
-		Enums.SceneId.RANDY_MEDIUM,
-		_RANDY_MEDIUM,
-		randy_conclude,
-	)
-	var randy_intake: SceneNode = SceneNode.new(
-		Enums.SceneId.RANDY_INTAKE,
-		_RANDY_INTAKE,
-		randy_medium,
-	)
-	var constance_conclude: SceneNode = SceneNode.new(
-		Enums.SceneId.CONSTANCE_CONCLUDE,
-		_CONSTANCE_CONCLUDE,
-		randy_intake,
-	)
-	var constance_medium: SceneNode = SceneNode.new(
-		Enums.SceneId.CONSTANCE_MEDIUM,
-		_CONSTANCE_MEDIUM,
-		constance_conclude,
-	)
-	var constance_intake: SceneNode = SceneNode.new(
-		Enums.SceneId.CONSTANCE_INTAKE,
-		_CONSTANCE_INTAKE,
-		constance_medium,
-	)
-	var michael_conclude: SceneNode = SceneNode.new(
-		Enums.SceneId.MICHAEL_CONCLUDE,
-		_MICHAEL_CONCLUDE,
-		constance_intake,
-	)
-	var michael_medium: SceneNode = SceneNode.new(
-		Enums.SceneId.MICHAEL_MEDIUM,
-		_MICHAEL_MEDIUM,
-		michael_conclude,
-	)
-	var michael_intake: SceneNode = SceneNode.new(
-		Enums.SceneId.MICHAEL_INTAKE,
-		_MICHAEL_INTAKE,
-		michael_medium,
-	)
-	var pepper_conclude: SceneNode = SceneNode.new(
-		Enums.SceneId.PEPPER_CONCLUDE,
-		_PEPPER_CONCLUDE,
-		michael_intake,
-	)
-	var pepper_medium: SceneNode = SceneNode.new(
-		Enums.SceneId.PEPPER_MEDIUM,
-		_PEPPER_MEDIUM,
-		pepper_conclude,
-	)
-	var pepper_intake: SceneNode = SceneNode.new(
-		Enums.SceneId.PEPPER_INTAKE,
-		_PEPPER_INTAKE,
-		pepper_medium,
-	)
-	var intro: SceneNode = SceneNode.new(
-		Enums.SceneId.INTRO,
-		_INTRO,
-		pepper_intake,
-	)
-	return SceneNodeTree.new(intro)
+	var next_node: SceneNode = null
+	var beats: Array[Dictionary] = _night_beats()
+	for i in range(beats.size() - 1, -1, -1):
+		var beat: Dictionary = beats[i]
+		next_node = SceneNode.new(
+			beat["id"] as Enums.SceneId,
+			beat["path"] as String,
+			next_node,
+		)
+	return SceneNodeTree.new(next_node)
+
+
+static func build_debug_scene_nodes() -> DebugSceneNodeTree:
+	var next_node: DebugSceneNode = null
+	var beats: Array[Dictionary] = _night_beats()
+	for i in range(beats.size() - 1, -1, -1):
+		var beat: Dictionary = beats[i]
+		next_node = DebugSceneNode.new(
+			beat["id"] as Enums.SceneId,
+			beat["path"] as String,
+			next_node,
+		)
+	_wire_debug_prev(next_node)
+	return DebugSceneNodeTree.new(next_node)
+
+
+static func _wire_debug_prev(first: DebugSceneNode) -> void:
+	var previous: DebugSceneNode = null
+	var current: DebugSceneNode = first
+	while current != null:
+		current.prev = previous
+		previous = current
+		current = current.next as DebugSceneNode
+
+
+static func _night_beats() -> Array[Dictionary]:
+	return [
+		{"id": Enums.SceneId.INTRO, "path": _INTRO},
+		{"id": Enums.SceneId.PEPPER_INTAKE, "path": _PEPPER_INTAKE},
+		{"id": Enums.SceneId.PEPPER_MEDIUM, "path": _PEPPER_MEDIUM},
+		{"id": Enums.SceneId.PEPPER_CONCLUDE, "path": _PEPPER_CONCLUDE},
+		{"id": Enums.SceneId.MICHAEL_INTAKE, "path": _MICHAEL_INTAKE},
+		{"id": Enums.SceneId.MICHAEL_MEDIUM, "path": _MICHAEL_MEDIUM},
+		{"id": Enums.SceneId.MICHAEL_CONCLUDE, "path": _MICHAEL_CONCLUDE},
+		{"id": Enums.SceneId.CONSTANCE_INTAKE, "path": _CONSTANCE_INTAKE},
+		{"id": Enums.SceneId.CONSTANCE_MEDIUM, "path": _CONSTANCE_MEDIUM},
+		{"id": Enums.SceneId.CONSTANCE_CONCLUDE, "path": _CONSTANCE_CONCLUDE},
+		{"id": Enums.SceneId.RANDY_INTAKE, "path": _RANDY_INTAKE},
+		{"id": Enums.SceneId.RANDY_MEDIUM, "path": _RANDY_MEDIUM},
+		{"id": Enums.SceneId.RANDY_CONCLUDE, "path": _RANDY_CONCLUDE},
+	]

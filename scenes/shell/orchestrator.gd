@@ -5,12 +5,17 @@ extends Node
 ## Later slice: shared event bus for cross-system news (Orchestrator does not own those signals).
 ## Stage spawn: plan PACKED_SCENE waits auto-instance under this node (idempotent by file name).
 
+## When true, boots DebugSceneNodeTree + Q/W/R god nav (host = this node).
+@export var god_mode: bool = false
+
 var transition_handler: TransitionHandler
 var dialogue_handler: DialogueHandler
 var builder: SceneBuilder
 var director: SceneDirector
 var scene_tree: SceneNodeTree
 var game_state: GameState
+## Cancel only on game close. Never on god hop.
+var root_token: CancellationToken
 
 ## file_name (with extension) → live instance under this Orchestrator.
 var _stage_instances: Dictionary[StringName, Node] = {}
@@ -20,7 +25,12 @@ func _ready() -> void:
 	call_deferred("_boot")
 
 
+func _exit_tree() -> void:
+	_unregister_god_nav()
+
+
 func _boot() -> void:
+	root_token = CancellationToken.new()
 	game_state = GameState.new()
 	builder = SceneBuilder.new()
 	director = SceneDirector.new()
@@ -29,8 +39,18 @@ func _boot() -> void:
 	director.set_stage_owner(self)
 	director.game_ended.connect(_on_game_ended)
 	add_child(director)
-	scene_tree = SceneNodeTreeBuilder.build_scene_nodes()
+	if god_mode:
+		scene_tree = SceneNodeTreeBuilder.build_debug_scene_nodes()
+	else:
+		scene_tree = SceneNodeTreeBuilder.build_scene_nodes()
 	scene_tree.init(director)
+	scene_tree.bind_root_token(root_token)
+	if god_mode:
+		var debug_tree: DebugSceneNodeTree = scene_tree as DebugSceneNodeTree
+		if debug_tree == null:
+			push_error("Orchestrator._boot: god_mode tree is not DebugSceneNodeTree")
+		else:
+			debug_tree.register_nav_input(self)
 	scene_tree.start()
 
 
@@ -78,5 +98,18 @@ func despawn_packed_not_in(plan: Dictionary) -> void:
 			instance.queue_free()
 
 
+func despawn_all_packed() -> void:
+	despawn_packed_not_in({})
+
+
+func _unregister_god_nav() -> void:
+	var debug_tree: DebugSceneNodeTree = scene_tree as DebugSceneNodeTree
+	if debug_tree != null:
+		debug_tree.unregister_nav_input()
+
+
 func _on_game_ended() -> void:
+	_unregister_god_nav()
+	if root_token != null:
+		root_token.cancel()
 	get_tree().quit(0)

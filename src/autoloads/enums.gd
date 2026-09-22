@@ -44,6 +44,9 @@ enum InputKind {
 	MOUSE_WHEEL_SCROLL,
 	ENTER,
 	TOGGLE_LOG,
+	GOD_MODE_PREV,
+	GOD_MODE_NEXT,
+	GOD_MODE_REPLAY,
 }
 
 enum SceneId {

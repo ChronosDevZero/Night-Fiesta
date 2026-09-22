@@ -59,6 +59,22 @@ func clear() -> void:
 			rect.queue_free()
 
 
+func is_on_stage(file_name: StringName) -> bool:
+	if not _stage.has(file_name):
+		return false
+	return is_instance_valid(_stage[file_name])
+
+
+func get_on_stage_count() -> int:
+	return _stage.size()
+
+
+func get_stage_rect(file_name: StringName) -> TextureRect:
+	if not is_on_stage(file_name):
+		return null
+	return _stage[file_name]
+
+
 func _fade_in(
 	file_name: StringName,
 	texture: Texture2D,
@@ -121,9 +137,9 @@ func _layout_rect(rect: TextureRect, slot: Enums.ActorSlot, zoom: float) -> void
 	var viewport_size: Vector2 = ActorLayoutHelper.DEFAULT_VIEWPORT
 	var viewport: Viewport = get_viewport()
 	if viewport != null:
-		var visible: Vector2 = viewport.get_visible_rect().size
-		if visible.x > 0.0 and visible.y > 0.0:
-			viewport_size = visible
+		var visible_size: Vector2 = viewport.get_visible_rect().size
+		if visible_size.x > 0.0 and visible_size.y > 0.0:
+			viewport_size = visible_size
 	var laid_out: Rect2 = ActorLayoutHelper.layout_rect(
 		viewport_size,
 		slot,

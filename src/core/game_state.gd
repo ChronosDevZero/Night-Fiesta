@@ -32,6 +32,20 @@ func reset_for_client(actor_id: StringName, index: int = -1) -> void:
 	state_changed.emit()
 
 
+## Full wipe for god-mode hop (outcomes + visit + speaker).
+func reset_all() -> void:
+	current_actor_id = &""
+	info = 0
+	scene_id = &""
+	client_index = 0
+	outcome_joined = false
+	visit_resolved = false
+	randy_revealed = false
+	client_speaker = ""
+	outcomes.clear()
+	state_changed.emit()
+
+
 func add_info(delta: int) -> void:
 	info += delta
 	state_changed.emit()

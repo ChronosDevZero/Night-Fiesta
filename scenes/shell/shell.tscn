@@ -1,10 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://beur2qhjgtiuf"]
 
-[ext_resource type="Script" path="res://scenes/shell/orchestrator.gd" id="1_orchestrator"]
+[ext_resource type="Script" uid="uid://t7kg0xwhxj18" path="res://scenes/shell/orchestrator.gd" id="1_orchestrator"]
 
-[node name="Shell" type="Node"]
+[node name="Shell" type="Node" unique_id=2087287817]
 
-[node name="Orchestrator" type="Node" parent="."]
+[node name="Orchestrator" type="Node" parent="." unique_id=2133625961]
 script = ExtResource("1_orchestrator")
+god_mode = true
 
-[node name="SceneSlot" type="Node" parent="."]
+[node name="SceneSlot" type="Node" parent="." unique_id=1186610055]

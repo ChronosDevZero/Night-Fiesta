@@ -123,6 +123,11 @@ func get_entry_count() -> int:
 	return _entry_count
 
 
+## Instant close for cancel cascade. Novel owns director unpause on token cancel.
+func force_close() -> void:
+	_set_closed_immediate()
+
+
 func _register_input() -> void:
 	_input_service = ServicesManager.get_service(Enums.ServiceType.INPUT) as InputService
 	if _input_service == null:

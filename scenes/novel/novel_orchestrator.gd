@@ -11,10 +11,13 @@ extends Node
 @onready var log_handler: LogHandler = $LogHandler
 
 var orchestrator: Orchestrator
+## Linked from scene tree token on wire. New instance after god hop.
+var token: CancellationToken
 
 var _log_push_mover: LogPushMover
 var _log_effect_generation: int = 0
 var _wired: bool = false
+var _cancel_registration: CancellationRegistration
 
 
 func bind_orchestrator(p_orchestrator: Orchestrator) -> void:
@@ -30,6 +33,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_dispose_cancel_registration()
 	_clear_orchestrator_handlers()
 
 
@@ -74,6 +78,46 @@ func _wire() -> void:
 	transition_handler.set_covered(true)
 	_log_push_mover = LogPushMover.new(self)
 	_wire_log()
+	_bind_tree_token()
+
+
+func _bind_tree_token() -> void:
+	_dispose_cancel_registration()
+	if orchestrator == null or orchestrator.scene_tree == null:
+		push_error("NovelOrchestrator._bind_tree_token: scene_tree missing")
+		return
+	var tree_token: CancellationToken = orchestrator.scene_tree.token
+	if tree_token == null:
+		push_error("NovelOrchestrator._bind_tree_token: tree token is null")
+		return
+	token = CancellationToken.create_linked(tree_token)
+	_cancel_registration = token.set_on_cancelled(_on_token_cancelled)
+
+
+func _on_token_cancelled() -> void:
+	if dialogue_handler != null:
+		dialogue_handler.abort()
+	if log_handler != null:
+		log_handler.force_close()
+	if actor_handler != null:
+		actor_handler.clear()
+	if transition_handler != null:
+		transition_handler.stop()
+	if _log_push_mover != null:
+		_log_push_mover.stop()
+	_log_effect_generation += 1
+	var director: SceneDirector = _director()
+	if director != null:
+		director.set_playback_paused(false)
+	var balloon: BalloonHandler = _find_balloon()
+	if balloon != null and is_instance_valid(balloon):
+		balloon.set_presentation_frozen(false)
+		balloon.set_input_blocked(false)
+
+
+func _dispose_cancel_registration() -> void:
+	if _cancel_registration != null:
+		_cancel_registration = _cancel_registration.dispose()
 
 
 func _wire_log() -> void:
