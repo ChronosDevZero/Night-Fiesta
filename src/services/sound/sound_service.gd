@@ -41,3 +41,21 @@ func set_handler(handler: SoundHandler) -> void:
 		_handler = handler
 	else:
 		push_error("a SoundHandler is required here")
+
+func play(id: StringName):
+	_handler.play(id)
+
+func pause(id: StringName):
+	_handler.pause(id)
+
+func stop(id: StringName):
+	_handler.stop(id)
+
+func resume(id: StringName):
+	_handler.resume(id)
+
+func stop_kind(kind: Enums.SoundKind):
+	_handler.stop_kind(kind)
+
+func stop_all():
+	_handler.stop_all()

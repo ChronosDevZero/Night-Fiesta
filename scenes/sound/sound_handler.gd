@@ -58,11 +58,11 @@ func _get_stream_player(soudkind: Enums.SoundKind) -> AudioStreamPlayer:
 	var dict := _stream_player_map[soudkind]
 	var config : SoundPlayConfig
 	var lowest_priority_config_overwritable: SoundPlayConfig = null
-	for key in dict.keys():
-		config = dict[key]
+	for audio_player in dict.keys():
+		config = dict[audio_player]
 		#if no config is asign it mean that the player is free
 		if config == null:
-			return key
+			return audio_player
 		
 		# if config allow overwrite we store the lowest priority config
 		if config.allow_overwrite:
@@ -71,18 +71,58 @@ func _get_stream_player(soudkind: Enums.SoundKind) -> AudioStreamPlayer:
 	
 	if lowest_priority_config_overwritable != null:
 		var player = _used_player[lowest_priority_config_overwritable.id]
-		stop(player)
+		stop(lowest_priority_config_overwritable.id)
 		return player
 	else:
 		push_error("can not find usable AudioStreamPlayer")
 		return null
 
-func stop(player: AudioStreamPlayer) -> void:
-	var config = _used_player.find_key(player)
-	_on_player_finished(config.id)
-	_used_player.erase(config)
-	return
-
 func _on_player_finished(id: StringName) -> void:
 	player_finished.emit(id)
 	return
+
+func _id_registered(id: StringName) -> bool:
+	if not _used_player.has(id):
+		push_error("id not valid")
+		return false
+	else:
+		return true
+
+func stop(id: StringName) -> void:
+	if not _id_registered(id):
+		return
+	_used_player[id].stop()
+	_on_player_finished(id)
+	return
+
+func play(id: StringName) -> void:
+	if not _id_registered(id):
+		return
+	var player = _used_player[id]
+	player.play()
+
+
+func pause(id: StringName) -> void:
+	if not _id_registered(id):
+		return
+	var player = _used_player[id]
+	player.stream_paused = true
+
+func resume(id: StringName) -> void:
+	if not _id_registered(id):
+		return
+	var player = _used_player[id]
+	player.stream_paused = false
+
+func stop_kind(kind: Enums.SoundKind) -> void:
+	var dict_to_stop = _stream_player_map[kind]
+	for player in dict_to_stop.keys():
+		if dict_to_stop[player] != null:
+			stop(player)
+	return
+
+func stop_all() -> void:
+	stop_kind(Enums.SoundKind.OST)
+	stop_kind(Enums.SoundKind.SFX)
+	stop_kind(Enums.SoundKind.VO)
+	
