@@ -1,4 +1,5 @@
 ~ deal
+do run("[actor] [fade_in] [medium.png] [center] [0.93] [wait]")
 : (Cia raises her gun to the Medium.)
 Cia: Medical supplies. I'll make it worth your while.
 Medium: I'll bet you'd like a place to hide, too?
@@ -21,6 +22,7 @@ Medium: Two years, Cia. And the deal will be permanent.
 => END
 
 ~ renegotiate
+do run("[actor] [fade_in] [medium.png] [center] [0.93] [wait]")
 : (We return to the outside of the circus, where the three bullet holes have been patched up. "1927" appears, then fades away.)
 Cia: I've come to renegotiate.
 Medium: Your two years are up.

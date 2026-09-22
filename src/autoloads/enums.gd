@@ -24,6 +24,19 @@ enum TransitionId {
 	FADE_FROM_BLACK,
 }
 
+enum ActorTransitionId {
+	NONE,
+	FADE_IN,
+	FADE_OUT,
+}
+
+enum ActorSlot {
+	NONE,
+	LEFT,
+	RIGHT,
+	CENTER,
+}
+
 enum InputKind {
 	MOUSE_POSITION,
 	MOUSE_LEFT_JUST_PRESSED,

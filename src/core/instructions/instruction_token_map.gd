@@ -7,6 +7,19 @@ const _TRANSITION_TO_STR: Dictionary[int, String] = {
 	Enums.TransitionId.FADE_FROM_BLACK: "fade_from_black",
 }
 
+const _ACTOR_TRANSITION_TO_STR: Dictionary[int, String] = {
+	Enums.ActorTransitionId.NONE: "none",
+	Enums.ActorTransitionId.FADE_IN: "fade_in",
+	Enums.ActorTransitionId.FADE_OUT: "fade_out",
+}
+
+const _ACTOR_SLOT_TO_STR: Dictionary[int, String] = {
+	Enums.ActorSlot.NONE: "none",
+	Enums.ActorSlot.LEFT: "left",
+	Enums.ActorSlot.RIGHT: "right",
+	Enums.ActorSlot.CENTER: "center",
+}
+
 const _ASSET_TYPE_TO_STR: Dictionary[int, String] = {
 	Enums.AssetType.NONE: "none",
 	Enums.AssetType.BACKGROUND: "background",
@@ -30,6 +43,32 @@ static func transition_to_string(transition_id: Enums.TransitionId) -> String:
 	if not _TRANSITION_TO_STR.has(transition_id):
 		return ""
 	return _TRANSITION_TO_STR[transition_id]
+
+
+static func actor_transition_from_string(name: String) -> Enums.ActorTransitionId:
+	var key: Variant = _ACTOR_TRANSITION_TO_STR.find_key(name)
+	if key == null:
+		return Enums.ActorTransitionId.NONE
+	return key as Enums.ActorTransitionId
+
+
+static func actor_transition_to_string(transition_id: Enums.ActorTransitionId) -> String:
+	if not _ACTOR_TRANSITION_TO_STR.has(transition_id):
+		return ""
+	return _ACTOR_TRANSITION_TO_STR[transition_id]
+
+
+static func actor_slot_from_string(name: String) -> Enums.ActorSlot:
+	var key: Variant = _ACTOR_SLOT_TO_STR.find_key(name)
+	if key == null:
+		return Enums.ActorSlot.NONE
+	return key as Enums.ActorSlot
+
+
+static func actor_slot_to_string(slot: Enums.ActorSlot) -> String:
+	if not _ACTOR_SLOT_TO_STR.has(slot):
+		return ""
+	return _ACTOR_SLOT_TO_STR[slot]
 
 
 static func asset_type_from_string(name: String) -> Enums.AssetType:

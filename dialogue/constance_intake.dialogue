@@ -1,5 +1,3 @@
-using GameStateManager
-
 ~ start
 do reset_for_client("constance", 2)
 Constance: Santa Maria, what have I gotten myself into…

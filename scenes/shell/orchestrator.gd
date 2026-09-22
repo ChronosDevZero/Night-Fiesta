@@ -10,6 +10,7 @@ var dialogue_handler: DialogueHandler
 var builder: SceneBuilder
 var director: SceneDirector
 var scene_tree: SceneNodeTree
+var game_state: GameState
 
 ## file_name (with extension) → live instance under this Orchestrator.
 var _stage_instances: Dictionary[StringName, Node] = {}
@@ -20,10 +21,11 @@ func _ready() -> void:
 
 
 func _boot() -> void:
+	game_state = GameState.new()
 	builder = SceneBuilder.new()
 	director = SceneDirector.new()
 	director.name = "SceneDirector"
-	director.init(null, null, builder)
+	director.init(null, null, builder, game_state)
 	director.set_stage_owner(self)
 	director.game_ended.connect(_on_game_ended)
 	add_child(director)

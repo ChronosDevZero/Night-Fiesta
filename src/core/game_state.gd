@@ -1,5 +1,6 @@
-extends Node
-## Live night snapshot. Dialogue and directors read/write here — not a second private copy.
+class_name GameState
+extends RefCounted
+## Live night snapshot. Owned by Orchestrator; passed into dialogue as extra_game_states.
 
 
 signal state_changed

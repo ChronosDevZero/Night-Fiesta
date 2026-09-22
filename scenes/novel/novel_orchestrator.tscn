@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/novel/novel_orchestrator.gd" id="1_novel"]
 [ext_resource type="PackedScene" path="res://scenes/transitions/transition_handler.tscn" id="2_transition"]
 [ext_resource type="Script" path="res://scenes/balloon/dialogue_handler.gd" id="3_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/log/log_handler.tscn" id="4_log"]
 [ext_resource type="Script" path="res://scenes/background/background_handler.gd" id="5_bg"]
+[ext_resource type="PackedScene" path="res://scenes/actors/actor_handler.tscn" id="6_actors"]
 
 [node name="NovelOrchestrator" type="Node"]
 script = ExtResource("1_novel")
@@ -12,6 +13,8 @@ script = ExtResource("1_novel")
 [node name="BackgroundHandler" type="CanvasLayer" parent="."]
 layer = -100
 script = ExtResource("5_bg")
+
+[node name="ActorHandler" parent="." instance=ExtResource("6_actors")]
 
 [node name="TransitionHandler" parent="." instance=ExtResource("2_transition")]
 

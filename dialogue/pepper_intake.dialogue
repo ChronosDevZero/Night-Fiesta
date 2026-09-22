@@ -1,5 +1,3 @@
-using GameStateManager
-
 ~ start
 do reset_for_client("pepper", 0)
 Pepper: I'm Pepper! Pepper Wilde. Because I'm spicy, and wild!

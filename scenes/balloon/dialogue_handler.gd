@@ -17,7 +17,11 @@ func set_log_handler(p_log_handler: LogHandler) -> void:
 	_log_handler = p_log_handler
 
 
-func play(resource: DialogueResource, cue: String) -> void:
+func play(
+	resource: DialogueResource,
+	cue: String,
+	extra_game_states: Array = [],
+) -> void:
 	if _busy:
 		push_error("DialogueHandler.play: already running; ignoring.")
 		return
@@ -37,7 +41,11 @@ func play(resource: DialogueResource, cue: String) -> void:
 			push_error("DialogueHandler.play: unexpected dialogue_ended resource")
 		ended[0] = true
 	DialogueManager.dialogue_ended.connect(on_ended, CONNECT_ONE_SHOT)
-	var balloon_node: Node = DialogueManager.show_dialogue_balloon(resource, cue)
+	var balloon_node: Node = DialogueManager.show_dialogue_balloon(
+		resource,
+		cue,
+		extra_game_states,
+	)
 	var balloon: BalloonHandler = balloon_node as BalloonHandler
 	if balloon == null:
 		push_error("DialogueHandler.play: balloon is not BalloonHandler")

@@ -1,5 +1,3 @@
-using GameStateManager
-
 ~ start
 do reset_for_client("michael", 1)
 Michael: Hello.[wait=1.5]

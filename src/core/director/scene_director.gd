@@ -10,8 +10,10 @@ const _RESOURCE_WAIT_TIMEOUT_SEC: float = 10.0
 var transition_handler: TransitionHandler
 var dialogue_handler: DialogueHandler
 var background_handler: BackgroundHandler
+var actor_handler: ActorHandler
 var log_handler: LogHandler
 var builder: SceneBuilder
+var game_state: GameState
 
 var _catalogue: SceneBuildingItemsCatalogue
 var _stage_owner: Node
@@ -26,14 +28,19 @@ func init(
 	p_transition_handler: TransitionHandler,
 	p_dialogue_handler: DialogueHandler,
 	p_builder: SceneBuilder,
+	p_game_state: GameState,
 ) -> void:
 	if p_builder == null:
 		push_error("SceneDirector.init: builder is null")
+		return
+	if p_game_state == null:
+		push_error("SceneDirector.init: game_state is null")
 		return
 	# Handlers may be null at Orchestrator boot; NovelOrchestrator binds them when spawned.
 	transition_handler = p_transition_handler
 	dialogue_handler = p_dialogue_handler
 	builder = p_builder
+	game_state = p_game_state
 
 
 func set_stage_owner(p_stage_owner: Node) -> void:
@@ -147,7 +154,34 @@ func play_dialogue(file_name: StringName, cue: String) -> void:
 	if dialogue_handler == null:
 		push_error("SceneDirector.play_dialogue: dialogue_handler is null")
 		return
-	await dialogue_handler.play(resource, cue)
+	if game_state == null:
+		push_error("SceneDirector.play_dialogue: game_state is null")
+		return
+	await dialogue_handler.play(resource, cue, [game_state, self])
+
+
+## Run one instruction line from dialogue (same bracket syntax as scene files).
+func run(line: String) -> void:
+	await _run_compiled(PackedStringArray([line]))
+
+
+## Run several instruction lines in order (honours each line's [wait] and playback pause).
+func run_many(lines: Array) -> void:
+	var packed := PackedStringArray()
+	for item: Variant in lines:
+		packed.append(str(item))
+	await _run_compiled(packed)
+
+
+func _run_compiled(lines: PackedStringArray) -> void:
+	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
+	for step: InstructionStep in steps:
+		await _wait_while_paused()
+		if step.should_wait:
+			await step.action.call()
+		else:
+			step.action.call()
+		await _wait_while_paused()
 
 
 
@@ -171,6 +205,59 @@ func set_background(file_name: StringName) -> void:
 		return
 	background_handler.set_background(texture)
 
+
+func run_actor_transition(
+	file_name: StringName,
+	transition_id: Enums.ActorTransitionId,
+	slot: Enums.ActorSlot = Enums.ActorSlot.NONE,
+	zoom: float = 1.0,
+) -> void:
+	if file_name == &"":
+		push_error("SceneDirector.run_actor_transition: file_name is empty")
+		return
+	if transition_id == Enums.ActorTransitionId.NONE:
+		push_error("SceneDirector.run_actor_transition: transition_id is NONE")
+		return
+	if actor_handler == null:
+		push_error("SceneDirector.run_actor_transition: actor_handler is null")
+		return
+	var texture: Texture2D = null
+	if transition_id == Enums.ActorTransitionId.FADE_IN:
+		texture = _resolve_actor_texture(file_name)
+		if texture == null:
+			return
+		if slot == Enums.ActorSlot.NONE:
+			push_error("SceneDirector.run_actor_transition: fade_in requires a slot")
+			return
+		if zoom <= 0.0:
+			push_error("SceneDirector.run_actor_transition: zoom must be > 0 (got %s)" % zoom)
+			return
+	await actor_handler.play_transition(file_name, texture, slot, transition_id, -1.0, zoom)
+
+
+func clear_actors() -> void:
+	if actor_handler == null:
+		push_error("SceneDirector.clear_actors: actor_handler is null")
+		return
+	actor_handler.clear()
+
+
+func _resolve_actor_texture(file_name: StringName) -> Texture2D:
+	if _catalogue == null:
+		push_error("SceneDirector._resolve_actor_texture: catalogue is null")
+		return null
+	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.ACTOR_SPRITE, file_name)
+	if item == null:
+		push_error("SceneDirector._resolve_actor_texture: missing %s in catalogue" % file_name)
+		return null
+	if not item.loaded or item.resource == null:
+		push_error("SceneDirector._resolve_actor_texture: %s not loaded" % file_name)
+		return null
+	var texture: Texture2D = item.resource as Texture2D
+	if texture == null:
+		push_error("SceneDirector._resolve_actor_texture: %s is not a Texture2D" % file_name)
+		return null
+	return texture
 
 
 func delay_ms(milliseconds: int) -> void:

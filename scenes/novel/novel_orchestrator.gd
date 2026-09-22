@@ -1,10 +1,11 @@
 class_name NovelOrchestrator
 extends Node
 
-## VN presentation root: Background / Transition / Dialogue / Log + log open/close wiring.
+## VN presentation root: Background / Actors / Transition / Dialogue / Log + log wiring.
 
 
 @onready var background_handler: BackgroundHandler = $BackgroundHandler
+@onready var actor_handler: ActorHandler = $ActorHandler
 @onready var transition_handler: TransitionHandler = $TransitionHandler
 @onready var dialogue_handler: DialogueHandler = $DialogueHandler
 @onready var log_handler: LogHandler = $LogHandler
@@ -44,6 +45,8 @@ func _clear_orchestrator_handlers() -> void:
 		return
 	if director.background_handler == background_handler:
 		director.background_handler = null
+	if director.actor_handler == actor_handler:
+		director.actor_handler = null
 	if director.transition_handler == transition_handler:
 		director.transition_handler = null
 	if director.dialogue_handler == dialogue_handler:
@@ -64,6 +67,7 @@ func _wire() -> void:
 	var director: SceneDirector = orchestrator.director
 	if director != null:
 		director.background_handler = background_handler
+		director.actor_handler = actor_handler
 		director.transition_handler = transition_handler
 		director.dialogue_handler = dialogue_handler
 		director.log_handler = log_handler

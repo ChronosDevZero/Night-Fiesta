@@ -18,6 +18,11 @@ const _paths_by_file_name: Dictionary[StringName, String] = {
 	&"randy_conclude.dialogue": "res://dialogue/randy_conclude.dialogue",
 	&"line_bg.png": "res://assets/backgrounds/line_bg.png",
 	&"tent_bg.png": "res://assets/backgrounds/tent_bg.png",
+	&"pepper_wilde.png": "res://assets/character_sprites/pepper_wilde.png",
+	&"michael_gumont.png": "res://assets/character_sprites/michael_gumont.png",
+	&"constance_peterson.png": "res://assets/character_sprites/constance_peterson.png",
+	&"randy_sommers.png": "res://assets/character_sprites/randy_sommers.png",
+	&"medium.png": "res://assets/character_sprites/medium.png",
 	&"novel_orchestrator.tscn": "res://scenes/novel/novel_orchestrator.tscn",
 }
 
