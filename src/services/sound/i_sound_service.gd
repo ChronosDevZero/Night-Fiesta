@@ -1,20 +1,20 @@
 class_name ISoundService
 extends IService
 
-func play(id: StringName):
+func play(_config: SoundPlayConfig) -> void:
 	push_error("ISoundService.play must be overridden")
 
-func pause(id: StringName):
+func pause(_config: SoundPlayConfig) -> void:
 	push_error("ISoundService.play must be overridden")
 
-func stop(id: StringName):
+func stop(_config: SoundPlayConfig) -> void:
 	push_error("ISoundService.play must be overridden")
 
-func resume(id: StringName):
+func resume(_config: SoundPlayConfig) -> void:
 	push_error("ISoundService.play must be overridden")
 
-func stop_kind(kind: Enums.SoundKind):
+func stop_kind(_kind: Enums.SoundKind) -> void:
 	push_error("ISoundService.play must be overridden")
 
-func stop_all():
+func stop_all() -> void:
 	push_error("ISoundService.play must be overridden")

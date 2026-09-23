@@ -10,6 +10,7 @@ script = ExtResource("1_ech4s")
 [node name="OST_AudioStreamPlayer_1" type="AudioStreamPlayer" parent="OST_pool" unique_id=608496305]
 
 [node name="OST_AudioStreamPlayer_2" type="AudioStreamPlayer" parent="OST_pool" unique_id=1199927635]
+volume_db = -27.465
 
 [node name="OST_AudioStreamPlayer_3" type="AudioStreamPlayer" parent="OST_pool" unique_id=1541375382]
 
