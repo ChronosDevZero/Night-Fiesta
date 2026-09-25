@@ -36,6 +36,8 @@ static func _compile_line(raw: String, director: SceneDirector) -> InstructionSt
 			return _compile_transition(tokens, should_wait, director, raw)
 		"builder":
 			return _compile_builder(tokens, should_wait, director, raw)
+		"spawner":
+			return _compile_spawner(tokens, should_wait, director, raw)
 		"dialogue":
 			return _compile_dialogue(tokens, should_wait, director, raw)
 		"background":
@@ -91,6 +93,30 @@ static func _compile_builder(
 		director,
 		"wait_for_resource",
 		[asset_type, StringName(tokens[3])],
+		should_wait,
+		raw,
+	)
+
+
+static func _compile_spawner(
+	tokens: PackedStringArray,
+	should_wait: bool,
+	director: SceneDirector,
+	raw: String,
+) -> InstructionStep:
+	if tokens.size() != 3 or tokens[1] != "ensure":
+		push_error(
+			"InstructionCompiler: spawner expects [spawner] [ensure] [file_name], got '%s'"
+			% raw
+		)
+		return null
+	if tokens[2].is_empty():
+		push_error("InstructionCompiler: spawner file_name is empty in '%s'" % raw)
+		return null
+	return _bind_method(
+		director,
+		"ensure_spawned",
+		[StringName(tokens[2])],
 		should_wait,
 		raw,
 	)

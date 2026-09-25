@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://ct2hoyg0as811"]
 
 [ext_resource type="Script" path="res://scenes/novel/novel_orchestrator.gd" id="1_novel"]
 [ext_resource type="PackedScene" path="res://scenes/transitions/transition_handler.tscn" id="2_transition"]
@@ -7,18 +7,18 @@
 [ext_resource type="Script" path="res://scenes/background/background_handler.gd" id="5_bg"]
 [ext_resource type="PackedScene" path="res://scenes/actors/actor_handler.tscn" id="6_actors"]
 
-[node name="NovelOrchestrator" type="Node"]
+[node name="NovelOrchestrator" type="Node" unique_id=1961778895]
 script = ExtResource("1_novel")
 
-[node name="BackgroundHandler" type="CanvasLayer" parent="."]
+[node name="BackgroundHandler" type="CanvasLayer" parent="." unique_id=1043378871]
 layer = -100
 script = ExtResource("5_bg")
 
-[node name="ActorHandler" parent="." instance=ExtResource("6_actors")]
+[node name="ActorHandler" parent="." unique_id=1803960787 instance=ExtResource("6_actors")]
 
-[node name="TransitionHandler" parent="." instance=ExtResource("2_transition")]
+[node name="TransitionHandler" parent="." unique_id=1725196078 instance=ExtResource("2_transition")]
 
-[node name="DialogueHandler" type="Node" parent="."]
+[node name="DialogueHandler" type="Node" parent="." unique_id=2577583]
 script = ExtResource("3_dialogue")
 
-[node name="LogHandler" parent="." instance=ExtResource("4_log")]
+[node name="LogHandler" parent="." unique_id=1882384063 instance=ExtResource("4_log")]

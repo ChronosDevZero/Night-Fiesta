@@ -1,4 +1,4 @@
-class_name DialogueHandler
+class_name DialogueRunner
 extends Node
 
 ## Gateway for playing DialogueResources through the balloon pipeline.
@@ -6,16 +6,52 @@ extends Node
 
 const _DRIVE_TIMEOUT_SEC: float = 20.0
 const _AFTER_PULSE_SEC: float = 2.5
+const _BALLOON_SCENE: PackedScene = preload("res://scenes/balloon/balloon_handler.tscn")
 
 signal dialogue_finished(resource: DialogueResource)
 
+var _cancelable := CancelableObject.new()
+var _ref := RefObject.new()
 var _log_handler: LogHandler
+var _balloon: BalloonHandler
 var _busy: bool = false
 var _abort_requested: bool = false
 
 
+func _ready() -> void:
+	_ref.setup(self, Enums.RefObjectName.DIALOGUE_RUNNER)
+	_ref.register_ref()
+	_cancelable.ensure_bound(_on_cancelled)
+
+
+func _exit_tree() -> void:
+	_ref.unregister_ref()
+
+
+func get_object_token() -> CancellationToken:
+	return _cancelable.object_token
+
+
+func get_balloon() -> BalloonHandler:
+	if _balloon != null and is_instance_valid(_balloon):
+		return _balloon
+	return null
+
+
 func set_log_handler(p_log_handler: LogHandler) -> void:
 	_log_handler = p_log_handler
+
+
+## Optional parent lifetime. Null → self-root (standalone).
+func bind_object_token(parent_token: CancellationToken = null) -> void:
+	_cancelable.bind(parent_token, _on_cancelled)
+
+
+func _on_cancelled() -> void:
+	abort()
+	_ref.unregister_ref()
+	if is_inside_tree():
+		queue_free()
 
 
 func play(
@@ -24,59 +60,84 @@ func play(
 	extra_game_states: Array = [],
 ) -> void:
 	if _busy:
-		push_error("DialogueHandler.play: already running; ignoring.")
+		push_error("DialogueRunner.play: already running; ignoring.")
 		return
 	if _log_handler == null:
-		push_error("DialogueHandler.play: log_handler is null")
+		push_error("DialogueRunner.play: log_handler is null")
 		return
 	if resource == null:
-		push_error("DialogueHandler.play: resource is null.")
+		push_error("DialogueRunner.play: resource is null.")
 		return
 	if cue.is_empty():
-		push_error("DialogueHandler.play: cue is empty.")
+		push_error("DialogueRunner.play: cue is empty.")
 		return
 	_busy = true
 	_abort_requested = false
+	var job_token: CancellationToken = _cancelable.create_linked_token()
 	var ended: Array = [false]
 	var on_ended := func(ended_resource: DialogueResource) -> void:
 		if ended_resource != resource:
-			push_error("DialogueHandler.play: unexpected dialogue_ended resource")
+			push_error("DialogueRunner.play: unexpected dialogue_ended resource")
 		ended[0] = true
 	DialogueManager.dialogue_ended.connect(on_ended, CONNECT_ONE_SHOT)
-	var balloon_node: Node = DialogueManager.show_dialogue_balloon(
-		resource,
-		cue,
-		extra_game_states,
-	)
-	var balloon: BalloonHandler = balloon_node as BalloonHandler
+	var balloon: BalloonHandler = _spawn_balloon(resource, cue, extra_game_states)
 	if balloon == null:
-		push_error("DialogueHandler.play: balloon is not BalloonHandler")
 		_busy = false
+		if DialogueManager.dialogue_ended.is_connected(on_ended):
+			DialogueManager.dialogue_ended.disconnect(on_ended)
 		return
 	_bind_balloon_to_log(balloon)
 	if DisplayServer.get_name() == "headless":
 		await _drive_headless(balloon)
 	while not ended[0]:
-		if _abort_requested:
+		if _abort_requested or job_token.is_cancellation_requested():
 			break
 		await get_tree().process_frame
-	if _abort_requested and DialogueManager.dialogue_ended.is_connected(on_ended):
+	if (
+		(_abort_requested or job_token.is_cancellation_requested())
+		and DialogueManager.dialogue_ended.is_connected(on_ended)
+	):
 		DialogueManager.dialogue_ended.disconnect(on_ended)
 	_busy = false
 	_abort_requested = false
+	_balloon = null
 	if not ended[0]:
 		return
 	dialogue_finished.emit(resource)
 
 
+func _spawn_balloon(
+	resource: DialogueResource,
+	cue: String,
+	extra_game_states: Array,
+) -> BalloonHandler:
+	var balloon_node: Node = _BALLOON_SCENE.instantiate()
+	var balloon: BalloonHandler = balloon_node as BalloonHandler
+	if balloon == null:
+		push_error("DialogueRunner.play: balloon is not BalloonHandler")
+		if balloon_node != null:
+			balloon_node.free()
+		return null
+	balloon.bind_scene_token(_cancelable.object_token)
+	_balloon = balloon
+	DialogueManager.dialogue_started.emit(resource)
+	add_child(balloon)
+	balloon.start(resource, cue, extra_game_states)
+	return balloon
+
+
 ## Force-end in-flight dialogue (god-mode cancel). Unblocks play() await.
 func abort() -> void:
-	if not _busy:
+	if not _busy and _balloon == null:
 		return
 	_abort_requested = true
-	var balloon: BalloonHandler = get_tree().get_first_node_in_group(&"balloon_handler") as BalloonHandler
-	if balloon != null and is_instance_valid(balloon):
-		balloon.queue_free()
+	var balloon: BalloonHandler = get_balloon()
+	if balloon != null:
+		if balloon.has_method(&"cancel_object_token"):
+			balloon.cancel_object_token()
+		elif is_instance_valid(balloon):
+			balloon.queue_free()
+	_balloon = null
 
 
 func _bind_balloon_to_log(balloon: BalloonHandler) -> void:
@@ -89,7 +150,7 @@ func _bind_balloon_to_log(balloon: BalloonHandler) -> void:
 func _drive_headless(balloon: BalloonHandler) -> void:
 	var input_service: InputService = ServicesManager.get_service(Enums.ServiceType.INPUT) as InputService
 	if input_service == null:
-		push_error("DialogueHandler: InputService missing (headless)")
+		push_error("DialogueRunner: InputService missing (headless)")
 		get_tree().quit(1)
 		return
 	while is_instance_valid(balloon) and not balloon.is_node_ready():
@@ -103,7 +164,7 @@ func _drive_headless(balloon: BalloonHandler) -> void:
 		await get_tree().process_frame
 		ready_wait += get_process_delta_time()
 	if not is_instance_valid(balloon) or balloon.balloon == null or not balloon.balloon.visible:
-		push_error("DialogueHandler: balloon never shown (headless)")
+		push_error("DialogueRunner: balloon never shown (headless)")
 		get_tree().quit(1)
 		return
 	var used_box_click: bool = false
@@ -123,7 +184,7 @@ func _drive_headless(balloon: BalloonHandler) -> void:
 			await _wait_after_pulse(balloon)
 		elapsed += get_process_delta_time()
 		await get_tree().process_frame
-	push_error("DialogueHandler: headless drive timed out")
+	push_error("DialogueRunner: headless drive timed out")
 	get_tree().quit(1)
 
 

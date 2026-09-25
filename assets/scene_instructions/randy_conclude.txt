@@ -1,4 +1,5 @@
-[builder] [wait_resource] [packed_scene] [novel_orchestrator.tscn] [wait]
+[builder] [wait_resource] [packed_scene] [novel_handler.tscn] [wait]
+[spawner] [ensure] [novel_handler.tscn] [wait]
 [builder] [wait_resource] [background] [line_bg.png] [wait]
 [builder] [wait_resource] [actor_sprite] [randy_sommers.png] [wait]
 [background] [set] [line_bg.png] [wait]

@@ -8,4 +8,4 @@
 script = ExtResource("1_orchestrator")
 god_mode = true
 
-[node name="SceneSlot" type="Node" parent="." unique_id=1186610055]
+[node name="StageSlot" type="Node" parent="." unique_id=1186610055]

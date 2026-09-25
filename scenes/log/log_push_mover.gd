@@ -1,6 +1,6 @@
 class_name LogPushMover
 extends RefCounted
-## Moves the balloon HUD one viewport height on Y. Owned by NovelOrchestrator wiring.
+## Moves the balloon HUD one viewport height on Y. Owned by NovelHandler wiring.
 ## Caches rest Y on first push-out; reset_rest() if the balloon is freed mid-open.
 
 

@@ -26,6 +26,7 @@ signal choice_committed(options: PackedStringArray, chosen_index: int)
 
 var temporary_game_states: Array = []
 var is_waiting_for_input: bool = false
+var _cancelable := CancelableObject.new()
 var _animator: BalloonAnimator
 var _is_closing: bool = false
 var _presentation_frozen: bool = false
@@ -46,11 +47,28 @@ var dialogue_line: DialogueLine:
 		return dialogue_line
 
 
+func bind_scene_token(parent_token: CancellationToken = null) -> void:
+	_cancelable.bind(parent_token, _on_cancelled)
+
+
+func cancel_object_token() -> void:
+	if _cancelable.object_token != null:
+		_cancelable.object_token.cancel()
+		return
+	_on_cancelled()
+
+
+func _on_cancelled() -> void:
+	_unregister_input()
+	if is_inside_tree():
+		queue_free()
+
+
 func _ready() -> void:
-	add_to_group(&"balloon_handler")
 	_animator = BalloonAnimator.new(balloon_dialogue_box, balloon_choices)
 	_canvas_items_init()
 	_register_input()
+	_cancelable.ensure_bound(_on_cancelled)
 
 func _canvas_items_init() -> void:
 	balloon_dialogue_box.hide_immediate()
@@ -274,10 +292,7 @@ func _close_sequence() -> void:
 	if balloon_dialogue_box.is_open:
 		await _animator.play_dialogue_box_out()
 	balloon.hide()
-	if owner == null:
-		queue_free()
-	else:
-		hide()
+	queue_free()
 
 
 func _on_dialogue_confirm(inputs: Dictionary) -> void:

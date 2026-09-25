@@ -5,6 +5,8 @@ extends CanvasLayer
 
 const LAYER_ORDER: int = -50
 
+var _cancelable := CancelableObject.new()
+var _ref := RefObject.new()
 var _animator: ActorAnimator
 var _stage: Dictionary[StringName, TextureRect] = {}
 var _busy: bool = false
@@ -13,6 +15,25 @@ var _busy: bool = false
 func _ready() -> void:
 	layer = LAYER_ORDER
 	_animator = ActorAnimator.new(self)
+	_ref.setup(self, Enums.RefObjectName.ACTOR_HANDLER)
+	_ref.register_ref()
+	_cancelable.ensure_bound(_on_cancelled)
+
+
+func _exit_tree() -> void:
+	_ref.unregister_ref()
+
+
+## Optional parent lifetime. Null → self-root (standalone).
+func bind_object_token(parent_token: CancellationToken = null) -> void:
+	_cancelable.bind(parent_token, _on_cancelled)
+
+
+func _on_cancelled() -> void:
+	clear()
+	_ref.unregister_ref()
+	if is_inside_tree():
+		queue_free()
 
 
 func play_transition(
@@ -36,11 +57,12 @@ func play_transition(
 	if use_duration < 0.0:
 		use_duration = ActorAnimator.DEFAULT_DURATION
 	_busy = true
+	var job_token: CancellationToken = _cancelable.create_linked_token()
 	match transition_id:
 		Enums.ActorTransitionId.FADE_IN:
-			await _fade_in(file_name, texture, slot, use_duration, zoom)
+			await _fade_in(file_name, texture, slot, use_duration, zoom, job_token)
 		Enums.ActorTransitionId.FADE_OUT:
-			await _fade_out(file_name, use_duration)
+			await _fade_out(file_name, use_duration, job_token)
 		_:
 			push_error("ActorHandler.play_transition: unsupported id %s" % transition_id)
 	_busy = false
@@ -81,6 +103,7 @@ func _fade_in(
 	slot: Enums.ActorSlot,
 	duration: float,
 	zoom: float,
+	job_token: CancellationToken,
 ) -> void:
 	if texture == null:
 		push_error("ActorHandler._fade_in: texture is null for %s" % file_name)
@@ -91,13 +114,17 @@ func _fade_in(
 	if zoom <= 0.0:
 		push_error("ActorHandler._fade_in: zoom must be > 0 (got %s)" % zoom)
 		return
+	if job_token != null and job_token.is_cancellation_requested():
+		return
 	var rect: TextureRect = _ensure_rect(file_name)
 	rect.texture = texture
 	_layout_rect(rect, slot, zoom)
 	await _animator.play_fade_in(rect, duration)
 
 
-func _fade_out(file_name: StringName, duration: float) -> void:
+func _fade_out(file_name: StringName, duration: float, job_token: CancellationToken) -> void:
+	if job_token != null and job_token.is_cancellation_requested():
+		return
 	if not _stage.has(file_name):
 		push_error("ActorHandler._fade_out: %s is not on stage" % file_name)
 		return
@@ -107,6 +134,8 @@ func _fade_out(file_name: StringName, duration: float) -> void:
 		push_error("ActorHandler._fade_out: %s rect invalid" % file_name)
 		return
 	var completed: bool = await _animator.play_fade_out(rect, duration)
+	if job_token != null and job_token.is_cancellation_requested():
+		return
 	if completed and _stage.has(file_name) and _stage[file_name] == rect:
 		_stage.erase(file_name)
 		rect.queue_free()

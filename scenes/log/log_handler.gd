@@ -26,20 +26,39 @@ var _wants_open: bool = false
 var _entry_count: int = 0
 var _input_service: InputService
 var _input_registrar: InputRegistrar
+var _cancelable := CancelableObject.new()
+var _ref := RefObject.new()
 
 
 func _ready() -> void:
-	add_to_group(&"log_handler")
 	_animator = LogAnimator.new(self, _panel, _veil)
 	_chrome_animator = LogChromeAnimator.new(self, _chrome_toggle)
 	_set_closed_immediate()
 	_chrome_animator.bind()
 	_register_input()
+	_ref.setup(self, Enums.RefObjectName.LOG_HANDLER)
+	_ref.register_ref()
+	_cancelable.ensure_bound(_on_cancelled)
+
 
 func _exit_tree() -> void:
+	_ref.unregister_ref()
 	if _chrome_animator != null:
 		_chrome_animator.stop()
 	_unregister_input()
+
+
+## Optional parent lifetime. Null → self-root (standalone).
+func bind_object_token(parent_token: CancellationToken = null) -> void:
+	_cancelable.bind(parent_token, _on_cancelled)
+
+
+func _on_cancelled() -> void:
+	force_close()
+	_unregister_input()
+	_ref.unregister_ref()
+	if is_inside_tree():
+		queue_free()
 
 
 func append_line(speaker: String, body: String) -> void:

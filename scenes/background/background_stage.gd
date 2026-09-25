@@ -1,20 +1,40 @@
-class_name BackgroundHandler
+class_name BackgroundStage
 extends CanvasLayer
 ## Owns the stage background TextureRect. Creates it if missing, then applies textures.
 
 
 const BACKGROUND_NODE_NAME: StringName = &"Background"
 
+var _cancelable := CancelableObject.new()
+var _ref := RefObject.new()
 var _background_rect: TextureRect
 
 
 func _ready() -> void:
+	_ref.setup(self, Enums.RefObjectName.BACKGROUND_STAGE)
+	_ref.register_ref()
 	_ensure_background_rect()
+	_cancelable.ensure_bound(_on_cancelled)
+
+
+func _exit_tree() -> void:
+	_ref.unregister_ref()
+
+
+## Optional parent lifetime. Null → self-root (standalone).
+func bind_object_token(parent_token: CancellationToken = null) -> void:
+	_cancelable.bind(parent_token, _on_cancelled)
+
+
+func _on_cancelled() -> void:
+	_ref.unregister_ref()
+	if is_inside_tree():
+		queue_free()
 
 
 func set_background(texture: Texture2D) -> void:
 	if texture == null:
-		push_error("BackgroundHandler.set_background: texture is null")
+		push_error("BackgroundStage.set_background: texture is null")
 		return
 	var rect: TextureRect = _ensure_background_rect()
 	rect.texture = texture
@@ -29,7 +49,7 @@ func _ensure_background_rect() -> TextureRect:
 		return _background_rect
 	if existing != null:
 		push_error(
-			"BackgroundHandler: node '%s' exists but is not a TextureRect"
+			"BackgroundStage: node '%s' exists but is not a TextureRect"
 			% BACKGROUND_NODE_NAME
 		)
 		existing.queue_free()

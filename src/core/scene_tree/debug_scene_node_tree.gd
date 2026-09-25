@@ -1,7 +1,7 @@
 extends SceneNodeTree
 class_name DebugSceneNodeTree
 
-## Debug night chain (doubly-linked DebugSceneNode). God hop: cancel → wipe → remint → play.
+## Debug night chain (doubly-linked DebugSceneNode). God hop: abort → despawn → wipe → reset → play_node.
 
 
 const _ACTION_PREV: StringName = &"god_mode_prev"
@@ -123,14 +123,11 @@ func _hop(target: DebugSceneNode) -> void:
 
 	# New hop while hopping: cancel again (no ignore).
 	_director.abort_play_for_hop()
-	cancel_play()
-	_clear_presentation_sync()
 
-	var stage_owner: Node = _director.get_stage_owner()
-	if stage_owner != null and stage_owner.has_method(&"despawn_all_packed"):
-		stage_owner.call(&"despawn_all_packed")
+	if _director.spawner != null:
+		_director.spawner.despawn_all()
 	else:
-		push_error("DebugSceneNodeTree._hop: stage owner missing despawn_all_packed")
+		push_error("DebugSceneNodeTree._hop: spawner is null")
 
 	if _director.builder != null:
 		_director.builder.wipe_catalogue()
@@ -142,18 +139,5 @@ func _hop(target: DebugSceneNode) -> void:
 	else:
 		push_error("DebugSceneNodeTree._hop: game_state is null")
 
-	remint_from_root()
 	_current = target
 	_director.play_node(_current)
-
-
-func _clear_presentation_sync() -> void:
-	if _director.dialogue_handler != null:
-		_director.dialogue_handler.abort()
-	if _director.log_handler != null:
-		_director.log_handler.force_close()
-	if _director.actor_handler != null:
-		_director.actor_handler.clear()
-	if _director.transition_handler != null:
-		_director.transition_handler.stop()
-	_director.set_playback_paused(false)

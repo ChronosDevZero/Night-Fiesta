@@ -11,12 +11,35 @@ var _children: Array[CancellationToken] = []
 
 ## Child cancels when parent cancels (or when already cancelled). Child cancel does not affect parent.
 static func create_linked(parent: CancellationToken) -> CancellationToken:
+	var parents: Array = []
+	parents.append(parent)
+	return create_linked_many(parents)
+
+
+## Child cancels when **any** parent cancels (or when already cancelled). Child cancel does not affect parents.
+static func create_linked_many(parents: Array) -> CancellationToken:
 	var child := CancellationToken.new()
-	if parent == null:
-		push_error("CancellationToken.create_linked: parent is null")
+	if parents.is_empty():
+		push_error("CancellationToken.create_linked_many: parents is empty")
 		return child
-	parent._register_child(child)
-	if parent.is_cancellation_requested():
+
+	var any_cancelled := false
+	for i: int in range(parents.size()):
+		var parent: Variant = parents[i]
+		if parent == null:
+			push_error("CancellationToken.create_linked_many: parent at %d is null" % i)
+			continue
+		if not parent is CancellationToken:
+			push_error(
+				"CancellationToken.create_linked_many: parent at %d is not CancellationToken" % i
+			)
+			continue
+		var typed_parent: CancellationToken = parent as CancellationToken
+		typed_parent._register_child(child)
+		if typed_parent.is_cancellation_requested():
+			any_cancelled = true
+
+	if any_cancelled:
 		child.cancel()
 	return child
 

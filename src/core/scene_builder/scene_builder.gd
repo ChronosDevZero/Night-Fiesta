@@ -5,20 +5,8 @@ var _catalogue: SceneBuildingItemsCatalogue
 var _pending_tasks: int = 0
 var _running: bool = false
 var _tasks: Array[BackgroundTask] = []
-var _play_token: CancellationToken
-## Linked from director play_token. Reused on normal advance; reminted with play token.
-var build_token: CancellationToken
-
-
-func bind_play_token(play_token: CancellationToken) -> void:
-	if play_token == null:
-		push_error("SceneBuilder.bind_play_token: play_token is null")
-		return
-	_play_token = play_token
-	build_token = CancellationToken.create_linked(_play_token)
-	_pending_tasks = 0
-	_running = false
-	_tasks.clear()
+## Job token for the current build (linked from Director scene_token). Not an owner token.
+var _job_token: CancellationToken
 
 
 func wipe_catalogue() -> void:
@@ -26,15 +14,17 @@ func wipe_catalogue() -> void:
 	_pending_tasks = 0
 	_running = false
 	_tasks.clear()
+	_job_token = null
 
 
-func build(scene_id: Enums.SceneId) -> SceneBuildingItemsCatalogue:
+func build(scene_id: Enums.SceneId, job_token: CancellationToken) -> SceneBuildingItemsCatalogue:
 	if _running:
 		push_error("SceneBuilder: build already running")
 		return _catalogue
-	if build_token == null:
-		push_error("SceneBuilder.build: build_token is null (bind_play_token first)")
+	if job_token == null:
+		push_error("SceneBuilder.build: job_token is null")
 		return _catalogue
+	_job_token = CancellationToken.create_linked(job_token)
 	var plan: Dictionary = SceneConstructionPlan.plan_for(scene_id)
 	var load_plan: Dictionary = {}
 	if _catalogue == null:
@@ -154,7 +144,7 @@ func _start_type_task(instructions: Array) -> void:
 	# put Array first and break when the worker passes only the token).
 	var work := func(token: CancellationToken) -> bool:
 		return _load_type(instructions, token)
-	var task: BackgroundTask = service.create_task(work, build_token)
+	var task: BackgroundTask = service.create_task(work, _job_token)
 	_tasks.append(task)
 	var on_done := func(_payload: Variant = null) -> void:
 		_finish_type_task(task)
@@ -184,7 +174,7 @@ func _apply_load(
 	file_type: Enums.AssetType,
 	loaded_resource: Resource,
 ) -> void:
-	if build_token != null and build_token.is_cancellation_requested():
+	if _job_token != null and _job_token.is_cancellation_requested():
 		return
 	if _catalogue == null:
 		return
@@ -199,7 +189,7 @@ func _apply_load(
 func _finish_type_task(task: BackgroundTask) -> void:
 	_tasks.erase(task)
 	# Hazard #6: late finish from a cancelled build must not touch current bookkeeping.
-	if task.get_token() != build_token:
+	if task.get_token() != _job_token:
 		return
 	_pending_tasks -= 1
 	if _pending_tasks > 0:

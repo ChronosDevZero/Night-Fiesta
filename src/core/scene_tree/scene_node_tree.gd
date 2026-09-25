@@ -4,12 +4,10 @@ class_name SceneNodeTree
 ## Linked scene chain. Named SceneNodeTree because Godot owns SceneTree.
 
 var first: SceneNode
-## Linked from Orchestrator.root_token. Reminted on god hop only.
-var token: CancellationToken
 
+var _cancelable := CancelableObject.new()
 var _director: SceneDirector
 var _current: SceneNode
-var _root_token: CancellationToken
 
 
 func _init(p_first: SceneNode) -> void:
@@ -30,34 +28,25 @@ func init(p_director: SceneDirector) -> void:
 	_director.scene_finished.connect(_on_scene_finished)
 
 
-func bind_root_token(p_root_token: CancellationToken) -> void:
-	if p_root_token == null:
-		push_error("SceneNodeTree.bind_root_token: root is null")
+## Optional. Null → Tree is its own lifetime root.
+func bind_root_token(p_root_token: CancellationToken = null) -> void:
+	if _cancelable.object_token != null:
 		return
-	_root_token = p_root_token
-	token = CancellationToken.create_linked(_root_token)
+	_cancelable.bind(p_root_token, _on_object_cancelled)
 	if _director != null:
-		_director.bind_play_token(token)
+		_director.bind_lifetime_token(_cancelable.object_token)
 
 
-## God hop only: cancel cascade, then mint a fresh tree token and re-link director/builder.
-func cancel_and_remint() -> void:
-	cancel_play()
-	remint_from_root()
+func get_object_token() -> CancellationToken:
+	return _cancelable.object_token
 
 
-func cancel_play() -> void:
-	if token != null:
-		token.cancel()
-
-
-func remint_from_root() -> void:
-	if _root_token == null:
-		push_error("SceneNodeTree.remint_from_root: root token is null")
-		return
-	token = CancellationToken.create_linked(_root_token)
-	if _director != null:
-		_director.remint_play_token(token)
+func _on_object_cancelled() -> void:
+	if _director != null and _director.scene_finished.is_connected(_on_scene_finished):
+		_director.scene_finished.disconnect(_on_scene_finished)
+	_director = null
+	_current = null
+	first = null
 
 
 func start() -> void:
