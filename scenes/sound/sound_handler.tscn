@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://3qfo6i2pla57"]
+
+[ext_resource type="Script" uid="uid://3k3vaprrfjlf" path="res://scenes/sound/sound_handler.gd" id="1_ech4s"]
+
+[node name="SoundHandler" type="Node2D" unique_id=552023048]
+script = ExtResource("1_ech4s")
+
+[node name="OST_pool" type="Node" parent="." unique_id=1119569983]
+
+[node name="OST_AudioStreamPlayer_1" type="AudioStreamPlayer" parent="OST_pool" unique_id=608496305]
+
+[node name="OST_AudioStreamPlayer_2" type="AudioStreamPlayer" parent="OST_pool" unique_id=1199927635]
+volume_db = -27.465
+
+[node name="OST_AudioStreamPlayer_3" type="AudioStreamPlayer" parent="OST_pool" unique_id=1541375382]
+
+[node name="OST_AudioStreamPlayer_4" type="AudioStreamPlayer" parent="OST_pool" unique_id=509008100]
+
+[node name="OST_AudioStreamPlayer_5" type="AudioStreamPlayer" parent="OST_pool" unique_id=2021229284]
+
+[node name="OST_AudioStreamPlayer_6" type="AudioStreamPlayer" parent="OST_pool" unique_id=993773960]
+
+[node name="SFX_pool" type="Node" parent="." unique_id=1282772860]
+
+[node name="SFX_AudioStreamPlayer2D_1" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=2108069374]
+
+[node name="SFX_AudioStreamPlayer2D_2" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=169834868]
+
+[node name="SFX_AudioStreamPlayer2D_3" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=958886967]
+
+[node name="SFX_AudioStreamPlayer2D_4" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=709027462]
+
+[node name="SFX_AudioStreamPlayer2D_5" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=372424108]
+
+[node name="SFX_AudioStreamPlayer2D_6" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1521325122]
+
+[node name="SFX_AudioStreamPlayer2D_7" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=375696788]
+
+[node name="SFX_AudioStreamPlayer2D_8" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1024034846]
+
+[node name="SFX_AudioStreamPlayer2D_9" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1573020532]
+
+[node name="SFX_AudioStreamPlayer2D_10" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1533579196]
+
+[node name="SFX_AudioStreamPlayer2D_11" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1028087054]
+
+[node name="SFX_AudioStreamPlayer2D_12" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=607786232]
+
+[node name="VO_pool" type="Node" parent="." unique_id=1000187841]
+
+[node name="VO_AudioStreamPlayer2D_1" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=451028830]
+
+[node name="VO_AudioStreamPlayer2D_2" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=459692582]
+
+[node name="VO_AudioStreamPlayer2D_3" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=714745750]
+
+[node name="VO_AudioStreamPlayer2D_4" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=1284622759]

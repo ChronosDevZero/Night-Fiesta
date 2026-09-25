@@ -5,6 +5,7 @@ enum ServiceType {
 	BACKGROUND_TASK,
 	DATA,
 	INPUT,
+	SOUND,
 	OBJECT_COLLECTION,
 }
 
@@ -94,4 +95,11 @@ enum AssetType {
 	DIALOGUE,
 	PACKED_SCENE,
 	VOICE,
+}
+
+enum SoundKind {
+	NONE,
+	OST,
+	SFX,
+	VO,
 }
