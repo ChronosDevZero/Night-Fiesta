@@ -67,6 +67,8 @@ func play_in() -> void:
 		Tween.EASE_OUT
 	)
 	await _tween.finished
+	focus_first()
+
 
 func _offscreen_position(rest: Vector2) -> Vector2:
 	return Vector2(rest.x - SLIDE_PX, rest.y)
@@ -107,13 +109,32 @@ func _disconnect_signal(sig: Signal) -> void:
 			sig.disconnect(callable)
 
 
+func focus_first() -> void:
+	var items: Array = menu.get_menu_items()
+	if items.is_empty():
+		return
+	var first: Control = items[0] as Control
+	if first == null:
+		return
+	first.focus_mode = Control.FOCUS_ALL
+	first.grab_focus()
+
+
 func get_focused_response() -> DialogueResponse:
 	for item: Variant in menu.get_menu_items():
 		var control: Control = item as Control
 		if control == null or not control.has_focus():
 			continue
 		return _response_from_item(control)
-	return null
+	# Enter with no GUI focus still picks the first spawned option.
+	return get_first_response()
+
+
+func get_first_response() -> DialogueResponse:
+	var items: Array = menu.get_menu_items()
+	if items.is_empty():
+		return null
+	return _response_from_item(items[0] as Control)
 
 func get_response_at_point(global_pos: Vector2) -> DialogueResponse:
 	for item: Variant in menu.get_menu_items():

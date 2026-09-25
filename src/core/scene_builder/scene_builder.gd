@@ -160,20 +160,13 @@ func _load_type(instructions: Array, token: CancellationToken) -> bool:
 		var row: SceneResourceItem = item as SceneResourceItem
 		if row == null:
 			continue
-		call_deferred(
-			&"_apply_load",
-			row.file_name,
-			row.file_type,
-			AssetLibrary.load_asset(row.file_name),
-		)
+		# Load on the main thread via deferred apply. Worker-thread ResourceLoader.load
+		# can leave DialogueResource.resource_path on .godot/imported (breaks DM UIDs).
+		call_deferred(&"_apply_load", row.file_name, row.file_type)
 	return true
 
 
-func _apply_load(
-	file_name: StringName,
-	file_type: Enums.AssetType,
-	loaded_resource: Resource,
-) -> void:
+func _apply_load(file_name: StringName, file_type: Enums.AssetType) -> void:
 	if _job_token != null and _job_token.is_cancellation_requested():
 		return
 	if _catalogue == null:
@@ -181,6 +174,7 @@ func _apply_load(
 	var bucket: Dictionary = _bucket(_catalogue, file_type)
 	if not bucket.has(file_name):
 		return
+	var loaded_resource: Resource = AssetLibrary.load_asset(file_name)
 	var building_item: SceneBuildingItem = bucket[file_name]
 	building_item.resource = loaded_resource
 	building_item.loaded = loaded_resource != null

@@ -23,6 +23,9 @@ const _ACTION_DIALOGUE_CHOICE_ACCEPT: StringName = &"dialogue_choice_accept"
 
 signal line_typed(speaker: String, body: String)
 signal choice_committed(options: PackedStringArray, chosen_index: int)
+## Fired once when the conversation reaches END (before close animation).
+signal conversation_finished
+
 
 var temporary_game_states: Array = []
 var is_waiting_for_input: bool = false
@@ -250,6 +253,7 @@ func _reveal_choices() -> void:
 	if balloon_dialogue_box.is_open:
 		await _animator.play_dialogue_box_out()
 	await _animator.play_choices_in()
+	balloon_choices.focus_first()
 	_set_choice_accept_enabled(true)
 
 func _continue_timed() -> void:
@@ -278,6 +282,7 @@ func _begin_close() -> void:
 	if _is_closing:
 		return
 	_is_closing = true
+	conversation_finished.emit()
 	_pending_choices = false
 	_set_choice_accept_enabled(false)
 	_set_confirm_enabled(false)

@@ -26,7 +26,8 @@ var _busy: bool = false
 var _playing: SceneNode
 var _end_scene: bool = false
 var _end_game: bool = false
-var _playback_paused: bool = false
+var _paused_by_log: bool = false
+var _paused_by_pause_menu: bool = false
 ## Captured at play start — hop must not revive a cancelled coroutine.
 var _active_scene_token: CancellationToken
 var _play_generation: int = 0
@@ -72,7 +73,7 @@ func get_object_token() -> CancellationToken:
 
 func _on_object_cancelled() -> void:
 	_play_generation += 1
-	_playback_paused = false
+	clear_playback_pause_reasons()
 	_finish_play()
 	cancel_scene_token()
 	if _ref_request != null:
@@ -90,12 +91,21 @@ func cancel_scene_token() -> void:
 	_active_scene_token = null
 
 
-func set_playback_paused(paused: bool) -> void:
-	_playback_paused = paused
+func set_paused_by_log(paused: bool) -> void:
+	_paused_by_log = paused
+
+
+func set_paused_by_pause_menu(paused: bool) -> void:
+	_paused_by_pause_menu = paused
+
+
+func clear_playback_pause_reasons() -> void:
+	_paused_by_log = false
+	_paused_by_pause_menu = false
 
 
 func is_playback_paused() -> bool:
-	return _playback_paused
+	return _paused_by_log or _paused_by_pause_menu
 
 
 func is_busy() -> bool:
@@ -107,7 +117,7 @@ func abort_play_for_hop() -> void:
 	_play_generation += 1
 	_end_scene = false
 	_end_game = false
-	_playback_paused = false
+	clear_playback_pause_reasons()
 	_finish_play()
 	cancel_scene_token()
 
@@ -146,6 +156,8 @@ func play_node(node: SceneNode) -> void:
 		await _wait_while_paused()
 		if _is_play_stale(generation):
 			return
+		if _try_finish_end_game(generation):
+			return
 		if step.should_wait:
 			await step.action.call()
 		else:
@@ -153,10 +165,7 @@ func play_node(node: SceneNode) -> void:
 		await _wait_while_paused()
 		if _is_play_stale(generation):
 			return
-		if _end_game:
-			if generation == _play_generation:
-				_finish_play()
-				game_ended.emit()
+		if _try_finish_end_game(generation):
 			return
 		if _end_scene:
 			break
@@ -170,10 +179,19 @@ func play_node(node: SceneNode) -> void:
 
 
 func _wait_while_paused() -> void:
-	while _playback_paused:
-		if _is_play_cancelled():
+	while is_playback_paused():
+		if _is_play_cancelled() or _end_game:
 			return
 		await get_tree().process_frame
+
+
+func _try_finish_end_game(generation: int) -> bool:
+	if not _end_game:
+		return false
+	if generation == _play_generation:
+		_finish_play()
+		game_ended.emit()
+	return true
 
 
 func _is_play_cancelled() -> bool:
@@ -382,6 +400,15 @@ func request_end_scene() -> void:
 
 func request_end_game() -> void:
 	_end_game = true
+
+
+## Immediate quit path (pause menu). Stales in-flight play and emits [signal game_ended].
+func force_end_game() -> void:
+	_end_game = true
+	clear_playback_pause_reasons()
+	_play_generation += 1
+	_finish_play()
+	game_ended.emit()
 
 
 func _finish_play() -> void:

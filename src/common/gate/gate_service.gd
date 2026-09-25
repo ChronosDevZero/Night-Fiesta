@@ -5,8 +5,8 @@ extends IService
 
 
 var _consumers: Dictionary[StringName, GateRegistrar] = {}
-## registrar_id → was_blocked, captured by [method block_all_except].
-var _block_snapshot: Dictionary[StringName, bool] = {}
+## registrar_id → was_blocked stacks, captured by [method block_all_except].
+var _block_snapshot_stack: Array[Dictionary] = []
 
 
 func get_service_type() -> Enums.ServiceType:
@@ -39,7 +39,7 @@ func teardown() -> void:
 	reset()
 
 func reset() -> void:
-	_block_snapshot.clear()
+	_block_snapshot_stack.clear()
 	unregister_all_consumers()
 	var gate: GateManager = _gate_manager()
 	if gate != null:
@@ -69,17 +69,27 @@ func set_registrar_blocked(registrar: GateRegistrar, blocked: bool) -> void:
 		return
 	gate.set_registrar_blocked(registrar, blocked)
 
-func block_all_except(keep: GateRegistrar) -> void:
-	_block_snapshot.clear()
+## Push a block layer: everyone blocked except [param keep] (may be empty).
+func block_all_except(keep: Array[GateRegistrar] = []) -> void:
+	var keep_ids: Dictionary[StringName, bool] = {}
+	for registrar: GateRegistrar in keep:
+		if registrar == null:
+			continue
+		keep_ids[registrar.registrar_id] = true
+	var snapshot: Dictionary[StringName, bool] = {}
 	for registrar: GateRegistrar in _consumers.values():
-		_block_snapshot[registrar.registrar_id] = registrar.is_blocked
-		set_registrar_blocked(registrar, registrar != keep)
+		snapshot[registrar.registrar_id] = registrar.is_blocked
+		set_registrar_blocked(registrar, not keep_ids.has(registrar.registrar_id))
+	_block_snapshot_stack.push_back(snapshot)
 
+## Pop the latest [method block_all_except] layer.
 func restore_blocked() -> void:
+	if _block_snapshot_stack.is_empty():
+		return
+	var snapshot: Dictionary = _block_snapshot_stack.pop_back()
 	for registrar: GateRegistrar in _consumers.values():
-		if _block_snapshot.has(registrar.registrar_id):
-			set_registrar_blocked(registrar, bool(_block_snapshot[registrar.registrar_id]))
-	_block_snapshot.clear()
+		if snapshot.has(registrar.registrar_id):
+			set_registrar_blocked(registrar, bool(snapshot[registrar.registrar_id]))
 
 
 func get_registrar(registrar_id: StringName) -> GateRegistrar:

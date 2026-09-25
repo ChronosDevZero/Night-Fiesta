@@ -7,6 +7,11 @@ const ACTION_ENTER: StringName = &"enter"
 const ACTION_MOUSE_LEFT: StringName = &"mouse_left_click"
 const ACTION_MIDDLE_MOUSE: StringName = &"middle_mouse_button"
 const ACTION_TOGGLE_LOG: StringName = &"toggle_log"
+const ACTION_TOGGLE_PAUSE: StringName = &"toggle_pause"
+const ACTION_MENU_UP: StringName = &"menu_up"
+const ACTION_MENU_DOWN: StringName = &"menu_down"
+const ACTION_MENU_LEFT: StringName = &"menu_left"
+const ACTION_MENU_RIGHT: StringName = &"menu_right"
 const ACTION_GOD_MODE_PREV: StringName = &"god_mode_prev"
 const ACTION_GOD_MODE_NEXT: StringName = &"god_mode_next"
 const ACTION_GOD_MODE_REPLAY: StringName = &"god_mode_replay"
@@ -19,6 +24,11 @@ var _last_wheel_time: float = 0.0
 var _enter_just_pressed: bool = false
 var _mouse_left_just_pressed: bool = false
 var _toggle_log_just_pressed: bool = false
+var _toggle_pause_just_pressed: bool = false
+var _menu_up_just_pressed: bool = false
+var _menu_down_just_pressed: bool = false
+var _menu_left_just_pressed: bool = false
+var _menu_right_just_pressed: bool = false
 var _god_mode_prev_just_pressed: bool = false
 var _god_mode_next_just_pressed: bool = false
 var _god_mode_replay_just_pressed: bool = false
@@ -36,6 +46,11 @@ func refresh(p_tick_stamp: int) -> void:
 		_enter_just_pressed = false
 		_mouse_left_just_pressed = false
 		_toggle_log_just_pressed = false
+		_toggle_pause_just_pressed = false
+		_menu_up_just_pressed = false
+		_menu_down_just_pressed = false
+		_menu_left_just_pressed = false
+		_menu_right_just_pressed = false
 		_god_mode_prev_just_pressed = false
 		_god_mode_next_just_pressed = false
 		_god_mode_replay_just_pressed = false
@@ -49,6 +64,21 @@ func record_mouse_left() -> void:
 
 func record_toggle_log() -> void:
 	_toggle_log_just_pressed = true
+
+func record_toggle_pause() -> void:
+	_toggle_pause_just_pressed = true
+
+func record_menu_up() -> void:
+	_menu_up_just_pressed = true
+
+func record_menu_down() -> void:
+	_menu_down_just_pressed = true
+
+func record_menu_left() -> void:
+	_menu_left_just_pressed = true
+
+func record_menu_right() -> void:
+	_menu_right_just_pressed = true
 
 func record_god_mode_prev() -> void:
 	_god_mode_prev_just_pressed = true
@@ -82,6 +112,16 @@ func sample(kind: int) -> Variant:
 			return _consume_enter()
 		Enums.InputKind.TOGGLE_LOG:
 			return _consume_toggle_log()
+		Enums.InputKind.ESCAPE:
+			return _consume_toggle_pause()
+		Enums.InputKind.UI_UP:
+			return _consume_menu_up()
+		Enums.InputKind.UI_DOWN:
+			return _consume_menu_down()
+		Enums.InputKind.UI_LEFT:
+			return _consume_menu_left()
+		Enums.InputKind.UI_RIGHT:
+			return _consume_menu_right()
 		Enums.InputKind.GOD_MODE_PREV:
 			return _consume_god_mode_prev()
 		Enums.InputKind.GOD_MODE_NEXT:
@@ -123,6 +163,36 @@ func _consume_toggle_log() -> bool:
 		_toggle_log_just_pressed = false
 		return true
 	return Input.is_action_just_pressed(ACTION_TOGGLE_LOG)
+
+func _consume_toggle_pause() -> bool:
+	if _toggle_pause_just_pressed:
+		_toggle_pause_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_TOGGLE_PAUSE)
+
+func _consume_menu_up() -> bool:
+	if _menu_up_just_pressed:
+		_menu_up_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_MENU_UP)
+
+func _consume_menu_down() -> bool:
+	if _menu_down_just_pressed:
+		_menu_down_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_MENU_DOWN)
+
+func _consume_menu_left() -> bool:
+	if _menu_left_just_pressed:
+		_menu_left_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_MENU_LEFT)
+
+func _consume_menu_right() -> bool:
+	if _menu_right_just_pressed:
+		_menu_right_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_MENU_RIGHT)
 
 func _consume_god_mode_prev() -> bool:
 	if _god_mode_prev_just_pressed:

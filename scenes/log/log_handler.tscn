@@ -35,7 +35,7 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [node name="LogHandler" type="CanvasLayer"]
-layer = 20
+layer = 40
 script = ExtResource("1_handler")
 
 [node name="SoftVeil" type="ColorRect" parent="."]

@@ -1,5 +1,5 @@
 ~ start
-do reset_for_client("constance", 2)
+do reset_for_client("constance", 3)
 Constance: Santa Maria, what have I gotten myself into…
 Constance: You are familiar with curses, I trust?
 Cia: Intimately.

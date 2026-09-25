@@ -75,29 +75,30 @@ func play(
 	_abort_requested = false
 	var job_token: CancellationToken = _cancelable.create_linked_token()
 	var ended: Array = [false]
-	var on_ended := func(ended_resource: DialogueResource) -> void:
-		if ended_resource != resource:
-			push_error("DialogueRunner.play: unexpected dialogue_ended resource")
-		ended[0] = true
-	DialogueManager.dialogue_ended.connect(on_ended, CONNECT_ONE_SHOT)
-	var balloon: BalloonHandler = _spawn_balloon(resource, cue, extra_game_states)
+	var balloon: BalloonHandler = _make_balloon()
 	if balloon == null:
 		_busy = false
-		if DialogueManager.dialogue_ended.is_connected(on_ended):
-			DialogueManager.dialogue_ended.disconnect(on_ended)
 		return
+	# Connect before start() so an immediate END cannot race past the listener.
+	var on_finished := func() -> void:
+		ended[0] = true
+	balloon.conversation_finished.connect(on_finished, CONNECT_ONE_SHOT)
 	_bind_balloon_to_log(balloon)
+	DialogueManager.dialogue_started.emit(resource)
+	balloon.start(resource, cue, extra_game_states)
 	if DisplayServer.get_name() == "headless":
 		await _drive_headless(balloon)
 	while not ended[0]:
 		if _abort_requested or job_token.is_cancellation_requested():
 			break
+		if not is_instance_valid(balloon):
+			break
 		await get_tree().process_frame
 	if (
-		(_abort_requested or job_token.is_cancellation_requested())
-		and DialogueManager.dialogue_ended.is_connected(on_ended)
+		is_instance_valid(balloon)
+		and balloon.conversation_finished.is_connected(on_finished)
 	):
-		DialogueManager.dialogue_ended.disconnect(on_ended)
+		balloon.conversation_finished.disconnect(on_finished)
 	_busy = false
 	_abort_requested = false
 	_balloon = null
@@ -106,11 +107,7 @@ func play(
 	dialogue_finished.emit(resource)
 
 
-func _spawn_balloon(
-	resource: DialogueResource,
-	cue: String,
-	extra_game_states: Array,
-) -> BalloonHandler:
+func _make_balloon() -> BalloonHandler:
 	var balloon_node: Node = _BALLOON_SCENE.instantiate()
 	var balloon: BalloonHandler = balloon_node as BalloonHandler
 	if balloon == null:
@@ -120,9 +117,7 @@ func _spawn_balloon(
 		return null
 	balloon.bind_scene_token(_cancelable.object_token)
 	_balloon = balloon
-	DialogueManager.dialogue_started.emit(resource)
 	add_child(balloon)
-	balloon.start(resource, cue, extra_game_states)
 	return balloon
 
 

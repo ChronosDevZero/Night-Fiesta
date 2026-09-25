@@ -9,6 +9,9 @@ const _PEPPER_CONCLUDE: String = _INSTRUCTIONS_DIR + "pepper_conclude.txt"
 const _MICHAEL_INTAKE: String = _INSTRUCTIONS_DIR + "michael_intake.txt"
 const _MICHAEL_MEDIUM: String = _INSTRUCTIONS_DIR + "michael_medium.txt"
 const _MICHAEL_CONCLUDE: String = _INSTRUCTIONS_DIR + "michael_conclude.txt"
+const _MARY_INTAKE: String = _INSTRUCTIONS_DIR + "mary_intake.txt"
+const _MARY_MEDIUM: String = _INSTRUCTIONS_DIR + "mary_medium.txt"
+const _MARY_CONCLUDE: String = _INSTRUCTIONS_DIR + "mary_conclude.txt"
 const _CONSTANCE_INTAKE: String = _INSTRUCTIONS_DIR + "constance_intake.txt"
 const _CONSTANCE_MEDIUM: String = _INSTRUCTIONS_DIR + "constance_medium.txt"
 const _CONSTANCE_CONCLUDE: String = _INSTRUCTIONS_DIR + "constance_conclude.txt"
@@ -62,6 +65,9 @@ static func _night_beats() -> Array[Dictionary]:
 		{"id": Enums.SceneId.MICHAEL_INTAKE, "path": _MICHAEL_INTAKE},
 		{"id": Enums.SceneId.MICHAEL_MEDIUM, "path": _MICHAEL_MEDIUM},
 		{"id": Enums.SceneId.MICHAEL_CONCLUDE, "path": _MICHAEL_CONCLUDE},
+		{"id": Enums.SceneId.MARY_INTAKE, "path": _MARY_INTAKE},
+		{"id": Enums.SceneId.MARY_MEDIUM, "path": _MARY_MEDIUM},
+		{"id": Enums.SceneId.MARY_CONCLUDE, "path": _MARY_CONCLUDE},
 		{"id": Enums.SceneId.CONSTANCE_INTAKE, "path": _CONSTANCE_INTAKE},
 		{"id": Enums.SceneId.CONSTANCE_MEDIUM, "path": _CONSTANCE_MEDIUM},
 		{"id": Enums.SceneId.CONSTANCE_CONCLUDE, "path": _CONSTANCE_CONCLUDE},

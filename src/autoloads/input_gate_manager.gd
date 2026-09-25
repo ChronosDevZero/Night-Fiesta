@@ -19,6 +19,16 @@ func _input(event: InputEvent) -> void:
 		_snapshot.record_mouse_left()
 	if event.is_action_pressed(InputSnapshot.ACTION_TOGGLE_LOG) and not event.is_echo():
 		_snapshot.record_toggle_log()
+	if event.is_action_pressed(InputSnapshot.ACTION_TOGGLE_PAUSE) and not event.is_echo():
+		_snapshot.record_toggle_pause()
+	if event.is_action_pressed(InputSnapshot.ACTION_MENU_UP) and not event.is_echo():
+		_snapshot.record_menu_up()
+	if event.is_action_pressed(InputSnapshot.ACTION_MENU_DOWN) and not event.is_echo():
+		_snapshot.record_menu_down()
+	if event.is_action_pressed(InputSnapshot.ACTION_MENU_LEFT) and not event.is_echo():
+		_snapshot.record_menu_left()
+	if event.is_action_pressed(InputSnapshot.ACTION_MENU_RIGHT) and not event.is_echo():
+		_snapshot.record_menu_right()
 	if event.is_action_pressed(InputSnapshot.ACTION_GOD_MODE_PREV) and not event.is_echo():
 		_snapshot.record_god_mode_prev()
 	if event.is_action_pressed(InputSnapshot.ACTION_GOD_MODE_NEXT) and not event.is_echo():

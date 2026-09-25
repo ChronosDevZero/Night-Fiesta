@@ -1,5 +1,5 @@
 ~ start
-do reset_for_client("randy", 3)
+do reset_for_client("randy", 4)
 do set_speaker("Randy")
 Randy: Evening madam, I was hoping you could help me out with the predicament I'm in.
 Randy: My name is Randy, and I'm a locksmith by trade. My wife, Angela, passed away a few weeks ago and I've been wracked with grief. Won't you help me talk to her one last time?

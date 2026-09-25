@@ -4,7 +4,7 @@ extends Node
 ## Top-level wiring for play systems.
 ## Later slice: shared event bus for cross-system news (Orchestrator does not own those signals).
 
-## When true, boots DebugSceneNodeTree + Q/W/R god nav + Esc quit (host = this node).
+## When true, boots DebugSceneNodeTree + Q/W/R god nav (host = this node).
 @export var god_mode: bool = false
 
 var builder: SceneBuilder
@@ -17,14 +17,6 @@ var _cancelable := CancelableObject.new()
 
 func _ready() -> void:
 	call_deferred("_boot")
-
-
-func _input(event: InputEvent) -> void:
-	if not god_mode:
-		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		get_viewport().set_input_as_handled()
-		_on_game_ended()
 
 
 func _exit_tree() -> void:

@@ -81,8 +81,12 @@ func register_nav_input(host: Node) -> void:
 			false,
 		),
 	]
-	var registrar_id := StringName("god_mode_%d" % host.get_instance_id())
+	var registrar_id := StringName("god_mode")
 	_input_registrar = _input_service.create_registrar(registrar_id, configs, host)
+
+
+func get_nav_registrar() -> InputRegistrar:
+	return _input_registrar
 
 
 func unregister_nav_input() -> void:

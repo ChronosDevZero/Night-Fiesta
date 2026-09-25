@@ -148,7 +148,7 @@ _data = {
 }
 
 [node name="BalloonHandler" type="CanvasLayer" unique_id=1307699386]
-layer = 110
+layer = 10
 script = ExtResource("1_balloon")
 
 [node name="Balloon" type="Control" parent="." unique_id=378779334]

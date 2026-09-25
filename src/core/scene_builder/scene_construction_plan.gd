@@ -46,6 +46,24 @@ const _plans: Dictionary = {
 		Enums.AssetType.DIALOGUE: [&"michael_conclude.dialogue"],
 		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
 	},
+	Enums.SceneId.MARY_INTAKE: {
+		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
+		Enums.AssetType.ACTOR_SPRITE: [&"mary_may.png"],
+		Enums.AssetType.DIALOGUE: [&"mary_intake.dialogue"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
+	},
+	Enums.SceneId.MARY_MEDIUM: {
+		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
+		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
+		Enums.AssetType.DIALOGUE: [&"mary_medium.dialogue"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
+	},
+	Enums.SceneId.MARY_CONCLUDE: {
+		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
+		Enums.AssetType.ACTOR_SPRITE: [&"mary_may.png"],
+		Enums.AssetType.DIALOGUE: [&"mary_conclude.dialogue"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
+	},
 	Enums.SceneId.CONSTANCE_INTAKE: {
 		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
 		Enums.AssetType.ACTOR_SPRITE: [&"constance_peterson.png"],
