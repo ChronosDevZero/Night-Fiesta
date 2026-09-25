@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cuh6vn35spsx0"
+path="res://.godot/imported/randy_intake.dialogue-a61abeda37ee52c2baa771eba7fe9a4f.tres"
+
+[deps]
+
+source_file="res://dialogue/randy_intake.dialogue"
+dest_files=["res://.godot/imported/randy_intake.dialogue-a61abeda37ee52c2baa771eba7fe9a4f.tres"]
+
+[params]
+
+defaults=true

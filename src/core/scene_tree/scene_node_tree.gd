@@ -5,6 +5,7 @@ class_name SceneNodeTree
 
 var first: SceneNode
 
+var _cancelable := CancelableObject.new()
 var _director: SceneDirector
 var _current: SceneNode
 
@@ -27,8 +28,33 @@ func init(p_director: SceneDirector) -> void:
 	_director.scene_finished.connect(_on_scene_finished)
 
 
+## Optional. Null → Tree is its own lifetime root.
+func bind_root_token(p_root_token: CancellationToken = null) -> void:
+	if _cancelable.object_token != null:
+		return
+	_cancelable.bind(p_root_token, _on_object_cancelled)
+	if _director != null:
+		_director.bind_lifetime_token(_cancelable.object_token)
+
+
+func get_object_token() -> CancellationToken:
+	return _cancelable.object_token
+
+
+func _on_object_cancelled() -> void:
+	if _director != null and _director.scene_finished.is_connected(_on_scene_finished):
+		_director.scene_finished.disconnect(_on_scene_finished)
+	_director = null
+	_current = null
+	first = null
+
+
 func start() -> void:
 	_director.play_node(_current)
+
+
+func get_current() -> SceneNode:
+	return _current
 
 
 func _on_scene_finished(node: SceneNode) -> void:

@@ -1,0 +1,33 @@
+~ start
+Michael: You're American.
+Cia: Yes.
+Michael: You've got a gun in there. 1911.
+Cia: I keep myself protected.
+Michael: Did you…?
+Cia: I'm a woman, Michael. I did the books for the army, but I never left Illinois. I was lucky to do that much.
+Michael: Oh…
+=> endings
+
+~ endings
+- Invite him inside to rest.
+	do mark_joined()
+	Cia: Come inside and rest. You've clearly needed it for a long time.
+	Michael: I have. I really have.
+	: (Michael enters the tent.)
+	=> END
+- Point him to Gasset instead. [if info >= 10 /]
+	do mark_left()
+	Cia: You need a philosopher, not a medium. Have you heard of Gasset?
+	Michael: I… hadn't been looking, ma'am.
+	Cia: Find his work, and come back if you're still unsure.
+	Michael: Thank you.
+	Michael: …thank you.
+	: (Michael leaves.)
+	Cia: [i]I doubt he'll be back. Even if he can read it himself, it'll take him ages to get through that much material.[/i]
+	=> END
+- Tell him to go back to the real world.
+	do mark_joined()
+	Cia: You need to go back to the real world.
+	Michael: No, ma'am. I left a long time ago.
+	: (Michael enters the tent.)
+	=> END

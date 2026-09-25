@@ -1,0 +1,91 @@
+~ start
+do reset_for_client("mary", 2)
+Mary: Excuse me! Hey, up there!
+Cia: What on Earth...
+Mary: Yeah, I know you can hear me!
+Cia: Aren't you a little young to be out here unsupervised, miss...
+Mary: Yeah, yeah. I'm Mary, and you're going to let me talk to my mom again.
+Cia: I see. Thus the lack of chaperone.
+Mary: No, I said my mom's dead. You always ask a bunch of questions, right? Well start asking!
+=> opening
+
+~ opening
+- How old are you exactly, Miss Mary?
+	do add_info(1)
+	Mary: Twelve and a quarter! My birthday was just a couple months ago.
+	=> probing
+- What's your occupation?
+	Mary: What's that?
+	Cia: A job.
+	Mary: I don't have any of that! I just have chores.
+	Cia: Right. I should have expected.
+	=> probing
+- Where were you born?
+	do add_info(1)
+	Mary: I was born in an oil field! Mom said I've got oil for blood!
+	Cia: Sure. But what city?
+	Mary: Oh. Wichita!
+	=> probing
+
+~ probing
+- Where's your dad?
+	do add_info(2)
+	Mary: How should I know?
+	Cia: Typically children know their-
+	Cia: Never mind. I'll assume he's absent.
+	Mary: Do you know your dad?
+	Cia: Not for some time.
+	=> piercing
+- Where have you been living?
+	do add_info(4)
+	Mary: I thought you knew. I'm with my aunt now.
+	Cia: Why would I know that?
+	Mary: Ohhhhh! Is there another guy in there with you?
+	Cia: Yes, I'm just the translator for the Medium.
+	Cia: Why would the-
+	Mary: So you don't even do anything?
+	Cia: What? No, my job is important.
+	Mary: Okay! If you say so!
+	Cia: [i]Does that mean she already knew about the Medium?[/i]
+	=> piercing
+- What do you... like to do for fun?
+	Cia: Ugh, I shouldn't have to work with children.
+	Mary: I like to talk to my mom and play games together!
+	Mary: Oh, wait, my mom's dead and you're not helping me talk to her.
+	Mary: I heard you can bring my momma back. Don't fool with me, you have to tell the truth.
+	Cia: I'm not lying, and this isn't a daycare.
+	=> piercing
+
+~ piercing
+- You seem very familiar with my employer. From where do you know them? [if info >= 5 /]
+	do add_info(10)
+	Mary: It killed my mom!
+	Cia: What??
+	Mary: Yup! Took her away one night and she never came back.
+	Mary: But not forever, right? You'd help me get her back?
+	Cia: The rules are very strict.
+	Mary: Really? Not even you could escape?
+	Cia: Well-
+	Mary: Uh-huh, I thought so.
+	=> END
+- You said I always ask a bunch of questions. How do you know that? [if info >= 2 /]
+	do add_info(4)
+	Mary: I've been watching!
+	Mary: Circuses are fun, but this one's different.
+	Mary: You're different, aren't you, Cia?
+	Cia: What? What are you talking about?
+	Mary: Go into your tent thingy. I wanna see mom.
+	=> END
+- Did you come here with payment in mind?
+	do add_info(4)
+	Mary: You take souls, right? You're like the Devil or something.
+	Mary: I'll pay with one of those.
+	Cia: Well, I'm not the Devil.
+	Mary: Ohhh, you work for him?
+	Cia: Not exactly.
+	Mary: But it's close, right?
+	Cia: Why don't I have a word with my employer.
+	Mary: Okay!
+	=> END
+- Say nothing.
+	=> END

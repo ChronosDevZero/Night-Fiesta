@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b3iyarpddm05l"
+path="res://.godot/imported/michael_medium.dialogue-e3bb30a4a378a39cf8e7dd42a1823ce8.tres"
+
+[deps]
+
+source_file="res://dialogue/michael_medium.dialogue"
+dest_files=["res://.godot/imported/michael_medium.dialogue-e3bb30a4a378a39cf8e7dd42a1823ce8.tres"]
+
+[params]
+
+defaults=true

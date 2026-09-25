@@ -1,0 +1,25 @@
+~ start
+- Send her to the employer for answers.
+	do mark_joined()
+	Cia: I don't have your answers. But my employer does.
+	Cia: Step inside, and I'm sure he'll be able to help.
+	Constance: Salvation at last… Thank you.
+	: (Constance enters the tent.)
+	=> END
+- Warn her your curse is harder than hers. [if info >= 8 /]
+	do mark_left()
+	Cia: My curse would be a lot harder for you to break than the one you have now.
+	Constance: You are cursed as well?
+	Cia: Indeed. And I can't say any more than that.
+	Constance: I understand. Thank you.
+	: (Constance leaves.)
+	=> END
+- Ask her to help break your curse. [if info >= 14 /]
+	do mark_left()
+	Cia: Help break my curse, and you'll be redeemed.
+	Constance: Your own curse?
+	Cia: Indeed. And I can't say any more than that.
+	Constance: I understand. My calling has always been to help those in need.
+	Constance: It seems this will be my greatest test yet.
+	: (Constance leaves.)
+	=> END

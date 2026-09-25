@@ -1,0 +1,39 @@
+~ start
+Mary: What'd she say?
+Cia: We'll get to that.
+=> endings
+
+~ endings
+- Your mother has been reached. Head on in, and you'll be able to talk to her.
+	do mark_left()
+	Mary: Nope, I figured you out. I'm not going. I'm trading a soul, and my mom's coming with me.
+	Cia: If you're trading your soul, you'll need to go into the tent.
+	Mary: I only said I'd give up a soul. Didn't have to be mine.
+	Mary: How dumb do you think I am?
+	Mary: While you were talking, I found how to get her back. She's coming with, and I made it your fault.
+	Cia: What on Earth are you talking about?
+	Mary: You can trade people for people. Now it's your problem!
+	Cia: What? You can't do that!
+	Mary: Too bad! Bye!
+	: (Mary leaves.)
+	Cia: You can't just do that, you little gremlin!
+	Cia: You'd better hope I don't make it out of here!
+	=> END
+- I know you think your mom is gone forever, but it's not as bad as you think. Come inside and you can be with her again. [if info >= 10 /]
+	do mark_joined()
+	Mary: Fine.
+	Mary: Momma said not to make deals with the devil, but she's not around any more.
+	Cia: Trust me, the devil is far from the only game in town.
+	: (Mary enters the tent.)
+	=> END
+- Look, the only way to escape the circus is to take someone else in. I'm already damned, so... It'll be on me. [if info >= 10 /]
+	do mark_left()
+	Mary: That's super nice of you!
+	Mary: I already stole my mom back, but-
+	Cia: Wait, what do you mean "stole her back"?
+	Mary: While you were talking I figured it out. There's a bunch of contracts like the oil sellers made.
+	Mary: You're really nice to try trading my mom back though. I'll try to help you get out too.
+	Cia: That's not a thing you can do.
+	Mary: If you say so! Bye!
+	: (Mary leaves.)
+	=> END

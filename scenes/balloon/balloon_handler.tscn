@@ -5,13 +5,14 @@
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_responses"]
 [ext_resource type="Script" uid="uid://yhksqob2i0se" path="res://scenes/balloon/balloon_choices.gd" id="4_choices"]
 [ext_resource type="Script" uid="uid://7u7iyiqmn438" path="res://scenes/balloon/balloon_dialogue_box.gd" id="5_dialogue_box"]
+[ext_resource type="Script" path="res://scenes/balloon/balloon_choice_item.gd" id="6_choice_item"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
 content_margin_left = 19.0
 content_margin_top = 11.0
 content_margin_right = 19.0
 content_margin_bottom = 11.0
-bg_color = Color(0.1, 0.08, 0.06, 0.85)
+bg_color = Color(0.1, 0.08, 0.06, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -27,7 +28,7 @@ content_margin_left = 19.0
 content_margin_top = 11.0
 content_margin_right = 19.0
 content_margin_bottom = 11.0
-bg_color = Color(0.22, 0.14, 0.08, 0.95)
+bg_color = Color(0.22, 0.14, 0.08, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -43,7 +44,7 @@ content_margin_left = 19.0
 content_margin_top = 11.0
 content_margin_right = 19.0
 content_margin_bottom = 11.0
-bg_color = Color(0.16, 0.11, 0.07, 0.95)
+bg_color = Color(0.16, 0.11, 0.07, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -59,7 +60,7 @@ content_margin_left = 19.0
 content_margin_top = 11.0
 content_margin_right = 19.0
 content_margin_bottom = 11.0
-bg_color = Color(0.12, 0.09, 0.06, 0.92)
+bg_color = Color(0.12, 0.09, 0.06, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -75,7 +76,7 @@ content_margin_left = 8.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
-bg_color = Color(0.1, 0.07, 0.05, 0.94)
+bg_color = Color(0.1, 0.07, 0.05, 0.8)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -87,16 +88,22 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
 [sub_resource type="Theme" id="Theme_balloon"]
-default_font_size = 16
+default_font_size = 20
 Button/colors/font_color = Color(0.92, 0.86, 0.74, 1)
 Button/colors/font_disabled_color = Color(0.55, 0.5, 0.42, 1)
 Button/colors/font_focus_color = Color(0.98, 0.9, 0.7, 1)
 Button/colors/font_hover_color = Color(0.98, 0.9, 0.7, 1)
-Button/font_sizes/font_size = 16
+Button/font_sizes/font_size = 20
 Button/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
 Button/styles/focus = SubResource("StyleBoxFlat_btn_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
 Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Label/colors/font_color = Color(0.92, 0.86, 0.74, 1)
+Label/colors/font_focus_color = Color(0.98, 0.9, 0.7, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/font_sizes/font_size = 20
+Label/styles/focus = SubResource("StyleBoxFlat_btn_focus")
+Label/styles/normal = SubResource("StyleBoxFlat_btn_normal")
 MarginContainer/constants/margin_bottom = 14
 MarginContainer/constants/margin_left = 12
 MarginContainer/constants/margin_right = 36
@@ -141,7 +148,7 @@ _data = {
 }
 
 [node name="BalloonHandler" type="CanvasLayer" unique_id=1307699386]
-layer = 110
+layer = 10
 script = ExtResource("1_balloon")
 
 [node name="Balloon" type="Control" parent="." unique_id=378779334]
@@ -158,9 +165,10 @@ theme = SubResource("Theme_balloon")
 [node name="DialogueBox" type="MarginContainer" parent="Balloon" unique_id=1943778555]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = -1
+anchor_left = 0.2
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.8
 anchor_bottom = 1.0
 offset_top = -200.0
 grow_horizontal = 2
@@ -199,7 +207,7 @@ unique_name_in_owner = true
 modulate = Color(0.85, 0.62, 0.28, 1)
 layout_mode = 2
 mouse_filter = 1
-theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
 text = "Character"
 fit_content = true
@@ -234,7 +242,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/normal_font_size = 24
 text = "Dialogue..."
 
 [node name="Control" type="Control" parent="Balloon/DialogueBox/PanelContainer/MarginContainer/ContentColumn/BodyIndent/BodyRow" unique_id=1915803569]
@@ -272,10 +280,13 @@ alignment = 1
 script = ExtResource("3_responses")
 response_template = NodePath("ResponseExample")
 
-[node name="ResponseExample" type="Button" parent="Balloon/ChoicesHost/ResponsesMenu" unique_id=1719812841]
+[node name="ResponseExample" type="Label" parent="Balloon/ChoicesHost/ResponsesMenu" unique_id=1719812841]
 custom_minimum_size = Vector2(384, 38)
 layout_mode = 2
+mouse_filter = 0
 text = "Response example"
+vertical_alignment = 1
+script = ExtResource("6_choice_item")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=848159662]
 unique_name_in_owner = true

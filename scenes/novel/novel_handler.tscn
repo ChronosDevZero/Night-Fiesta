@@ -1,0 +1,27 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/novel/novel_handler.gd" id="1_novel"]
+[ext_resource type="PackedScene" path="res://scenes/transitions/transition_handler.tscn" id="2_transition"]
+[ext_resource type="Script" path="res://scenes/balloon/dialogue_runner.gd" id="3_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/log/log_handler.tscn" id="4_log"]
+[ext_resource type="Script" path="res://scenes/background/background_stage.gd" id="5_bg"]
+[ext_resource type="PackedScene" path="res://scenes/actors/actor_handler.tscn" id="6_actors"]
+[ext_resource type="PackedScene" path="res://scenes/pause/pause_menu_handler.tscn" id="7_pause"]
+
+[node name="NovelHandler" type="Node"]
+script = ExtResource("1_novel")
+
+[node name="BackgroundStage" type="CanvasLayer" parent="."]
+layer = -100
+script = ExtResource("5_bg")
+
+[node name="ActorHandler" parent="." instance=ExtResource("6_actors")]
+
+[node name="TransitionHandler" parent="." instance=ExtResource("2_transition")]
+
+[node name="DialogueRunner" type="Node" parent="."]
+script = ExtResource("3_dialogue")
+
+[node name="LogHandler" parent="." instance=ExtResource("4_log")]
+
+[node name="PauseMenuHandler" parent="." instance=ExtResource("7_pause")]

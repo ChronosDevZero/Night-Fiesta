@@ -8,6 +8,7 @@ func _ready() -> void:
 	register(DataService.new())
 	register(SoundService.new())
 	register(InputService.new())
+	register(ObjectCollectionService.new())
 
 func register(service: IService) -> void:
 	var service_type := service.get_service_type()

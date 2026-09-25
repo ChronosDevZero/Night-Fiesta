@@ -1,0 +1,77 @@
+~ start
+do reset_for_client("michael", 1)
+Michael: Hello.[wait=1.5]
+Cia: Are you wasting my time, or was there more to that sentence?
+Michael: No, I… I want to see someone, ma'am.
+Cia: I can only help if they're dead.
+Michael: They are.
+Cia: Good. Let's get started, Mr…
+Michael: Michael. Gumont.
+=> opening
+
+~ opening
+- Age?
+	do add_info(1)
+	Michael: Twenty seven, ma'am.
+	Cia: Twenty seven?
+	Michael: Yes.
+	Cia: [i]He looks older than me.[/i]
+	=> probing
+- Occupation.
+	do add_info(-1)
+	Michael: I haven't got one right now.
+	Cia: What about in the past?
+	Michael: I'd rather not talk about that, ma'am.
+	Cia: [i]I can respect that. But it won't help if I make him clam up.[/i]
+	=> probing
+- Where were you born?
+	do add_info(2)
+	Michael: I was born in Granada, but… I moved to Freiburg when I was still a child.
+	Cia: I see.
+	Cia: [i]Spanish by birth, but German raised. He must have a complicated relationship with the war. It would be wise not to ask about it directly.[/i]
+	=> probing
+
+~ probing
+- Who exactly are you trying to contact?
+	do add_info(2)
+	Michael: An old friend of mine. Klaus Wittgenstein.
+	Cia: And when did Klaus die?
+	Michael: In… 1916. Ma'am.
+	Cia: I see.
+	Cia: [i]I see why he's so cagey. His friend was almost certainly a casualty of war.[/i]
+	=> piercing
+- What was Granada like? [if info >= 2 /]
+	do add_info(4)
+	Michael: It was wonderful…
+	Michael: I remember when I was ten seeing so many cathedrals, I couldn't help but believe in a divine hand guiding their creation.
+	Michael: I don't believe so much anymore.
+	Cia: I know how you feel.
+	Cia: [i]Yet he still ended up here. He believes in something.[/i]
+	=> piercing
+- Did you fight in the Great War?
+	do add_info(-2)
+	Michael: Yes.[wait=1.5]
+	Cia: Any other details?
+	Michael: No.
+	Cia: [i]It'll be hard getting anything out of him now.[/i]
+	=> piercing
+
+~ piercing
+- If you can't see your friend now, what would you do?
+	do add_info(4)
+	Michael: I have… Alternatives, ma'am.
+	Cia: I see.
+	=> END
+- Why try to contact your friend now? [if info >= 3 /]
+	do add_info(10)
+	Michael: I just…
+	Michael: I could use someone who understands right now.
+	Cia: Don't we all.
+	=> END
+- Why do you think this will work? You don't seem religious.
+	do add_info(2)
+	Michael: I was, ma'am. I'm just trying all my options.
+	Cia: I see.
+	=> END
+- Say nothing.
+	=> END

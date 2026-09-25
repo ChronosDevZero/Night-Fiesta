@@ -4,40 +4,71 @@ extends Node
 ## Top-level wiring for play systems.
 ## Later slice: shared event bus for cross-system news (Orchestrator does not own those signals).
 
-@export var transition_handler: TransitionHandler
-@export var dialogue_handler: DialogueHandler
+## When true, boots DebugSceneNodeTree + Q/W/R god nav (host = this node).
+@export var god_mode: bool = false
 
 var builder: SceneBuilder
 var director: SceneDirector
 var scene_tree: SceneNodeTree
+var game_state: GameState
+
+var _cancelable := CancelableObject.new()
 
 
 func _ready() -> void:
 	call_deferred("_boot")
 
 
+func _exit_tree() -> void:
+	_unregister_god_nav()
+
+
 func _boot() -> void:
-	if transition_handler == null:
-		transition_handler = get_node_or_null("TransitionHandler") as TransitionHandler
-	if dialogue_handler == null:
-		dialogue_handler = get_node_or_null("DialogueHandler") as DialogueHandler
-	if transition_handler == null:
-		push_error("Orchestrator: TransitionHandler missing")
-		return
-	if dialogue_handler == null:
-		push_error("Orchestrator: DialogueHandler missing")
-		return
+	_cancelable.mint_root(_on_object_cancelled)
+	game_state = GameState.new()
 	builder = SceneBuilder.new()
+	var stage_slot: Node = get_parent().get_node_or_null("StageSlot")
+	if stage_slot == null:
+		push_error("Orchestrator._boot: StageSlot missing under Shell")
+		return
 	director = SceneDirector.new()
 	director.name = "SceneDirector"
-	director.init(transition_handler, dialogue_handler, builder)
+	director.init(builder, game_state, stage_slot)
 	director.game_ended.connect(_on_game_ended)
 	add_child(director)
-	scene_tree = SceneNodeTreeBuilder.build_example()
+	if god_mode:
+		scene_tree = SceneNodeTreeBuilder.build_debug_scene_nodes()
+	else:
+		scene_tree = SceneNodeTreeBuilder.build_scene_nodes()
 	scene_tree.init(director)
-	transition_handler.set_covered(true)
+	scene_tree.bind_root_token(_cancelable.object_token)
+	if god_mode:
+		var debug_tree: DebugSceneNodeTree = scene_tree as DebugSceneNodeTree
+		if debug_tree == null:
+			push_error("Orchestrator._boot: god_mode tree is not DebugSceneNodeTree")
+		else:
+			debug_tree.register_nav_input(self)
 	scene_tree.start()
 
 
+func _on_object_cancelled() -> void:
+	_unregister_god_nav()
+	scene_tree = null
+	director = null
+	builder = null
+	game_state = null
+	if is_inside_tree():
+		queue_free()
+
+
+func _unregister_god_nav() -> void:
+	var debug_tree: DebugSceneNodeTree = scene_tree as DebugSceneNodeTree
+	if debug_tree != null:
+		debug_tree.unregister_nav_input()
+
+
 func _on_game_ended() -> void:
+	_unregister_god_nav()
+	if _cancelable.object_token != null:
+		_cancelable.object_token.cancel()
 	get_tree().quit(0)

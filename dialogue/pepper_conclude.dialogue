@@ -1,0 +1,31 @@
+~ start
+- Offer her a unique archaeological find.
+	do mark_joined()
+	Cia: My employer would like to offer a unique opportunity for an archaeological find like no other. Step inside if you'd like to discuss the details.
+	Pepper: Wow! I knew I'd find something amazing here!
+	Pepper: I'll be sure to mention you when I make it in the papers.
+	Cia: I prefer to keep my name out of public knowledge, but the offer is appreciated.
+	: (Pepper enters the tent.)
+	=> END
+- Leak competitor intel instead. Safer. [if info >= 7 /]
+	do mark_left()
+	Cia: I can give you some privileged information on previous competitors without the need to bother my current employer. It would be much safer for you.
+	Pepper: Oooo, you're ratting out the competition? What did you do before?
+	Cia: I killed people.
+	Pepper: O-Oh! That's cool. I'm totally cool with that.
+	Cia: And knowing that, I trust you'll have the appropriate amount of discretion when digging around.
+	Pepper: Y-Yeah, of course.
+	Pepper: Gee, this whole spirit thing must be dangerous if you think ratting on gangsters would be safer…
+	Cia: I cannot say.
+	: (Sound of writing. Pepper leaves.)
+	=> END
+- Send her back to Plainwell. [if info >= 10 /]
+	do mark_left()
+	Cia: You won't find anything here you couldn't find in Plainwell.
+	Pepper: You're… serious?
+	Pepper: Maybe spirits aren't all that.
+	Cia: Not quite what I was going for.
+	Pepper: I know, you meant Plainwell's all right. I'll visit more, but that's all you're getting.
+	Pepper: I'll get my own King Tut, but better.
+	: (Pepper leaves.)
+	=> END

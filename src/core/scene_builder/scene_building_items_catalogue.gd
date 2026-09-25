@@ -43,6 +43,7 @@ func wait_until_loaded(
 	asset_type: Enums.AssetType,
 	resource_name: StringName,
 	timeout_sec: float = 10.0,
+	token: CancellationToken = null,
 ) -> bool:
 	if tree == null:
 		push_error("SceneBuildingItemsCatalogue.wait_until_loaded: tree is null")
@@ -56,6 +57,8 @@ func wait_until_loaded(
 		return false
 	var deadline: float = Time.get_ticks_msec() / 1000.0 + timeout_sec
 	while Time.get_ticks_msec() / 1000.0 < deadline:
+		if token != null and token.is_cancellation_requested():
+			return false
 		if item.loaded and item.resource != null:
 			return true
 		await tree.process_frame

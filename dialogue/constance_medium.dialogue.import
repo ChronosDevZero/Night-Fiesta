@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d0plntbtrpj7e"
+path="res://.godot/imported/constance_medium.dialogue-53264ba1ade54ff54d2a505d5f0d0700.tres"
+
+[deps]
+
+source_file="res://dialogue/constance_medium.dialogue"
+dest_files=["res://.godot/imported/constance_medium.dialogue-53264ba1ade54ff54d2a505d5f0d0700.tres"]
+
+[params]
+
+defaults=true

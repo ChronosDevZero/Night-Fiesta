@@ -1,0 +1,8 @@
+~ start
+Medium: Something about this one isn't right.
+Medium: I sense an inner conflict, but a resolve to persevere.
+Medium: I need a conversation with this one, Cia. I need to know.
+Cia: I think he wants to meet you just as much.
+if info >= 12:
+	Cia: [i]As if I'd tell you the truth.[/i]
+=> END

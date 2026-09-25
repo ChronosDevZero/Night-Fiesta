@@ -104,3 +104,7 @@ func get_state() -> Enums.BackgroundTaskState:
 
 func get_result() -> Variant:
 	return _result
+
+
+func get_token() -> CancellationToken:
+	return _token

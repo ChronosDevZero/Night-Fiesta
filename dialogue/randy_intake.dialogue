@@ -1,0 +1,93 @@
+~ start
+do reset_for_client("randy", 4)
+do set_speaker("Randy")
+Randy: Evening madam, I was hoping you could help me out with the predicament I'm in.
+Randy: My name is Randy, and I'm a locksmith by trade. My wife, Angela, passed away a few weeks ago and I've been wracked with grief. Won't you help me talk to her one last time?
+Cia: I'll see what I can do. I have a few questions before we get started.
+Cia: [i]A locksmith, huh? Could be legit, but I've known plenty of safecrackers and burglars who used that cover story.[/i]
+=> opening
+
+~ opening
+- Age?
+	do add_info(1)
+	Randy: Forty six years old. Born in 1881.
+	Cia: [i]I didn't ask the year, but he offered anyway. Could be nothing.[/i]
+	=> probing
+- Occupation?
+	do add_info(2)
+	Randy: Weren't you listening? I said I'm a locksmith.
+	Cia: Are you sure that's all?
+	Randy: My good lady, I'm not entirely sure what you're suggesting.
+	Randy: I'm a humble locksmith, nothing more. Just as you're a humble carnival worker who happens to be armed.
+	Cia: Of course. My apologies.
+	Cia: [i]He's irritatingly observant, I'll give him that.[/i]
+	=> probing
+- Place of birth?
+	Randy: Charleston. I'm not sure why that's relevant.
+	Cia: It's a standard question.
+	Cia: [i]And not especially helpful, in this case.[/i]
+	=> probing
+
+~ probing
+- How did your wife die?
+	do add_info(2)
+	Randy: Why don't you ask her? This is the spirit medium tent, isn't it?
+	Cia: My employer is the medium. I'm the forward face of the business.
+	Randy: Is that so? I have to say, I'm surprised. Forgive me for saying, but it seems like your talents lie elsewhere. If you're not the medium…
+	Cia: I have many talents.
+	Randy: Forgive me. This all seems a bit beneath you.
+	Cia: It is.
+	Cia: [i]Nosy bastard.[/i]
+	=> after_probing
+- What are you hoping to ask the deceased?
+	do add_info(2)
+	Randy: I was hoping to ask her about the one-five-oh. She'll know what that means.
+	Cia: You know, that doesn't seem like the kind of thing someone would ask their deceased loved ones.
+	Randy: I'm one of a kind. What do they usually ask?
+	Cia: I wouldn't know. My employer is the medium.
+	Randy: Is that so? I have to say, I'm surprised. Forgive me for saying, but it seems like your talents lie elsewhere. If you're not the medium…
+	Cia: I have many talents.
+	Randy: Forgive me. This all seems a bit beneath you.
+	Cia: It is.
+	Cia: [i]Nosy bastard.[/i]
+	=> after_probing
+- You might as well tell me your real job now. It'll come out anyway. [if info >= 2 /]
+	do add_info(4)
+	Randy: Come on, you and I both know what locksmith means.
+	Cia: Do I? You seem a cut above your average thief. And I've known plenty.
+	Randy: And you seem a cut above your average medium.
+	Cia: My employer is the medium. I'm the carney.
+	Randy: You're no ordinary carney, and I've known plenty.
+	Cia: You spend a lot of time at the carnival?
+	Randy: Maybe. I go to all kinds of places.
+	=> after_probing
+
+~ after_probing
+if info >= 6:
+	Cia: [i]He's putting on an act, that much is clear. But what's he trying to hide? He's suspiciously hard to read.[/i]
+=> piercing
+
+~ piercing
+- You ask a lot of questions for someone answering them.
+	Randy: I'm just a curious person, that's all. You reach for your gun a lot for a receptionist.
+	Cia: Spirit translator.
+	Randy: Of course.
+	=> END
+- What made you come to a medium if you won't trust them?
+	Randy: I want to be sure I get what I'm paying for.
+	Cia: The reading is free.
+	Randy: I'm sure there's a price, even if it isn't money.
+	Randy: But I'm here to do business, not pry where I shouldn't.
+	Cia: I'm sure.
+	=> END
+- Who are you really, "Randy"? [if info >= 6 /]
+	do add_info(6)
+	do reveal_randy_as_harry()
+	Randy: No sense keeping the act, is there? Harry Houdini, at your service.
+	Harry: Professional skeptic, among other things. I'd still like to have a chat with your employer about their methods.
+	Cia: You mean debunk them.
+	Harry: Only if they're a fraud, my good lady. Surely the genuine article could pass any test I devise?
+	Cia: Your funeral. Be my guest.
+	=> END
+- Say nothing.
+	=> END
