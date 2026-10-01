@@ -4,24 +4,36 @@ extends Node
 signal scene_started(node: SceneNode)
 signal scene_finished(node: SceneNode)
 signal game_ended
+## Main menu picked Continue / New Game / Quit (Orchestrator handles hops).
+signal menu_flow_chosen(choice: StringName)
+## Pause Quit — return to title without quitting the app.
+signal return_to_menu_requested
 
-const _RESOURCE_WAIT_TIMEOUT_SEC: float = 10.0
+const RESOURCE_WAIT_TIMEOUT_SEC: float = 10.0
 
-var transition_handler: TransitionHandler
-var dialogue_runner: DialogueRunner
-var background_stage: BackgroundStage
-var actor_handler: ActorHandler
-var log_handler: LogHandler
 var builder: SceneBuilder
 var game_state: GameState
 var spawner: SceneSpawner
+var dialogue_bookmark: DialogueBookmark
+var log_history: LogHistory
+var save_coordinator: SaveCoordinator
+var meta_progress: MetaProgress
+## Last main-menu flow pick: continue | new_game | quit (empty if none yet).
+var last_menu_choice: StringName = &""
 ## Mint only if null; reuse on normal advance; cancel+null on hop.
 var scene_token: CancellationToken
 
 var _cancelable := CancelableObject.new()
 var _ref := RefObject.new()
-var _ref_request: RefRequestRegistration
+var _presentation := DirectorPresentationBridge.new()
 var _catalogue: SceneBuildingItemsCatalogue
+var _sound_helper: SoundCueHelper
+var _sound_cmds: DirectorSoundCommands
+var _actor_cmds: DirectorActorCommands
+var _beat_cmds: DirectorBeatCommands
+var _overlay_cmds: DirectorOverlayCommands
+var _balloon_cmds: DirectorBalloonCommands
+var _play_session: DirectorPlaySession
 var _busy: bool = false
 var _playing: SceneNode
 var _end_scene: bool = false
@@ -31,32 +43,104 @@ var _paused_by_pause_menu: bool = false
 ## Captured at play start — hop must not revive a cancelled coroutine.
 var _active_scene_token: CancellationToken
 var _play_generation: int = 0
+var _midload_helper: SceneMidLoadHelper
+var _instruction_runner: DirectorInstructionRunner
+var _midload_active: bool = false
+var _midload_landed: bool = false
+var _midload_target_line_id: String = ""
+var _midload_target_dialogue_file: String = ""
+var _midload_choice_indices: Array[int] = []
+var _midload_choice_cursor: int = 0
+## Gallery ending replay: no bookmark writes, no saves, skip credits.
+var _gallery_replay_active: bool = false
+var pending_ending_replay: Enums.EndingId = Enums.EndingId.NONE
 
 
 func init(p_builder: SceneBuilder, p_game_state: GameState, stage_slot: Node) -> void:
-	if p_builder == null:
-		push_error("SceneDirector.init: builder is null")
-		return
-	if p_game_state == null:
-		push_error("SceneDirector.init: game_state is null")
-		return
-	if stage_slot == null:
-		push_error("SceneDirector.init: stage_slot is null")
+	if p_builder == null or p_game_state == null or stage_slot == null:
+		push_error("SceneDirector.init: builder, game_state, and stage_slot are required")
 		return
 	builder = p_builder
 	game_state = p_game_state
 	spawner = SceneSpawner.new(stage_slot)
+	_sound_helper = SoundCueHelper.new(self)
+	_midload_helper = SceneMidLoadHelper.new(self)
+	_instruction_runner = DirectorInstructionRunner.new(self)
+	_sound_cmds = DirectorSoundCommands.new(self)
+	_actor_cmds = DirectorActorCommands.new(self)
+	_beat_cmds = DirectorBeatCommands.new(self)
+	_overlay_cmds = DirectorOverlayCommands.new(self)
+	_balloon_cmds = DirectorBalloonCommands.new(self)
+	_play_session = DirectorPlaySession.new(self)
+
+
+func set_dialogue_bookmark(bookmark: DialogueBookmark) -> void:
+	dialogue_bookmark = bookmark
+	_presentation.set_bookmark(bookmark)
+
+
+func set_log_history(history: LogHistory) -> void:
+	log_history = history
+	_presentation.set_log_history(history)
+
+
+func set_save_coordinator(coordinator: SaveCoordinator) -> void:
+	save_coordinator = coordinator
+
+
+func set_meta_progress(meta: MetaProgress) -> void:
+	meta_progress = meta
+
+
+func is_midload_active() -> bool:
+	return _midload_active and not _midload_landed
+
+
+func is_gallery_replay_active() -> bool:
+	return _gallery_replay_active
+
+
+func begin_gallery_replay() -> void:
+	_gallery_replay_active = true
+	if dialogue_bookmark != null:
+		dialogue_bookmark.suppress_writes = true
+
+
+func end_gallery_replay() -> void:
+	_gallery_replay_active = false
+	pending_ending_replay = Enums.EndingId.NONE
+	if dialogue_bookmark != null:
+		dialogue_bookmark.suppress_writes = false
+
+
+func request_save() -> void:
+	if is_midload_active() or is_gallery_replay_active():
+		return
+	if save_coordinator == null:
+		push_error("SceneDirector.request_save: save_coordinator is null")
+		return
+	save_coordinator.request_save()
+
+
+func get_sound_helper() -> SoundCueHelper:
+	if _sound_helper == null:
+		push_error("SceneDirector.get_sound_helper: helper not constructed (call init)")
+		return null
+	return _sound_helper
+
+
+func get_building_catalogue() -> SceneBuildingItemsCatalogue:
+	return _catalogue
 
 
 func _ready() -> void:
 	_ref.setup(self, Enums.RefObjectName.DIRECTOR)
 	_ref.register_ref()
-	_request_presentation()
+	_presentation.request(self)
 
 
 func _exit_tree() -> void:
-	if _ref_request != null:
-		_ref_request = _ref_request.dispose()
+	_presentation.dispose()
 	_ref.unregister_ref()
 
 
@@ -76,14 +160,17 @@ func _on_object_cancelled() -> void:
 	clear_playback_pause_reasons()
 	_finish_play()
 	cancel_scene_token()
-	if _ref_request != null:
-		_ref_request = _ref_request.dispose()
+	_presentation.dispose()
 	_ref.unregister_ref()
 	if is_inside_tree():
 		queue_free()
 
 
 func cancel_scene_token() -> void:
+	# Novel (and SoundHandler under it) die with scene_token; clear helper tracking so
+	# remounted pools don't inherit stale same-OST no-ops.
+	if _sound_helper != null:
+		_sound_helper.clear_active_tracking()
 	if scene_token == null:
 		return
 	scene_token.cancel()
@@ -112,213 +199,119 @@ func is_busy() -> bool:
 	return _busy
 
 
-## God hop: invalidate in-flight play_node so a new play can start immediately.
 func abort_play_for_hop() -> void:
-	_play_generation += 1
-	_end_scene = false
-	_end_game = false
-	clear_playback_pause_reasons()
-	_finish_play()
-	cancel_scene_token()
+	_play_session.abort_for_hop()
+
+
+func play_node_from_bookmark(node: SceneNode, bookmark: DialogueBookmark) -> void:
+	await _play_session.play_from_bookmark(node, bookmark)
 
 
 func play_node(node: SceneNode) -> void:
-	if _busy:
-		push_error("SceneDirector.play_node: already running; ignoring.")
-		return
-	if node == null:
-		push_error("SceneDirector.play_node: node is null.")
-		return
-	if _cancelable.object_token == null:
-		_cancelable.ensure_bound(_on_object_cancelled)
-	if scene_token == null:
-		scene_token = _cancelable.create_linked_token()
-	_play_generation += 1
-	var generation: int = _play_generation
-	_active_scene_token = scene_token
-	_busy = true
-	_playing = node
-	_end_scene = false
-	_end_game = false
-	scene_started.emit(node)
-	var plan: Dictionary = SceneConstructionPlan.plan_for(node.scene_id)
-	spawner.despawn_packed_not_in(plan)
-	_catalogue = builder.build(node.scene_id, scene_token)
-	if _is_play_stale(generation):
-		return
-	var lines: PackedStringArray = _read_instruction_lines(node.instruction_path)
-	if lines.is_empty() and not node.instruction_path.is_empty():
-		if generation == _play_generation:
-			_finish_play()
-		return
-	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
-	for step: InstructionStep in steps:
-		await _wait_while_paused()
-		if _is_play_stale(generation):
-			return
-		if _try_finish_end_game(generation):
-			return
-		if step.should_wait:
-			await step.action.call()
-		else:
-			step.action.call()
-		await _wait_while_paused()
-		if _is_play_stale(generation):
-			return
-		if _try_finish_end_game(generation):
-			return
-		if _end_scene:
-			break
-	if generation != _play_generation:
-		return
-	var finished_node: SceneNode = _playing
-	var should_emit_finished: bool = _end_scene
-	_finish_play()
-	if should_emit_finished:
-		scene_finished.emit(finished_node)
+	await _play_session.play_node(node)
 
 
-func _wait_while_paused() -> void:
-	while is_playback_paused():
-		if _is_play_cancelled() or _end_game:
-			return
-		await get_tree().process_frame
-
-
-func _try_finish_end_game(generation: int) -> bool:
-	if not _end_game:
-		return false
-	if generation == _play_generation:
-		_finish_play()
-		game_ended.emit()
-	return true
-
-
-func _is_play_cancelled() -> bool:
-	return _active_scene_token != null and _active_scene_token.is_cancellation_requested()
-
-
-func _is_play_stale(generation: int) -> bool:
-	if generation != _play_generation or _is_play_cancelled():
-		if generation == _play_generation:
-			_finish_play()
-		return true
-	return false
-
+# --- Instruction façades (InstructionCompiler binds these names) ---
 
 func run_transition(transition_id: Enums.TransitionId) -> void:
-	if transition_handler == null:
-		push_error("SceneDirector.run_transition: transition_handler is null")
-		return
-	await transition_handler.start_transition(transition_id)
+	await _beat_cmds.run_transition(transition_id)
 
+func run_flash(color: Color, peak_a: float, in_sec: float, out_sec: float) -> void:
+	await _beat_cmds.run_flash(color, peak_a, in_sec, out_sec)
 
 func wait_for_resource(asset_type: Enums.AssetType, resource_name: StringName) -> void:
-	var loaded_ok: bool = await _catalogue.wait_until_loaded(
-		get_tree(),
-		asset_type,
-		resource_name,
-		_RESOURCE_WAIT_TIMEOUT_SEC,
-		_active_scene_token,
-	)
-	if not loaded_ok:
-		return
-
+	await _beat_cmds.wait_for_resource(asset_type, resource_name)
 
 func ensure_spawned(file_name: StringName) -> void:
-	if file_name == &"":
-		push_error("SceneDirector.ensure_spawned: file_name is empty")
-		return
-	if scene_token == null:
-		push_error("SceneDirector.ensure_spawned: scene_token is null")
-		return
-	if _catalogue == null:
-		push_error("SceneDirector.ensure_spawned: catalogue is null")
-		return
-	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.PACKED_SCENE, file_name)
-	if item == null or item.resource == null:
-		push_error("SceneDirector.ensure_spawned: missing packed resource %s" % file_name)
-		return
-	var packed: PackedScene = item.resource as PackedScene
-	if packed == null:
-		push_error("SceneDirector.ensure_spawned: %s is not a PackedScene" % file_name)
-		return
-	spawner.ensure_spawned(file_name, packed, scene_token)
+	_beat_cmds.ensure_spawned(file_name)
 
+func run_await_main_menu() -> void:
+	await _beat_cmds.run_await_main_menu()
+
+
+func run_configure_main_menu() -> void:
+	await _beat_cmds.run_configure_main_menu()
+
+func request_return_to_menu() -> void:
+	return_to_menu_requested.emit()
 
 func play_dialogue(file_name: StringName, cue: String) -> void:
-	if cue.is_empty():
-		push_error("SceneDirector.play_dialogue: cue is empty")
-		return
-	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.DIALOGUE, file_name)
-	if item == null:
-		push_error("SceneDirector.play_dialogue: missing %s in catalogue" % file_name)
-		return
-	if not item.loaded or item.resource == null:
-		push_error("SceneDirector.play_dialogue: %s not loaded" % file_name)
-		return
-	var resource: DialogueResource = item.resource as DialogueResource
-	if resource == null:
-		push_error("SceneDirector.play_dialogue: %s is not a DialogueResource" % file_name)
-		return
-	if dialogue_runner == null:
-		push_error("SceneDirector.play_dialogue: dialogue_runner is null")
-		return
-	if game_state == null:
-		push_error("SceneDirector.play_dialogue: game_state is null")
-		return
-	await dialogue_runner.play(resource, cue, [game_state, self])
+	await _beat_cmds.play_dialogue(file_name, cue)
+
+func notify_midload_choices_consumed(next_cursor: int) -> void:
+	_midload_choice_cursor = next_cursor
 
 
-## Run one instruction line from dialogue (same bracket syntax as scene files).
+func get_midload_target_line_id() -> String:
+	return _midload_target_line_id
+
+
+func get_midload_target_dialogue_file() -> String:
+	return _midload_target_dialogue_file
+
+
+func get_midload_choice_indices() -> Array[int]:
+	return _midload_choice_indices
+
+
+func get_midload_choice_cursor() -> int:
+	return _midload_choice_cursor
+
+
+func set_midload_catchup_targets(
+	line_id: String,
+	dialogue_file: String,
+	choice_indices: Array[int],
+) -> void:
+	_midload_target_line_id = line_id
+	_midload_target_dialogue_file = dialogue_file
+	_midload_choice_indices = choice_indices.duplicate()
+	_midload_choice_cursor = 0
+
+
+func clear_midload_catchup_targets() -> void:
+	_midload_target_line_id = ""
+	_midload_target_dialogue_file = ""
+	_midload_choice_indices.clear()
+	_midload_choice_cursor = 0
+
+
+func emit_scene_started(node: SceneNode) -> void:
+	scene_started.emit(node)
+
+
+func emit_scene_finished(node: SceneNode) -> void:
+	scene_finished.emit(node)
+
+
+func emit_menu_flow_chosen(choice: StringName) -> void:
+	menu_flow_chosen.emit(choice)
+
+
+func notify_midload_landed() -> void:
+	if _midload_helper != null:
+		await _midload_helper.finish_land()
+
+func play_credits(meta: MetaProgress) -> void:
+	await _beat_cmds.play_credits(meta)
+
+func play_credits_from_meta() -> void:
+	await play_credits(meta_progress)
+
 func run(line: String) -> void:
-	await _run_compiled(PackedStringArray([line]))
+	await _instruction_runner.run(line)
 
-
-## Run several instruction lines in order (honours each line's [wait] and playback pause).
 func run_many(lines: Array) -> void:
-	var packed := PackedStringArray()
-	for item: Variant in lines:
-		packed.append(str(item))
-	await _run_compiled(packed)
-
-
-func _run_compiled(lines: PackedStringArray) -> void:
-	var generation: int = _play_generation
-	var steps: Array[InstructionStep] = InstructionCompiler.compile(lines, self)
-	for step: InstructionStep in steps:
-		await _wait_while_paused()
-		if generation != _play_generation or _is_play_cancelled():
-			return
-		if step.should_wait:
-			await step.action.call()
-		else:
-			step.action.call()
-		await _wait_while_paused()
-		if generation != _play_generation or _is_play_cancelled():
-			return
-
+	await _instruction_runner.run_many(lines)
 
 func set_background(file_name: StringName) -> void:
-	if file_name == &"":
-		push_error("SceneDirector.set_background: file_name is empty")
-		return
-	if background_stage == null:
-		push_error("SceneDirector.set_background: background_stage is null")
-		return
-	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.BACKGROUND, file_name)
-	if item == null:
-		push_error("SceneDirector.set_background: missing %s in catalogue" % file_name)
-		return
-	if not item.loaded or item.resource == null:
-		push_error("SceneDirector.set_background: %s not loaded" % file_name)
-		return
-	var texture: Texture2D = item.resource as Texture2D
-	if texture == null:
-		push_error("SceneDirector.set_background: %s is not a Texture2D" % file_name)
-		return
-	background_stage.set_background(texture)
+	_actor_cmds.set_background(file_name)
 
+func fade_in_background(file_name: StringName, duration_sec: float = 0.8) -> void:
+	await _actor_cmds.fade_in_background(file_name, duration_sec)
+
+func clear_actors() -> void:
+	await _actor_cmds.clear_actors()
 
 func run_actor_transition(
 	file_name: StringName,
@@ -326,83 +319,105 @@ func run_actor_transition(
 	slot: Enums.ActorSlot = Enums.ActorSlot.NONE,
 	zoom: float = 1.0,
 ) -> void:
-	if file_name == &"":
-		push_error("SceneDirector.run_actor_transition: file_name is empty")
-		return
-	if transition_id == Enums.ActorTransitionId.NONE:
-		push_error("SceneDirector.run_actor_transition: transition_id is NONE")
-		return
-	if actor_handler == null:
-		push_error("SceneDirector.run_actor_transition: actor_handler is null")
-		return
-	var texture: Texture2D = null
-	if transition_id == Enums.ActorTransitionId.FADE_IN:
-		texture = _resolve_actor_texture(file_name)
-		if texture == null:
-			return
-		if slot == Enums.ActorSlot.NONE:
-			push_error("SceneDirector.run_actor_transition: fade_in requires a slot")
-			return
-		if zoom <= 0.0:
-			push_error("SceneDirector.run_actor_transition: zoom must be > 0 (got %s)" % zoom)
-			return
-	await actor_handler.play_transition(file_name, texture, slot, transition_id, -1.0, zoom)
-
-
-func clear_actors() -> void:
-	if actor_handler == null:
-		push_error("SceneDirector.clear_actors: actor_handler is null")
-		return
-	actor_handler.clear()
-
-
-func _resolve_actor_texture(file_name: StringName) -> Texture2D:
-	if _catalogue == null:
-		push_error("SceneDirector._resolve_actor_texture: catalogue is null")
-		return null
-	var item: SceneBuildingItem = _catalogue.get_item(Enums.AssetType.ACTOR_SPRITE, file_name)
-	if item == null:
-		push_error("SceneDirector._resolve_actor_texture: missing %s in catalogue" % file_name)
-		return null
-	if not item.loaded or item.resource == null:
-		push_error("SceneDirector._resolve_actor_texture: %s not loaded" % file_name)
-		return null
-	var texture: Texture2D = item.resource as Texture2D
-	if texture == null:
-		push_error("SceneDirector._resolve_actor_texture: %s is not a Texture2D" % file_name)
-		return null
-	return texture
-
+	await _actor_cmds.run_transition(file_name, transition_id, slot, zoom)
 
 func delay_ms(milliseconds: int) -> void:
-	if milliseconds < 0:
-		push_error("SceneDirector.delay_ms: milliseconds must be >= 0 (got %s)" % milliseconds)
-		return
-	if milliseconds == 0:
-		return
-	var generation: int = _play_generation
-	var deadline_msec: int = Time.get_ticks_msec() + milliseconds
-	while Time.get_ticks_msec() < deadline_msec:
-		if generation != _play_generation or _is_play_cancelled():
-			return
-		await get_tree().process_frame
+	await _beat_cmds.delay_ms(milliseconds)
 
+func run_sound_play(
+	kind: Enums.SoundKind,
+	file_name: StringName,
+	fade_in_sec: float = -1.0,
+	from_position: float = 0.0,
+	volume_linear: float = 1.0,
+	loop: bool = false,
+) -> void:
+	_sound_cmds.play(kind, file_name, fade_in_sec, from_position, volume_linear, loop)
+
+func run_sound_volume(file_name: StringName, factor: float, fade_sec: float = 0.0) -> void:
+	_sound_cmds.set_volume(file_name, factor, fade_sec)
+
+func run_sound_stop(file_name: StringName, fade_out_sec: float = -1.0) -> void:
+	_sound_cmds.stop(file_name, fade_out_sec)
+
+func run_sound_stop_kind(kind: Enums.SoundKind, fade_out_sec: float = 0.0) -> void:
+	_sound_cmds.stop_kind(kind, fade_out_sec)
+
+func run_sound_stop_loops(kind: Enums.SoundKind, fade_out_sec: float = 0.0) -> void:
+	_sound_cmds.stop_loops(kind, fade_out_sec)
+
+func run_sound_stop_all() -> void:
+	_sound_cmds.stop_all()
+
+func run_overlay_show(
+	id: StringName,
+	file_name: StringName,
+	z: int,
+	x: float,
+	y: float,
+	scale: float = 1.0,
+	rot_deg: float = 0.0,
+) -> void:
+	_overlay_cmds.show_item(id, file_name, z, x, y, scale, rot_deg)
+
+func run_overlay_hide(id: StringName) -> void:
+	_overlay_cmds.hide_item(id)
+
+func run_overlay_fade_in(id: StringName, duration_sec: float) -> void:
+	await _overlay_cmds.fade_in(id, duration_sec)
+
+func run_overlay_fade_out(id: StringName, duration_sec: float) -> void:
+	await _overlay_cmds.fade_out(id, duration_sec)
+
+func run_overlay_clear() -> void:
+	_overlay_cmds.clear()
+
+func run_overlay_black_show() -> void:
+	_overlay_cmds.show_black()
+
+func run_overlay_black_hide() -> void:
+	_overlay_cmds.hide_black()
+
+func run_screen_text(
+	text: String,
+	font_size: int,
+	color: Color,
+	hold_sec: float,
+	fade_in_sec: float,
+	fade_out_sec: float,
+	subtitle: String = "",
+	subtitle_font_size: int = 36,
+	subtitle_fade_in_delay: float = 0.0,
+	subtitle_fade_out_delay: float = 0.0,
+) -> void:
+	await _overlay_cmds.play_screen_text(
+		text,
+		font_size,
+		color,
+		hold_sec,
+		fade_in_sec,
+		fade_out_sec,
+		subtitle,
+		subtitle_font_size,
+		subtitle_fade_in_delay,
+		subtitle_fade_out_delay,
+	)
+
+func run_balloon_hide() -> void:
+	await _balloon_cmds.hide_box()
+
+func run_balloon_show() -> void:
+	await _balloon_cmds.show_box()
 
 func clear_log() -> void:
-	if log_handler == null:
-		return
-	log_handler.clear_lines()
-
+	_beat_cmds.clear_log()
 
 func request_end_scene() -> void:
 	_end_scene = true
 
-
 func request_end_game() -> void:
 	_end_game = true
 
-
-## Immediate quit path (pause menu). Stales in-flight play and emits [signal game_ended].
 func force_end_game() -> void:
 	_end_game = true
 	clear_playback_pause_reasons()
@@ -410,62 +425,6 @@ func force_end_game() -> void:
 	_finish_play()
 	game_ended.emit()
 
-
 func _finish_play() -> void:
 	_playing = null
 	_busy = false
-
-
-func _request_presentation() -> void:
-	var service: IObjectCollectionService = ServicesManager.get_service(
-		Enums.ServiceType.OBJECT_COLLECTION
-	) as IObjectCollectionService
-	if service == null:
-		push_error("SceneDirector: ObjectCollectionService missing")
-		return
-	var needs: Dictionary = {
-		Enums.RefObjectName.BACKGROUND_STAGE: _on_ref_background_stage,
-		Enums.RefObjectName.ACTOR_HANDLER: _on_ref_actor_handler,
-		Enums.RefObjectName.TRANSITION_HANDLER: _on_ref_transition_handler,
-		Enums.RefObjectName.DIALOGUE_RUNNER: _on_ref_dialogue_runner,
-		Enums.RefObjectName.LOG_HANDLER: _on_ref_log_handler,
-	}
-	_ref_request = service.request(needs, self)
-
-
-func _on_ref_background_stage(obj: Object) -> void:
-	background_stage = obj as BackgroundStage
-
-
-func _on_ref_actor_handler(obj: Object) -> void:
-	actor_handler = obj as ActorHandler
-
-
-func _on_ref_transition_handler(obj: Object) -> void:
-	transition_handler = obj as TransitionHandler
-
-
-func _on_ref_dialogue_runner(obj: Object) -> void:
-	dialogue_runner = obj as DialogueRunner
-
-
-func _on_ref_log_handler(obj: Object) -> void:
-	log_handler = obj as LogHandler
-
-
-func _read_instruction_lines(path: String) -> PackedStringArray:
-	if path.is_empty():
-		return PackedStringArray()
-	if not FileAccess.file_exists(path):
-		push_error("SceneDirector: instruction file missing: %s" % path)
-		return PackedStringArray()
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error(
-			"SceneDirector: failed to open %s (%s)"
-			% [path, FileAccess.get_open_error()]
-		)
-		return PackedStringArray()
-	var text: String = file.get_as_text()
-	file.close()
-	return text.split("\n", false)

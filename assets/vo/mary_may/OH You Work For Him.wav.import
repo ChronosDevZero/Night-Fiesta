@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dqyy0lesfgos7"
+path="res://.godot/imported/OH You Work For Him.wav-7bc3601212762b9f1e28e0f36014d173.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/OH You Work For Him.wav"
+dest_files=["res://.godot/imported/OH You Work For Him.wav-7bc3601212762b9f1e28e0f36014d173.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://gm5ef886blrq"
+path="res://.godot/imported/mary_conclude.dialogue-4604fcade2115d844ab81fecd5dc2398.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/mary_conclude.dialogue"
+dest_files=["res://.godot/imported/mary_conclude.dialogue-4604fcade2115d844ab81fecd5dc2398.tres"]
+
+[params]
+
+defaults=true

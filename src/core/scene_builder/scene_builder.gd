@@ -10,6 +10,8 @@ var _job_token: CancellationToken
 
 
 func wipe_catalogue() -> void:
+	if _job_token != null:
+		_job_token.cancel()
 	_catalogue = null
 	_pending_tasks = 0
 	_running = false

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chtchwb0npxup"
+path="res://.godot/imported/You_re Really Nice To Trade For My Mom.wav-087b0ce7ef1f23e3e8b936318d880513.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/You_re Really Nice To Trade For My Mom.wav"
+dest_files=["res://.godot/imported/You_re Really Nice To Trade For My Mom.wav-087b0ce7ef1f23e3e8b936318d880513.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

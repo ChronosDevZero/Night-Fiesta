@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://hxwib8wa8qnw"
+path="res://.godot/imported/michael klaus.wav-0bc34e46c3ab90830785f53afcc4cbaa.sample"
+
+[deps]
+
+source_file="res://assets/vo/michael_gumont/michael klaus.wav"
+dest_files=["res://.godot/imported/michael klaus.wav-0bc34e46c3ab90830785f53afcc4cbaa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

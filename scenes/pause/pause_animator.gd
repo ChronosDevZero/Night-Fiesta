@@ -1,23 +1,33 @@
 class_name PauseAnimator
 extends RefCounted
-## Fades pause dim + panels. Mirror LogAnimator wait pattern.
+## Fades pause dim + panels; slides main for settings handoff.
 
 
 const DURATION: float = 0.3
 const VEIL_ALPHA: float = 0.45
+const SLIDE_PX: float = 520.0
 
 var _host: Node
 var _dim: CanvasItem
-var _main: CanvasItem
+var _main: Control
 var _confirm: CanvasItem
 var _tween: Tween
+var _main_rest: Vector2 = Vector2.ZERO
+var _main_rest_captured: bool = false
 
 
-func _init(host: Node, dim: CanvasItem, main: CanvasItem, confirm: CanvasItem) -> void:
+func _init(host: Node, dim: CanvasItem, main: Control, confirm: CanvasItem) -> void:
 	_host = host
 	_dim = dim
 	_main = main
 	_confirm = confirm
+
+
+func capture_main_rest() -> void:
+	if _main == null:
+		return
+	_main_rest = _main.position
+	_main_rest_captured = true
 
 
 func play_in() -> void:
@@ -27,6 +37,9 @@ func play_in() -> void:
 	_confirm.visible = false
 	_dim.modulate.a = 0.0
 	_main.modulate.a = 0.0
+	if not _main_rest_captured:
+		capture_main_rest()
+	_main.position = _main_rest
 	_tween = TransitionTweenFactory.create(
 		_host,
 		_dim,
@@ -59,6 +72,8 @@ func play_out() -> void:
 		_dim.visible = false
 		_main.visible = false
 		_confirm.visible = false
+		if _main_rest_captured:
+			_main.position = _main_rest
 
 
 func play_to_confirm() -> void:
@@ -83,6 +98,8 @@ func play_to_main() -> void:
 	_stop()
 	_main.visible = true
 	_main.modulate.a = 0.0
+	if _main_rest_captured:
+		_main.position = _main_rest
 	_tween = TransitionTweenFactory.create(
 		_host,
 		_confirm,
@@ -95,6 +112,49 @@ func play_to_main() -> void:
 	var completed: bool = await _wait_tween()
 	if completed:
 		_confirm.visible = false
+
+
+func play_main_slide_out_right() -> void:
+	_stop()
+	if _main == null:
+		return
+	if not _main_rest_captured:
+		capture_main_rest()
+	_main.visible = true
+	_main.modulate.a = 1.0
+	_main.position = _main_rest
+	_tween = TransitionTweenFactory.create(
+		_host,
+		_main,
+		{"position": _main_rest + Vector2(SLIDE_PX, 0.0)},
+		DURATION,
+		Tween.TRANS_CUBIC,
+		Tween.EASE_IN,
+	)
+	var completed: bool = await _wait_tween()
+	if completed:
+		_main.visible = false
+		_main.position = _main_rest
+
+
+func play_main_slide_in_from_right() -> void:
+	_stop()
+	if _main == null:
+		return
+	if not _main_rest_captured:
+		capture_main_rest()
+	_main.visible = true
+	_main.modulate.a = 1.0
+	_main.position = _main_rest + Vector2(SLIDE_PX, 0.0)
+	_tween = TransitionTweenFactory.create(
+		_host,
+		_main,
+		{"position": _main_rest},
+		DURATION,
+		Tween.TRANS_CUBIC,
+		Tween.EASE_OUT,
+	)
+	await _wait_tween()
 
 
 func stop() -> void:

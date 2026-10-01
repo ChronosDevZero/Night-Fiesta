@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://br6dbtqlrvbdt"
+path="res://.godot/imported/Medium(Sinner Ending_LooksLikeYouCameUpShort).wav-1c4d9926ab44aed60aeff7521825582a.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Medium(Sinner Ending_LooksLikeYouCameUpShort).wav"
+dest_files=["res://.godot/imported/Medium(Sinner Ending_LooksLikeYouCameUpShort).wav-1c4d9926ab44aed60aeff7521825582a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

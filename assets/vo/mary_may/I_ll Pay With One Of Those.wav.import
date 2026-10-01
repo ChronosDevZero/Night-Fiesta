@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ctqsso0cft2mh"
+path="res://.godot/imported/I_ll Pay With One Of Those.wav-48c116ef5c74064e289baa1d9f67c6fa.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/I_ll Pay With One Of Those.wav"
+dest_files=["res://.godot/imported/I_ll Pay With One Of Those.wav-48c116ef5c74064e289baa1d9f67c6fa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

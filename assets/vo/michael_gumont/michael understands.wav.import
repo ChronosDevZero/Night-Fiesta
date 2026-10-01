@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://oh5pl3fmmwug"
+path="res://.godot/imported/michael understands.wav-e01590fcd19819290d4a5ad63adda705.sample"
+
+[deps]
+
+source_file="res://assets/vo/michael_gumont/michael understands.wav"
+dest_files=["res://.godot/imported/michael understands.wav-e01590fcd19819290d4a5ad63adda705.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

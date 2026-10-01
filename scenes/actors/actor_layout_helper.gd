@@ -1,6 +1,7 @@
 class_name ActorLayoutHelper
 extends RefCounted
-## Fit-then-zoom layout for actor sprites. Texture bottom sits on the viewport bottom.
+## Height-fit layout for actor sprites. [param zoom] is roughly screen-height
+## fraction (1.0 = full viewport height). Texture bottom sits on the viewport bottom.
 
 
 const DEFAULT_VIEWPORT: Vector2 = Vector2(1920.0, 1080.0)
@@ -26,13 +27,10 @@ static func layout_rect(
 		push_error("ActorLayoutHelper.layout_rect: zoom must be > 0 (got %s)" % zoom)
 		return Rect2()
 	var band: Rect2 = _slot_band(vp, slot)
-	# Fit only scales down to stay in the slot. Never enlarge past native size;
-	# zoom alone can grow the sprite (fit × zoom).
-	var fit_scale: float = minf(
-		1.0,
-		minf(band.size.x / texture_size.x, band.size.y / texture_size.y),
-	)
-	var drawn: Vector2 = texture_size * fit_scale * zoom
+	# Height-fit so same zoom ≈ same on-screen height across canvas widths
+	# (expression swaps stay stable). Zoom scales that fit (typically 0.65–0.75).
+	var height_fit: float = band.size.y / texture_size.y
+	var drawn: Vector2 = texture_size * height_fit * zoom
 	var pos_x: float = band.position.x + (band.size.x - drawn.x) * 0.5
 	var pos_y: float = vp.y - drawn.y
 	return Rect2(pos_x, pos_y, drawn.x, drawn.y)

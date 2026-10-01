@@ -1,6 +1,24 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scenes/pause/pause_menu_handler.gd" id="1_handler"]
+[ext_resource type="PackedScene" path="res://scenes/settings/settings_handler.tscn" id="2_settings"]
+[ext_resource type="Texture2D" uid="uid://diprvsg5lb1d3" path="res://assets/ui/settings_icon.png" id="3_settings_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chrome"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.7, 0.12, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="PauseMenuHandler" type="CanvasLayer"]
 layer = 80
@@ -37,23 +55,15 @@ alignment = 1
 [node name="OptResume" type="Label" parent="MainPanel"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 32
 text = "Resume"
-horizontal_alignment = 1
-
-[node name="OptSave" type="Label" parent="MainPanel"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
-theme_override_font_sizes/font_size = 32
-text = "Save Game"
 horizontal_alignment = 1
 
 [node name="OptSettings" type="Label" parent="MainPanel"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 32
 text = "Settings"
 horizontal_alignment = 1
@@ -61,9 +71,9 @@ horizontal_alignment = 1
 [node name="OptQuit" type="Label" parent="MainPanel"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 32
-text = "Quit Game"
+text = "Save and Quit"
 horizontal_alignment = 1
 
 [node name="ConfirmPanel" type="VBoxContainer" parent="."]
@@ -85,7 +95,7 @@ alignment = 1
 
 [node name="ConfirmQuestion" type="Label" parent="ConfirmPanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 30
 text = "Are you sure?"
 horizontal_alignment = 1
@@ -98,7 +108,7 @@ alignment = 1
 [node name="OptNo" type="Label" parent="ConfirmPanel/ConfirmRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 28
 text = "No"
 horizontal_alignment = 1
@@ -106,7 +116,29 @@ horizontal_alignment = 1
 [node name="OptYes" type="Label" parent="ConfirmPanel/ConfirmRow"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.7, 1)
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
 theme_override_font_sizes/font_size = 28
 text = "Yes"
 horizontal_alignment = 1
+
+[node name="SettingsHandler" parent="." instance=ExtResource("2_settings")]
+unique_name_in_owner = true
+
+[node name="ChromeSettings" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 72.0
+offset_top = 12.0
+offset_right = 124.0
+offset_bottom = 52.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_chrome")
+
+[node name="ChromeIcon" type="TextureRect" parent="ChromeSettings"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_settings_icon")
+expand_mode = 1
+stretch_mode = 5

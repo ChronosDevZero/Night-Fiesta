@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://j8w7npg5wkvc"
+path="res://.godot/imported/constance_conclude.dialogue-0feb0078cea8d3df9486603f292cdeec.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/constance_conclude.dialogue"
+dest_files=["res://.godot/imported/constance_conclude.dialogue-0feb0078cea8d3df9486603f292cdeec.tres"]
+
+[params]
+
+defaults=true

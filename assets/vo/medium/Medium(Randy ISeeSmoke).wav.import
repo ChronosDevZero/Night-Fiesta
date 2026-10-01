@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bk3xp0dxu4fyb"
+path="res://.godot/imported/Medium(Randy ISeeSmoke).wav-1eb50fec7201b98a5868b0454efa17a7.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Medium(Randy ISeeSmoke).wav"
+dest_files=["res://.godot/imported/Medium(Randy ISeeSmoke).wav-1eb50fec7201b98a5868b0454efa17a7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

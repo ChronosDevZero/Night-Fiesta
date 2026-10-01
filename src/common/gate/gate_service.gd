@@ -92,6 +92,12 @@ func restore_blocked() -> void:
 			set_registrar_blocked(registrar, bool(snapshot[registrar.registrar_id]))
 
 
+## Pop every [method block_all_except] layer (return-to-menu / hop teardown).
+func clear_block_layers() -> void:
+	while not _block_snapshot_stack.is_empty():
+		restore_blocked()
+
+
 func get_registrar(registrar_id: StringName) -> GateRegistrar:
 	return _consumers.get(registrar_id, null) as GateRegistrar
 

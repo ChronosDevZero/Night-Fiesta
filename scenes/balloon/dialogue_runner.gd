@@ -13,6 +13,7 @@ signal dialogue_finished(resource: DialogueResource)
 var _cancelable := CancelableObject.new()
 var _ref := RefObject.new()
 var _log_handler: LogHandler
+var _dialogue_bookmark: DialogueBookmark
 var _balloon: BalloonHandler
 var _busy: bool = false
 var _abort_requested: bool = false
@@ -42,6 +43,10 @@ func set_log_handler(p_log_handler: LogHandler) -> void:
 	_log_handler = p_log_handler
 
 
+func set_dialogue_bookmark(bookmark: DialogueBookmark) -> void:
+	_dialogue_bookmark = bookmark
+
+
 ## Optional parent lifetime. Null → self-root (standalone).
 func bind_object_token(parent_token: CancellationToken = null) -> void:
 	_cancelable.bind(parent_token, _on_cancelled)
@@ -58,6 +63,38 @@ func play(
 	resource: DialogueResource,
 	cue: String,
 	extra_game_states: Array = [],
+) -> void:
+	await _play_internal(resource, cue, extra_game_states, false, "", [], 0)
+
+
+## Mid-load catch-up: instant-skip lines until [param target_line_id], replaying saved choices.
+func play_catchup(
+	resource: DialogueResource,
+	cue: String,
+	extra_game_states: Array,
+	target_line_id: String,
+	choice_indices: Array[int],
+	choice_cursor: int,
+) -> void:
+	await _play_internal(
+		resource,
+		cue,
+		extra_game_states,
+		true,
+		target_line_id,
+		choice_indices,
+		choice_cursor,
+	)
+
+
+func _play_internal(
+	resource: DialogueResource,
+	cue: String,
+	extra_game_states: Array,
+	catchup: bool,
+	target_line_id: String,
+	choice_indices: Array[int],
+	choice_cursor: int,
 ) -> void:
 	if _busy:
 		push_error("DialogueRunner.play: already running; ignoring.")
@@ -84,9 +121,20 @@ func play(
 		ended[0] = true
 	balloon.conversation_finished.connect(on_finished, CONNECT_ONE_SHOT)
 	_bind_balloon_to_log(balloon)
+	_bind_balloon_to_bookmark(balloon)
 	DialogueManager.dialogue_started.emit(resource)
-	balloon.start(resource, cue, extra_game_states)
-	if DisplayServer.get_name() == "headless":
+	if catchup:
+		balloon.start_catchup(
+			resource,
+			cue,
+			extra_game_states,
+			target_line_id,
+			choice_indices,
+			choice_cursor,
+		)
+	else:
+		balloon.start(resource, cue, extra_game_states)
+	if DisplayServer.get_name() == "headless" and not catchup:
 		await _drive_headless(balloon)
 	while not ended[0]:
 		if _abort_requested or job_token.is_cancellation_requested():
@@ -136,10 +184,35 @@ func abort() -> void:
 
 
 func _bind_balloon_to_log(balloon: BalloonHandler) -> void:
+	if _log_handler == null:
+		return
 	if not balloon.line_typed.is_connected(_log_handler.append_line):
 		balloon.line_typed.connect(_log_handler.append_line)
 	if not balloon.choice_committed.is_connected(_log_handler.append_choice_set):
 		balloon.choice_committed.connect(_log_handler.append_choice_set)
+	if not balloon.choice_voice_bound.is_connected(_log_handler.bind_voice_to_last_choice):
+		balloon.choice_voice_bound.connect(_log_handler.bind_voice_to_last_choice)
+
+
+func _bind_balloon_to_bookmark(balloon: BalloonHandler) -> void:
+	if _dialogue_bookmark == null:
+		return
+	if not balloon.line_id_reached.is_connected(_on_balloon_line_id):
+		balloon.line_id_reached.connect(_on_balloon_line_id)
+	if not balloon.choice_committed.is_connected(_on_balloon_choice_committed):
+		balloon.choice_committed.connect(_on_balloon_choice_committed)
+
+
+func _on_balloon_line_id(line_id: String) -> void:
+	if _dialogue_bookmark == null:
+		return
+	_dialogue_bookmark.set_line_id(line_id)
+
+
+func _on_balloon_choice_committed(_options: PackedStringArray, chosen_index: int) -> void:
+	if _dialogue_bookmark == null:
+		return
+	_dialogue_bookmark.append_choice_index(chosen_index)
 
 
 func _drive_headless(balloon: BalloonHandler) -> void:

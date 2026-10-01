@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cernrn1cscipd"
+path="res://.godot/imported/3_then you discount yourself.wav-c52bc2786986ea30690ef1fba05da13f.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/probing_question/3_then you discount yourself.wav"
+dest_files=["res://.godot/imported/3_then you discount yourself.wav-c52bc2786986ea30690ef1fba05da13f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

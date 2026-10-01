@@ -1,113 +1,77 @@
 extends RefCounted
 class_name SceneConstructionPlan
 
-# SceneId → AssetType → Array of filename+extension (StringName).
-# SceneResourceItem is built in plan_for — .new() cannot live in a const.
-const _plans: Dictionary = {
-	Enums.SceneId.INTRO: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png", &"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"intro.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.PEPPER_INTAKE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"pepper_wilde.png"],
-		Enums.AssetType.DIALOGUE: [&"pepper_intake.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.PEPPER_MEDIUM: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"pepper_medium.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.PEPPER_CONCLUDE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"pepper_wilde.png"],
-		Enums.AssetType.DIALOGUE: [&"pepper_conclude.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MICHAEL_INTAKE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"michael_gumont.png"],
-		Enums.AssetType.DIALOGUE: [&"michael_intake.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MICHAEL_MEDIUM: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"michael_medium.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MICHAEL_CONCLUDE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"michael_gumont.png"],
-		Enums.AssetType.DIALOGUE: [&"michael_conclude.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MARY_INTAKE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"mary_may.png"],
-		Enums.AssetType.DIALOGUE: [&"mary_intake.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MARY_MEDIUM: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"mary_medium.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.MARY_CONCLUDE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"mary_may.png"],
-		Enums.AssetType.DIALOGUE: [&"mary_conclude.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.CONSTANCE_INTAKE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"constance_peterson.png"],
-		Enums.AssetType.DIALOGUE: [&"constance_intake.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.CONSTANCE_MEDIUM: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"constance_medium.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.CONSTANCE_CONCLUDE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"constance_peterson.png"],
-		Enums.AssetType.DIALOGUE: [&"constance_conclude.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.RANDY_INTAKE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"randy_sommers.png"],
-		Enums.AssetType.DIALOGUE: [&"randy_intake.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.RANDY_MEDIUM: {
-		Enums.AssetType.BACKGROUND: [&"tent_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"medium.png"],
-		Enums.AssetType.DIALOGUE: [&"randy_medium.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
-	Enums.SceneId.RANDY_CONCLUDE: {
-		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
-		Enums.AssetType.ACTOR_SPRITE: [&"randy_sommers.png"],
-		Enums.AssetType.DIALOGUE: [&"randy_conclude.dialogue"],
-		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
-	},
+## SceneId → plan module under plans/*.gd. Keys in each map are AssetLibrary filenames.
+## SceneResourceItem is built in plan_for — .new() cannot live in a const.
+
+const _MAIN_MENU_PLAN: GDScript = preload("res://src/core/scene_builder/plans/main_menu_plan.gd")
+const _INTRO_PLAN: GDScript = preload("res://src/core/scene_builder/plans/intro_plan.gd")
+const _INTRO_LINE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/intro_line_plan.gd")
+const _PEPPER_INTAKE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/pepper_intake_plan.gd")
+const _PEPPER_MEDIUM_PLAN: GDScript = preload("res://src/core/scene_builder/plans/pepper_medium_plan.gd")
+const _PEPPER_CONCLUDE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/pepper_conclude_plan.gd")
+const _MICHAEL_INTAKE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/michael_intake_plan.gd")
+const _MICHAEL_MEDIUM_PLAN: GDScript = preload("res://src/core/scene_builder/plans/michael_medium_plan.gd")
+const _MICHAEL_CONCLUDE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/michael_conclude_plan.gd")
+const _MARY_INTAKE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/mary_intake_plan.gd")
+const _MARY_MEDIUM_PLAN: GDScript = preload("res://src/core/scene_builder/plans/mary_medium_plan.gd")
+const _MARY_CONCLUDE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/mary_conclude_plan.gd")
+const _CONSTANCE_INTAKE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/constance_intake_plan.gd")
+const _CONSTANCE_MEDIUM_PLAN: GDScript = preload("res://src/core/scene_builder/plans/constance_medium_plan.gd")
+const _CONSTANCE_CONCLUDE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/constance_conclude_plan.gd")
+const _RANDY_INTAKE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/randy_intake_plan.gd")
+const _RANDY_MEDIUM_PLAN: GDScript = preload("res://src/core/scene_builder/plans/randy_medium_plan.gd")
+const _RANDY_CONCLUDE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/randy_conclude_plan.gd")
+const _ENDING_SACRIFICE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/ending_sacrifice_plan.gd")
+const _ENDING_SINNER_PLAN: GDScript = preload("res://src/core/scene_builder/plans/ending_sinner_plan.gd")
+const _ENDING_ESCAPE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/ending_escape_plan.gd")
+const _ENDING_APOCALYPSE_PLAN: GDScript = preload("res://src/core/scene_builder/plans/ending_apocalypse_plan.gd")
+
+const _PLAN_MODULES: Dictionary = {
+	Enums.SceneId.MAIN_MENU: _MAIN_MENU_PLAN,
+	Enums.SceneId.INTRO: _INTRO_PLAN,
+	Enums.SceneId.INTRO_LINE: _INTRO_LINE_PLAN,
+	Enums.SceneId.PEPPER_INTAKE: _PEPPER_INTAKE_PLAN,
+	Enums.SceneId.PEPPER_MEDIUM: _PEPPER_MEDIUM_PLAN,
+	Enums.SceneId.PEPPER_CONCLUDE: _PEPPER_CONCLUDE_PLAN,
+	Enums.SceneId.MICHAEL_INTAKE: _MICHAEL_INTAKE_PLAN,
+	Enums.SceneId.MICHAEL_MEDIUM: _MICHAEL_MEDIUM_PLAN,
+	Enums.SceneId.MICHAEL_CONCLUDE: _MICHAEL_CONCLUDE_PLAN,
+	Enums.SceneId.MARY_INTAKE: _MARY_INTAKE_PLAN,
+	Enums.SceneId.MARY_MEDIUM: _MARY_MEDIUM_PLAN,
+	Enums.SceneId.MARY_CONCLUDE: _MARY_CONCLUDE_PLAN,
+	Enums.SceneId.CONSTANCE_INTAKE: _CONSTANCE_INTAKE_PLAN,
+	Enums.SceneId.CONSTANCE_MEDIUM: _CONSTANCE_MEDIUM_PLAN,
+	Enums.SceneId.CONSTANCE_CONCLUDE: _CONSTANCE_CONCLUDE_PLAN,
+	Enums.SceneId.RANDY_INTAKE: _RANDY_INTAKE_PLAN,
+	Enums.SceneId.RANDY_MEDIUM: _RANDY_MEDIUM_PLAN,
+	Enums.SceneId.RANDY_CONCLUDE: _RANDY_CONCLUDE_PLAN,
+	Enums.SceneId.ENDING_SACRIFICE: _ENDING_SACRIFICE_PLAN,
+	Enums.SceneId.ENDING_SINNER: _ENDING_SINNER_PLAN,
+	Enums.SceneId.ENDING_ESCAPE: _ENDING_ESCAPE_PLAN,
+	Enums.SceneId.ENDING_APOCALYPSE: _ENDING_APOCALYPSE_PLAN,
 }
 
 
 static func plan_for(scene_id: Enums.SceneId) -> Dictionary:
-	if scene_id == Enums.SceneId.NONE or not _plans.has(scene_id):
+	if scene_id == Enums.SceneId.NONE:
 		push_error("SceneConstructionPlan: unknown scene_id %s" % scene_id)
 		return {}
-	var authored: Dictionary = _plans[scene_id]
+	if not _PLAN_MODULES.has(scene_id):
+		push_error("SceneConstructionPlan: unknown scene_id %s" % scene_id)
+		return {}
+	return _build_items(_authored_map_for(scene_id))
+
+
+static func _authored_map_for(scene_id: Enums.SceneId) -> Dictionary:
+	var plan_script: GDScript = _PLAN_MODULES[scene_id] as GDScript
+	if plan_script == null:
+		push_error("SceneConstructionPlan: null plan module for %s" % scene_id)
+		return {}
+	return plan_script.call("asset_map") as Dictionary
+
+
+static func _build_items(authored: Dictionary) -> Dictionary:
 	var plan: Dictionary = {}
 	for key: Variant in authored:
 		var asset_type: Enums.AssetType = key as Enums.AssetType

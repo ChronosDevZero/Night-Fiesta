@@ -7,6 +7,7 @@ const ACTION_ENTER: StringName = &"enter"
 const ACTION_MOUSE_LEFT: StringName = &"mouse_left_click"
 const ACTION_MIDDLE_MOUSE: StringName = &"middle_mouse_button"
 const ACTION_TOGGLE_LOG: StringName = &"toggle_log"
+const ACTION_TOGGLE_SETTINGS: StringName = &"toggle_settings"
 const ACTION_TOGGLE_PAUSE: StringName = &"toggle_pause"
 const ACTION_MENU_UP: StringName = &"menu_up"
 const ACTION_MENU_DOWN: StringName = &"menu_down"
@@ -24,6 +25,7 @@ var _last_wheel_time: float = 0.0
 var _enter_just_pressed: bool = false
 var _mouse_left_just_pressed: bool = false
 var _toggle_log_just_pressed: bool = false
+var _toggle_settings_just_pressed: bool = false
 var _toggle_pause_just_pressed: bool = false
 var _menu_up_just_pressed: bool = false
 var _menu_down_just_pressed: bool = false
@@ -32,6 +34,9 @@ var _menu_right_just_pressed: bool = false
 var _god_mode_prev_just_pressed: bool = false
 var _god_mode_next_just_pressed: bool = false
 var _god_mode_replay_just_pressed: bool = false
+var _prev_mouse_position: Vector2 = Vector2.INF
+var _mouse_moved_this_tick: bool = false
+var _cached_mouse_position: Vector2 = Vector2.ZERO
 
 
 func setup(host: Node) -> void:
@@ -46,6 +51,7 @@ func refresh(p_tick_stamp: int) -> void:
 		_enter_just_pressed = false
 		_mouse_left_just_pressed = false
 		_toggle_log_just_pressed = false
+		_toggle_settings_just_pressed = false
 		_toggle_pause_just_pressed = false
 		_menu_up_just_pressed = false
 		_menu_down_just_pressed = false
@@ -54,6 +60,16 @@ func refresh(p_tick_stamp: int) -> void:
 		_god_mode_prev_just_pressed = false
 		_god_mode_next_just_pressed = false
 		_god_mode_replay_just_pressed = false
+		_prev_mouse_position = Vector2.INF
+		_mouse_moved_this_tick = false
+		_cached_mouse_position = Vector2.ZERO
+		return
+	_cached_mouse_position = _read_mouse_position()
+	if _prev_mouse_position == Vector2.INF:
+		_mouse_moved_this_tick = false
+	else:
+		_mouse_moved_this_tick = not _cached_mouse_position.is_equal_approx(_prev_mouse_position)
+	_prev_mouse_position = _cached_mouse_position
 
 
 func record_enter() -> void:
@@ -64,6 +80,9 @@ func record_mouse_left() -> void:
 
 func record_toggle_log() -> void:
 	_toggle_log_just_pressed = true
+
+func record_toggle_settings() -> void:
+	_toggle_settings_just_pressed = true
 
 func record_toggle_pause() -> void:
 	_toggle_pause_just_pressed = true
@@ -101,7 +120,9 @@ func record_wheel_scroll(direction: int) -> void:
 func sample(kind: int) -> Variant:
 	match kind:
 		Enums.InputKind.MOUSE_POSITION:
-			return _sample_mouse_position()
+			return _cached_mouse_position
+		Enums.InputKind.MOUSE_MOVED:
+			return _mouse_moved_this_tick
 		Enums.InputKind.MOUSE_LEFT_JUST_PRESSED:
 			return _consume_mouse_left()
 		Enums.InputKind.MIDDLE_MOUSE_BUTTON:
@@ -112,6 +133,8 @@ func sample(kind: int) -> Variant:
 			return _consume_enter()
 		Enums.InputKind.TOGGLE_LOG:
 			return _consume_toggle_log()
+		Enums.InputKind.TOGGLE_SETTINGS:
+			return _consume_toggle_settings()
 		Enums.InputKind.ESCAPE:
 			return _consume_toggle_pause()
 		Enums.InputKind.UI_UP:
@@ -133,7 +156,7 @@ func sample(kind: int) -> Variant:
 				push_warning("InputSnapshot.sample: unhandled InputKind %s" % kind)
 			return null
 
-func _sample_mouse_position() -> Vector2:
+func _read_mouse_position() -> Vector2:
 	if _host == null or not is_instance_valid(_host):
 		return Vector2.ZERO
 	var viewport: Viewport = _host.get_viewport()
@@ -163,6 +186,12 @@ func _consume_toggle_log() -> bool:
 		_toggle_log_just_pressed = false
 		return true
 	return Input.is_action_just_pressed(ACTION_TOGGLE_LOG)
+
+func _consume_toggle_settings() -> bool:
+	if _toggle_settings_just_pressed:
+		_toggle_settings_just_pressed = false
+		return true
+	return Input.is_action_just_pressed(ACTION_TOGGLE_SETTINGS)
 
 func _consume_toggle_pause() -> bool:
 	if _toggle_pause_just_pressed:

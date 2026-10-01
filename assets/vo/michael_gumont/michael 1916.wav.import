@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bg57oevadqpgl"
+path="res://.godot/imported/michael 1916.wav-0cce27f7f6873f98a733a2370d1d826e.sample"
+
+[deps]
+
+source_file="res://assets/vo/michael_gumont/michael 1916.wav"
+dest_files=["res://.godot/imported/michael 1916.wav-0cce27f7f6873f98a733a2370d1d826e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

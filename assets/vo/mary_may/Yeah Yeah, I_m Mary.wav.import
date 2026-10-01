@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8w7ce25dxu3c"
+path="res://.godot/imported/Yeah Yeah, I_m Mary.wav-6275692e218b7955799ec1a6322b451e.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/Yeah Yeah, I_m Mary.wav"
+dest_files=["res://.godot/imported/Yeah Yeah, I_m Mary.wav-6275692e218b7955799ec1a6322b451e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

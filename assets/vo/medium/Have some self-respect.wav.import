@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dha16dtgmq53n"
+path="res://.godot/imported/Have some self-respect.wav-6c6315480fe8e133d0070df8e37a7cf7.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Have some self-respect.wav"
+dest_files=["res://.godot/imported/Have some self-respect.wav-6c6315480fe8e133d0070df8e37a7cf7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

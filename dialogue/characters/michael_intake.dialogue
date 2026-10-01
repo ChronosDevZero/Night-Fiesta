@@ -1,0 +1,125 @@
+~ start
+do reset_for_client("michael", 1)
+do run("[sound] [play] [voice] [Michael_hello.wav] [0] [0] [7.5]")
+Michael: Hello.[wait=1.5]
+do run("[sound] [play] [voice] [Michael_Cia_1.wav] [0] [0] [5.5]")
+Cia: Are you wasting my time, or was there more to that sentence?
+do run("[sound] [play] [voice] [Michael_NoI..want to see.wav] [0] [0] [7.5]")
+Michael: No, I… I want to see someone, ma'am.
+do run("[sound] [play] [voice] [Michael_Cia_2.wav] [0] [0] [8]")
+Cia: I can only help if they're dead.
+do run("[sound] [play] [voice] [Michael_theyare.wav] [0] [0] [8.75]")
+Michael: They are.
+do run("[sound] [play] [voice] [Michael_Cia_3.wav] [0] [0] [5]")
+Cia: Good. Let's get started, Mr…
+do run("[sound] [play] [voice] [michael_gumont.wav] [0] [0] [5.75]")
+Michael: Michael. Gumont.
+=> opening
+
+~ opening
+- Age?
+	do add_info(1)
+	do run("[sound] [play] [voice] [michael 27.wav] [0] [0] [7]")
+	Michael: Twenty seven, ma'am.
+	do run("[sound] [play] [voice] [Michael_Cia_4.wav] [0] [0] [5.75]")
+	Cia: Twenty seven?
+	do run("[sound] [play] [voice] [michael yes.wav] [0] [0] [8.75]")
+	Michael: Yes.
+	do run("[sound] [play] [voice] [Michael_Cia_5.wav] [0] [0] [11]")
+	Cia: [i]He looks older than me.[/i]
+	=> probing
+- Occupation.
+	do add_info(-1)
+	do run("[sound] [play] [voice] [michael right now.wav] [0] [0] [6.5]")
+	Michael: I haven't got one right now.
+	do run("[sound] [play] [voice] [Michael_Cia_6.wav] [0] [0] [5.75]")
+	Cia: What about in the past?
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center]")
+	do run("[sound] [play] [voice] [michael not talk.wav] [0] [0] [5]")
+	Michael: I'd rather not talk about that, ma'am.
+	do run("[actor] [expression] [michael_gumont.png] [center]")
+	do run("[sound] [play] [voice] [Michael_Cia_7.wav] [0] [0] [9.25]")
+	Cia: [i]I can respect that. But it won't help if I make him clam up.[/i]
+	=> probing
+- Where were you born?
+	do add_info(2)
+	do run("[sound] [play] [voice] [michael granada.wav] [0] [0] [7]")
+	Michael: I was born in Granada, but… I moved to Freiburg when I was still a child.
+	do run("[sound] [play] [voice] [Michael_Cia_8.wav] [0] [0] [10.5]")
+	Cia: I see.
+	do run("[sound] [play] [voice] [Michael_Cia_9.wav] [0] [0] [10.5]")
+	Cia: [i]Spanish by birth, but German raised. He must have a complicated relationship with the war. It would be wise not to ask about it directly.[/i]
+	=> probing
+
+~ probing
+- Who exactly are you trying to contact?
+	do add_info(2)
+	do run("[sound] [play] [voice] [michael klaus.wav] [0] [0] [6.25]")
+	Michael: An old friend of mine. Klaus Wittgenstein.
+	do run("[sound] [play] [voice] [Michael_Cia_10.wav] [0] [0] [9]")
+	Cia: And when did Klaus die?
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center]")
+	do run("[sound] [play] [voice] [michael 1916.wav] [0] [0] [6.5]")
+	Michael: In… 1916. Ma'am.
+	do run("[actor] [expression] [michael_gumont.png] [center]")
+	do run("[sound] [play] [voice] [Michael_Cia_11.wav] [0] [0] [8.25]")
+	Cia: I see.
+	do run("[sound] [play] [voice] [Michael_Cia_12.wav] [0] [0] [9]")
+	Cia: [i]I see why he's so cagey. His friend was almost certainly a casualty of war.[/i]
+	=> piercing
+- What was Granada like? [if info >= 2 /]
+	do add_info(4)
+	do run("[sound] [play] [voice] [michael wonderful.wav] [0] [0] [9.25]")
+	Michael: It was wonderful…
+	do run("[sound] [play] [voice] [michael cathedrals .wav] [0] [0] [7.75]")
+	Michael: I remember when I was ten seeing so many cathedrals, I couldn't help but believe in a divine hand guiding their creation.
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center]")
+	do run("[sound] [play] [voice] [michael dont believe.wav] [0] [0] [8.75]")
+	Michael: I don't believe so much anymore.
+	do run("[actor] [expression] [michael_gumont.png] [center]")
+	do run("[sound] [play] [voice] [Michael_Cia_13.wav] [0] [0] [11]")
+	Cia: I know how you feel.
+	do run("[sound] [play] [voice] [Michael_Cia_14.wav] [0] [0] [10.5]")
+	Cia: [i]Yet he still ended up here. He believes in something.[/i]
+	=> piercing
+- Did you fight in the Great War?
+	do add_info(-2)
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center]")
+	do run("[sound] [play] [voice] [michael yes.wav] [0] [0] [8.75]")
+	Michael: Yes.[wait=1.5]
+	do run("[actor] [expression] [michael_gumont.png] [center]")
+	do run("[sound] [play] [voice] [Michael_Cia_15.wav] [0] [0] [7.5]")
+	Cia: Any other details?
+	do run("[sound] [play] [voice] [michael no.wav] [0] [0] [1.7]")
+	Michael: No.
+	do run("[sound] [play] [voice] [Michael_Cia_16.wav] [0] [0] [8.75]")
+	Cia: [i]It'll be hard getting anything out of him now.[/i]
+	=> piercing
+
+~ piercing
+- If you can't see your friend now, what will you do?
+	do add_info(4)
+	do run("[sound] [play] [voice] [michael alternatives.wav] [0] [0] [7.75]")
+	Michael: I have… Alternatives, ma'am.
+	do run("[sound] [play] [voice] [Michael_Cia_17.wav] [0] [0] [7.25]")
+	Cia: I see.
+	=> END
+- Why try to contact your friend now? [if info >= 3 /]
+	do add_info(10)
+	do run("[sound] [play] [voice] [michael i just.wav] [0] [0] [7.5]")
+	Michael: I just…
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center] [wait]")
+	do run("[sound] [play] [voice] [michael understands.wav] [0] [0] [6.5]")
+	Michael: I could use someone who understands right now.
+	do run("[sound] [play] [voice] [Michael_Cia_18.wav] [0] [0] [8.25]")
+	Cia: Don't we all.
+	=> END
+- Why do you think this will work? You don't seem religious.
+	do add_info(2)
+	do run("[sound] [play] [voice] [michael options.wav] [0] [0] [5]")
+	Michael: I was, ma'am. I'm just trying all my options.
+	do run("[sound] [play] [voice] [Michael_Cia_19.wav] [0] [0] [8.25]")
+	Cia: I see.
+	=> END
+- Say nothing.
+	=> END

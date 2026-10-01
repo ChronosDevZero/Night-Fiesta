@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://pxqlh2jk7oq8"
+path="res://.godot/imported/Come work for me.wav-c73477876067658793236eb1bf10aaa3.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Come work for me.wav"
+dest_files=["res://.godot/imported/Come work for me.wav-c73477876067658793236eb1bf10aaa3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

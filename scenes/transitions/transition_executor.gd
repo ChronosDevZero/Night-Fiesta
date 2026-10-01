@@ -7,6 +7,7 @@ var _entries: Dictionary = {}
 var _host: Node
 var _transition_nodes: TransitionNodes
 var _tween: Tween
+var _flash_tween: Tween
 var _stopped: bool = false
 var _job_token: CancellationToken
 
@@ -44,14 +45,73 @@ func play(
 func stop() -> void:
 	_stopped = true
 	_stop_tween()
+	_kill_flash_and_restore()
+
+
+## Kick a color flash on the transition overlay (no input gate / no UI SFX).
+## Tweens live on the host so fire-and-forget still completes.
+func start_flash(color: Color, peak_a: float, in_sec: float, out_sec: float) -> void:
+	var nodes: Array = _transition_nodes.get_nodes(Enums.TransitionId.FADE_TO_BLACK)
+	if nodes.is_empty():
+		return
+	var overlay: ColorRect = nodes[0] as ColorRect
+	if overlay == null:
+		return
+	_stop_flash_tween()
+	var peak: float = clampf(peak_a, 0.0, 1.0)
+	overlay.color = Color(color.r, color.g, color.b, 0.0)
+	if in_sec <= 0.0 and out_sec <= 0.0:
+		_restore_flash_overlay(overlay)
+		return
+	var tween: Tween = _host.create_tween()
+	_flash_tween = tween
+	if in_sec <= 0.0:
+		overlay.color.a = peak
+	else:
+		tween.tween_property(overlay, "color:a", peak, in_sec)
+	if out_sec <= 0.0:
+		tween.tween_callback(func() -> void: overlay.color.a = 0.0)
+	else:
+		tween.tween_property(overlay, "color:a", 0.0, out_sec)
+	tween.tween_callback(_restore_flash_overlay.bind(overlay))
+
+
+func wait_flash() -> void:
+	var tracked: Tween = _flash_tween
+	if tracked == null or not is_instance_valid(tracked):
+		return
+	if not tracked.is_running():
+		return
+	await tracked.finished
+
+
+func _kill_flash_and_restore() -> void:
+	_stop_flash_tween()
+	var nodes: Array = _transition_nodes.get_nodes(Enums.TransitionId.FADE_TO_BLACK)
+	if nodes.is_empty():
+		return
+	_restore_flash_overlay(nodes[0] as ColorRect)
+
+
+func _restore_flash_overlay(overlay: ColorRect) -> void:
+	if overlay == null or not is_instance_valid(overlay):
+		return
+	overlay.color = Color(0.0, 0.0, 0.0, 0.0)
+
+
+func _stop_flash_tween() -> void:
+	if _flash_tween != null and is_instance_valid(_flash_tween):
+		_flash_tween.kill()
+	_flash_tween = null
 
 
 func _is_job_cancelled() -> bool:
 	return _job_token != null and _job_token.is_cancellation_requested()
 
 
-func _fade_to_black(nodes: Array, duration: float = 0.5) -> void:
+func _fade_to_black(nodes: Array, duration: float = 1.2) -> void:
 	var black_overlay: ColorRect = nodes[0] as ColorRect
+	UiSfxPlayer.play(&"sfx_fade_to_black.wav")
 	_tween = TransitionTweenFactory.create(
 		_host,
 		black_overlay,
@@ -61,8 +121,9 @@ func _fade_to_black(nodes: Array, duration: float = 0.5) -> void:
 	await _wait_tween()
 
 
-func _fade_from_black(nodes: Array, duration: float = 0.5) -> void:
+func _fade_from_black(nodes: Array, duration: float = 1.2) -> void:
 	var black_overlay: ColorRect = nodes[0] as ColorRect
+	UiSfxPlayer.play(&"sfx_fade_from_black.wav")
 	_tween = TransitionTweenFactory.create(
 		_host,
 		black_overlay,

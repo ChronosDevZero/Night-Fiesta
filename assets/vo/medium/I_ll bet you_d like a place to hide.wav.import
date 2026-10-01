@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://df0a7j77yko43"
+path="res://.godot/imported/I_ll bet you_d like a place to hide.wav-acb1493a6dbf5c8b63b8740b12dd464a.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/I_ll bet you_d like a place to hide.wav"
+dest_files=["res://.godot/imported/I_ll bet you_d like a place to hide.wav-acb1493a6dbf5c8b63b8740b12dd464a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

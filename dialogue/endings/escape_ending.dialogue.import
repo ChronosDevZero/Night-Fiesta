@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://btf5hqg84482j"
+path="res://.godot/imported/escape_ending.dialogue-423f5bdf993ff8af94cb6bacd6661c04.tres"
+
+[deps]
+
+source_file="res://dialogue/endings/escape_ending.dialogue"
+dest_files=["res://.godot/imported/escape_ending.dialogue-423f5bdf993ff8af94cb6bacd6661c04.tres"]
+
+[params]
+
+defaults=true

@@ -3,6 +3,11 @@ extends RefCounted
 
 const _ENUM_TO_STR: Dictionary[int, String] = {
 	Enums.DataType.NONE: "none",
+	Enums.DataType.GAME_STATE: "game_state",
+	Enums.DataType.META: "meta",
+	Enums.DataType.BOOKMARK: "bookmark",
+	Enums.DataType.LOG: "log",
+	Enums.DataType.SETTINGS: "settings",
 }
 
 

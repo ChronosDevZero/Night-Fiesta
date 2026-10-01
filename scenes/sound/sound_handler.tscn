@@ -2,56 +2,55 @@
 
 [ext_resource type="Script" uid="uid://3k3vaprrfjlf" path="res://scenes/sound/sound_handler.gd" id="1_ech4s"]
 
-[node name="SoundHandler" type="Node2D" unique_id=552023048]
+[node name="SoundHandler" type="Node" unique_id=377501868]
 script = ExtResource("1_ech4s")
 
-[node name="OST_pool" type="Node" parent="." unique_id=1119569983]
+[node name="OstPlayers" type="Node" parent="." unique_id=1593007848]
 
-[node name="OST_AudioStreamPlayer_1" type="AudioStreamPlayer" parent="OST_pool" unique_id=608496305]
+[node name="Ost0" type="AudioStreamPlayer" parent="OstPlayers" unique_id=788186265]
 
-[node name="OST_AudioStreamPlayer_2" type="AudioStreamPlayer" parent="OST_pool" unique_id=1199927635]
-volume_db = -27.465
+[node name="Ost1" type="AudioStreamPlayer" parent="OstPlayers" unique_id=497188535]
 
-[node name="OST_AudioStreamPlayer_3" type="AudioStreamPlayer" parent="OST_pool" unique_id=1541375382]
+[node name="Ost2" type="AudioStreamPlayer" parent="OstPlayers" unique_id=1415862167]
 
-[node name="OST_AudioStreamPlayer_4" type="AudioStreamPlayer" parent="OST_pool" unique_id=509008100]
+[node name="Ost3" type="AudioStreamPlayer" parent="OstPlayers" unique_id=422590801]
 
-[node name="OST_AudioStreamPlayer_5" type="AudioStreamPlayer" parent="OST_pool" unique_id=2021229284]
+[node name="Ost4" type="AudioStreamPlayer" parent="OstPlayers" unique_id=567862668]
 
-[node name="OST_AudioStreamPlayer_6" type="AudioStreamPlayer" parent="OST_pool" unique_id=993773960]
+[node name="Ost5" type="AudioStreamPlayer" parent="OstPlayers" unique_id=418700814]
 
-[node name="SFX_pool" type="Node" parent="." unique_id=1282772860]
+[node name="SfxPlayers" type="Node2D" parent="." unique_id=579341242]
 
-[node name="SFX_AudioStreamPlayer2D_1" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=2108069374]
+[node name="Sfx0" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=134257877]
 
-[node name="SFX_AudioStreamPlayer2D_2" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=169834868]
+[node name="Sfx1" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=598550717]
 
-[node name="SFX_AudioStreamPlayer2D_3" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=958886967]
+[node name="Sfx2" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=350274842]
 
-[node name="SFX_AudioStreamPlayer2D_4" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=709027462]
+[node name="Sfx3" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1768171067]
 
-[node name="SFX_AudioStreamPlayer2D_5" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=372424108]
+[node name="Sfx4" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1439196082]
 
-[node name="SFX_AudioStreamPlayer2D_6" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1521325122]
+[node name="Sfx5" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=439147452]
 
-[node name="SFX_AudioStreamPlayer2D_7" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=375696788]
+[node name="Sfx6" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1238635516]
 
-[node name="SFX_AudioStreamPlayer2D_8" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1024034846]
+[node name="Sfx7" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1830947092]
 
-[node name="SFX_AudioStreamPlayer2D_9" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1573020532]
+[node name="Sfx8" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1215078886]
 
-[node name="SFX_AudioStreamPlayer2D_10" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1533579196]
+[node name="Sfx9" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=1143813699]
 
-[node name="SFX_AudioStreamPlayer2D_11" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=1028087054]
+[node name="Sfx10" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=206880706]
 
-[node name="SFX_AudioStreamPlayer2D_12" type="AudioStreamPlayer2D" parent="SFX_pool" unique_id=607786232]
+[node name="Sfx11" type="AudioStreamPlayer2D" parent="SfxPlayers" unique_id=2123697717]
 
-[node name="VO_pool" type="Node" parent="." unique_id=1000187841]
+[node name="VoPlayers" type="Node2D" parent="." unique_id=466237829]
 
-[node name="VO_AudioStreamPlayer2D_1" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=451028830]
+[node name="Vo0" type="AudioStreamPlayer2D" parent="VoPlayers" unique_id=1699771170]
 
-[node name="VO_AudioStreamPlayer2D_2" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=459692582]
+[node name="Vo1" type="AudioStreamPlayer2D" parent="VoPlayers" unique_id=1891999365]
 
-[node name="VO_AudioStreamPlayer2D_3" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=714745750]
+[node name="Vo2" type="AudioStreamPlayer2D" parent="VoPlayers" unique_id=809298027]
 
-[node name="VO_AudioStreamPlayer2D_4" type="AudioStreamPlayer2D" parent="VO_pool" unique_id=1284622759]
+[node name="Vo3" type="AudioStreamPlayer2D" parent="VoPlayers" unique_id=89858]

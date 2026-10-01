@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cvjcuqjrn0wh7"
+path="res://.godot/imported/michael_intake.dialogue-aabfa1506a035bc65614940865ca76bc.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/michael_intake.dialogue"
+dest_files=["res://.godot/imported/michael_intake.dialogue-aabfa1506a035bc65614940865ca76bc.tres"]
+
+[params]
+
+defaults=true

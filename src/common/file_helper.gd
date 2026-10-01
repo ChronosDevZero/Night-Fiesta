@@ -23,3 +23,31 @@ static func replace_file(target_path: String, source_path: String) -> bool:
 		push_error("failed to rename %s to %s" % [source_path, target_path])
 		return false
 	return true
+
+
+## Promote [param temp_path] onto [param target_path], keeping the previous target as
+## [param backup_path]. Does not delete the live target before a backup exists.
+## Windows-safe: remove existing backup, rename target → backup, rename temp → target.
+static func promote_temp_with_backup(
+	target_path: String,
+	temp_path: String,
+	backup_path: String,
+) -> bool:
+	if not FileAccess.file_exists(temp_path):
+		push_error("failed to promote: temp missing %s" % temp_path)
+		return false
+	if FileAccess.file_exists(target_path):
+		if FileAccess.file_exists(backup_path):
+			var remove_back: Error = DirAccess.remove_absolute(backup_path)
+			if remove_back != OK:
+				push_error("failed to remove backup %s" % backup_path)
+				return false
+		var rename_to_back: Error = DirAccess.rename_absolute(target_path, backup_path)
+		if rename_to_back != OK:
+			push_error("failed to rename %s to %s" % [target_path, backup_path])
+			return false
+	var rename_temp: Error = DirAccess.rename_absolute(temp_path, target_path)
+	if rename_temp != OK:
+		push_error("failed to rename %s to %s" % [temp_path, target_path])
+		return false
+	return true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dnqrgj5vfb6nw"
+path="res://.godot/imported/pepper_medium.dialogue-cb21b2d8a628f4ab5887a220fd41a562.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/pepper_medium.dialogue"
+dest_files=["res://.godot/imported/pepper_medium.dialogue-cb21b2d8a628f4ab5887a220fd41a562.tres"]
+
+[params]
+
+defaults=true

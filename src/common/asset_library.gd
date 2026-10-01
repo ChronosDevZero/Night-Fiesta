@@ -1,41 +1,78 @@
 extends RefCounted
 class_name AssetLibrary
 
-# Unique filename+extension → res:// path. Add a row when you add a file.
-const _paths_by_file_name: Dictionary[StringName, String] = {
-	&"intro.dialogue": "res://dialogue/intro.dialogue",
-	&"pepper_intake.dialogue": "res://dialogue/pepper_intake.dialogue",
-	&"pepper_medium.dialogue": "res://dialogue/pepper_medium.dialogue",
-	&"pepper_conclude.dialogue": "res://dialogue/pepper_conclude.dialogue",
-	&"michael_intake.dialogue": "res://dialogue/michael_intake.dialogue",
-	&"michael_medium.dialogue": "res://dialogue/michael_medium.dialogue",
-	&"michael_conclude.dialogue": "res://dialogue/michael_conclude.dialogue",
-	&"mary_intake.dialogue": "res://dialogue/mary_intake.dialogue",
-	&"mary_medium.dialogue": "res://dialogue/mary_medium.dialogue",
-	&"mary_conclude.dialogue": "res://dialogue/mary_conclude.dialogue",
-	&"constance_intake.dialogue": "res://dialogue/constance_intake.dialogue",
-	&"constance_medium.dialogue": "res://dialogue/constance_medium.dialogue",
-	&"constance_conclude.dialogue": "res://dialogue/constance_conclude.dialogue",
-	&"randy_intake.dialogue": "res://dialogue/randy_intake.dialogue",
-	&"randy_medium.dialogue": "res://dialogue/randy_medium.dialogue",
-	&"randy_conclude.dialogue": "res://dialogue/randy_conclude.dialogue",
-	&"line_bg.png": "res://assets/backgrounds/line_bg.png",
-	&"tent_bg.png": "res://assets/backgrounds/tent_bg.png",
-	&"pepper_wilde.png": "res://assets/character_sprites/pepper_wilde.png",
-	&"michael_gumont.png": "res://assets/character_sprites/michael_gumont.png",
-	&"mary_may.png": "res://assets/character_sprites/mary_may.png",
-	&"constance_peterson.png": "res://assets/character_sprites/constance_peterson.png",
-	&"randy_sommers.png": "res://assets/character_sprites/randy_sommers.png",
-	&"medium.png": "res://assets/character_sprites/medium.png",
-	&"novel_handler.tscn": "res://scenes/novel/novel_handler.tscn",
-}
+## Filename+extension → res:// path. Domain maps live under asset_maps/*.gd.
+
+const _DIALOGUE_MAP: GDScript = preload("res://src/common/asset_maps/dialogue_asset_map.gd")
+const _BACKGROUND_MAP: GDScript = preload("res://src/common/asset_maps/background_asset_map.gd")
+const _SPRITE_MAP: GDScript = preload("res://src/common/asset_maps/sprite_asset_map.gd")
+const _SCENE_MAP: GDScript = preload("res://src/common/asset_maps/scene_asset_map.gd")
+const _OST_MAP: GDScript = preload("res://src/common/asset_maps/ost_asset_map.gd")
+const _SFX_UI_MAP: GDScript = preload("res://src/common/asset_maps/sfx_ui_asset_map.gd")
+const _SFX_STORY_MAP: GDScript = preload("res://src/common/asset_maps/sfx_story_asset_map.gd")
+const _VO_MEDIUM_MAP: GDScript = preload("res://src/common/asset_maps/vo_medium_asset_map.gd")
+const _VO_CIA_MAP: GDScript = preload("res://src/common/asset_maps/vo_cia_asset_map.gd")
+const _VO_MARY_MAP: GDScript = preload("res://src/common/asset_maps/vo_mary_asset_map.gd")
+const _VO_MICHAEL_MAP: GDScript = preload("res://src/common/asset_maps/vo_michael_asset_map.gd")
+const _VO_PEPPER_MAP: GDScript = preload("res://src/common/asset_maps/vo_pepper_asset_map.gd")
+const _VO_CONSTANCE_MAP: GDScript = preload("res://src/common/asset_maps/vo_constance_asset_map.gd")
+const _VO_RANDY_MAP: GDScript = preload("res://src/common/asset_maps/vo_randy_asset_map.gd")
+
+const _MAP_MODULES: Array[GDScript] = [
+	_DIALOGUE_MAP,
+	_BACKGROUND_MAP,
+	_SPRITE_MAP,
+	_SCENE_MAP,
+	_OST_MAP,
+	_SFX_UI_MAP,
+	_SFX_STORY_MAP,
+	_VO_MEDIUM_MAP,
+	_VO_CIA_MAP,
+	_VO_MARY_MAP,
+	_VO_MICHAEL_MAP,
+	_VO_PEPPER_MAP,
+	_VO_CONSTANCE_MAP,
+	_VO_RANDY_MAP,
+]
+
+static var _paths_by_file_name: Dictionary[StringName, String] = {}
+static var _paths_ready: bool = false
+
+
+static func _ensure_paths() -> void:
+	if _paths_ready:
+		return
+	for plan_script: GDScript in _MAP_MODULES:
+		var partial: Dictionary = plan_script.call("path_map") as Dictionary
+		for key: Variant in partial:
+			var file_name: StringName = key as StringName
+			if _paths_by_file_name.has(file_name):
+				push_error(
+					"AssetLibrary: duplicate file_name %s (kept %s, ignored %s)"
+					% [file_name, _paths_by_file_name[file_name], partial[key]]
+				)
+				continue
+			_paths_by_file_name[file_name] = partial[key] as String
+	_paths_ready = true
+
+
+static func has_file(file_name: StringName) -> bool:
+	_ensure_paths()
+	return _paths_by_file_name.has(file_name)
+
+
+static func path_for(file_name: StringName) -> String:
+	_ensure_paths()
+	if not _paths_by_file_name.has(file_name):
+		push_error("AssetLibrary: unknown file_name %s" % file_name)
+		return ""
+	return _paths_by_file_name[file_name]
 
 
 static func load_asset(file_name: StringName) -> Resource:
-	if not _paths_by_file_name.has(file_name):
-		push_error("AssetLibrary: unknown file_name %s" % file_name)
+	var path: String = path_for(file_name)
+	if path.is_empty():
 		return null
-	var path: String = _paths_by_file_name[file_name]
 	var loaded_resource: Resource = ResourceLoader.load(path)
 	if loaded_resource == null:
 		push_error("AssetLibrary: failed to load %s from %s" % [file_name, path])

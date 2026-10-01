@@ -19,6 +19,8 @@ func _input(event: InputEvent) -> void:
 		_snapshot.record_mouse_left()
 	if event.is_action_pressed(InputSnapshot.ACTION_TOGGLE_LOG) and not event.is_echo():
 		_snapshot.record_toggle_log()
+	if event.is_action_pressed(InputSnapshot.ACTION_TOGGLE_SETTINGS) and not event.is_echo():
+		_snapshot.record_toggle_settings()
 	if event.is_action_pressed(InputSnapshot.ACTION_TOGGLE_PAUSE) and not event.is_echo():
 		_snapshot.record_toggle_pause()
 	if event.is_action_pressed(InputSnapshot.ACTION_MENU_UP) and not event.is_echo():

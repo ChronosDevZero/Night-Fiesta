@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://01kr01l4i0ee"
+path="res://.godot/imported/I Thought You Knew.wav-43483f4d70e0b0a619580fbac810ad92.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/I Thought You Knew.wav"
+dest_files=["res://.godot/imported/I Thought You Knew.wav-43483f4d70e0b0a619580fbac810ad92.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

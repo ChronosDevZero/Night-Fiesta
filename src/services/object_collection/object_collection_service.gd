@@ -69,6 +69,12 @@ func request(needs: Dictionary, host_token_or_node: Variant) -> RefRequestRegist
 	return registration
 
 
+func get_object(name: Enums.RefObjectName) -> Object:
+	if name == Enums.RefObjectName.NONE:
+		return null
+	return _objects.get(name, null) as Object
+
+
 func remove_request(registration: RefRequestRegistration) -> void:
 	if registration == null:
 		return

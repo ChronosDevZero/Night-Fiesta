@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bk7iwa1wyit0"
+path="res://.godot/imported/That_s Super Nice Of You.wav-2a56a12ae08b36107aa2d68b1b94eecc.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/That_s Super Nice Of You.wav"
+dest_files=["res://.godot/imported/That_s Super Nice Of You.wav-2a56a12ae08b36107aa2d68b1b94eecc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

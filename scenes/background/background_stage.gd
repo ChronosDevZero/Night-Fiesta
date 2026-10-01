@@ -33,11 +33,30 @@ func _on_cancelled() -> void:
 
 
 func set_background(texture: Texture2D) -> void:
+	var rect: TextureRect = _ensure_background_rect()
+	rect.texture = texture
+	rect.modulate.a = 1.0 if texture != null else 0.0
+
+
+## Clear art so the stage reads as blank (caller usually sits under transition black).
+func clear_background() -> void:
+	set_background(null)
+
+
+## Crossfade tent (or any bg) up from transparent. Instant if duration <= 0.
+func fade_in_background(texture: Texture2D, duration_sec: float = 0.8) -> void:
 	if texture == null:
-		push_error("BackgroundStage.set_background: texture is null")
+		push_error("BackgroundStage.fade_in_background: texture is null")
 		return
 	var rect: TextureRect = _ensure_background_rect()
 	rect.texture = texture
+	if duration_sec <= 0.0:
+		rect.modulate.a = 1.0
+		return
+	rect.modulate.a = 0.0
+	var tween: Tween = create_tween()
+	tween.tween_property(rect, "modulate:a", 1.0, duration_sec)
+	await tween.finished
 
 
 func _ensure_background_rect() -> TextureRect:

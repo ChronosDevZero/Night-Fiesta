@@ -7,6 +7,23 @@ enum ServiceType {
 	INPUT,
 	SOUND,
 	OBJECT_COLLECTION,
+	SETTINGS,
+}
+
+enum SettingsSection {
+	NONE,
+	INPUT,
+	SOUND,
+	UI,
+	TEXT,
+}
+
+## Player-facing text speed. Instant → DialogueLabel.seconds_per_step = 0.
+enum TextSpeed {
+	SLOW,
+	NORMAL,
+	FAST,
+	INSTANT,
 }
 
 enum RefObjectName {
@@ -17,10 +34,17 @@ enum RefObjectName {
 	TRANSITION_HANDLER,
 	DIALOGUE_RUNNER,
 	LOG_HANDLER,
+	OVERLAY_STAGE,
+	SCREEN_TEXT_STAGE,
 }
 
 enum DataType {
 	NONE,
+	GAME_STATE,
+	META,
+	BOOKMARK,
+	LOG,
+	SETTINGS,
 }
 
 enum BackgroundTaskState {
@@ -40,6 +64,7 @@ enum ActorTransitionId {
 	NONE,
 	FADE_IN,
 	FADE_OUT,
+	EXPRESSION,
 }
 
 enum ActorSlot {
@@ -64,6 +89,9 @@ enum InputKind {
 	GOD_MODE_PREV,
 	GOD_MODE_NEXT,
 	GOD_MODE_REPLAY,
+	## True this tick if mouse position changed since the previous tick.
+	MOUSE_MOVED,
+	TOGGLE_SETTINGS,
 }
 
 enum SceneId {
@@ -84,6 +112,22 @@ enum SceneId {
 	RANDY_INTAKE,
 	RANDY_MEDIUM,
 	RANDY_CONCLUDE,
+	ENDING_SACRIFICE,
+	ENDING_SINNER,
+	ENDING_ESCAPE,
+	ENDING_APOCALYPSE,
+	## Title hub — enum value at end so persisted night scene_ids stay stable.
+	MAIN_MENU,
+	## Intro beat 2 (line / renegotiate). Appended after MAIN_MENU for save stability.
+	INTRO_LINE,
+}
+
+enum EndingId {
+	NONE,
+	SACRIFICE,
+	SINNER,
+	ESCAPE,
+	APOCALYPSE,
 }
 
 enum AssetType {

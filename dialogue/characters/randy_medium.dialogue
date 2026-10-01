@@ -1,0 +1,25 @@
+~ start
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run("[sound] [play] [voice] [Medium(Randy SomethingAbout).wav] [0] [0] [5.75]")
+Medium: Something about this one isn't right.
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [voice] [Cia_Randy_Medium_1.wav] [0] [0] [7.5]")
+Cia: He's lying. I clocked him the moment he mentioned being a "locksmith".
+do run("[sound] [play] [voice] [Cia_Randy_Medium_2.wav] [0] [0] [7.75]")
+Cia: Plenty of criminals use that as cover for their tools of the trade.
+do run("[sound] [play] [voice] [Medium(Randy WellWell).wav] [0] [0] [2.2]")
+Medium: Well well, it seems your checkered past proves itself useful. Perhaps you'll be more useful than the spirits, prone to deception as they are.
+do run("[sound] [play] [sfx] [amb_tent_canvas_breathe_3.wav] [0] [0] [0.25]")
+do run("[sound] [play] [sfx] [amb_tent_wood_settle_2.wav] [0] [0] [1.5]")
+: [i]The Medium enters a trance.[/i]
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_talking_to_dead.wav] [0] [0] [4.9]", "[delay] [3200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Randy Trance).wav] [0] [0] [2.9]")
+Medium: I call upon the power of the dead. Whisper to me the secrets of the grave, so I may entice another.
+do run("[sound] [play] [voice] [Medium(Randy ISeeSmoke).wav] [0] [0] [2.2]")
+Medium: I see smoke and mirrors, a deception so thick not even the spirits may pierce the veil.
+do run("[sound] [play] [voice] [Medium(Randy INeedToTalk).wav] [0] [0] [2.2]")
+Medium: I need to talk with this one, Cia. I have to pry the mask from his flesh.
+if info >= 12:
+	do run("[sound] [play] [voice] [Cia_Randy_Medium_3.wav] [0] [0] [7.5]")
+	Cia: [i]As if I'd tell you everything.[/i]
+=> END

@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://beur2qhjgtiuf"]
 
 [ext_resource type="Script" uid="uid://t7kg0xwhxj18" path="res://scenes/shell/orchestrator.gd" id="1_orchestrator"]
+[ext_resource type="PackedScene" path="res://scenes/transitions/transition_handler.tscn" id="2_transition"]
 
 [node name="Shell" type="Node" unique_id=2087287817]
 
+[node name="BlackVoid" type="CanvasLayer" parent="." unique_id=1109261603]
+layer = -128
+
+[node name="Fill" type="ColorRect" parent="BlackVoid" unique_id=2130842771]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionHandler" parent="." unique_id=1984971426 instance=ExtResource("2_transition")]
+
 [node name="Orchestrator" type="Node" parent="." unique_id=2133625961]
 script = ExtResource("1_orchestrator")
-god_mode = true
 
 [node name="StageSlot" type="Node" parent="." unique_id=1186610055]

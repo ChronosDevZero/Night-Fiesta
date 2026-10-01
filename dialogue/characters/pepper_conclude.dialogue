@@ -1,0 +1,51 @@
+~ start
+- My employer would like to offer a unique opportunity for an archaeological find like no other. Step inside if you'd like to discuss the details.
+	do mark_joined()
+	do run("[sound] [play] [voice] [PepperConcludingR1.wav] [0] [0] [2.3]")
+	Pepper: Wow! I knew I'd find something amazing here!
+	do run("[sound] [play] [voice] [PepperConcludingR2.wav] [0] [0] [2.7]")
+	Pepper: I'll be sure to mention you when I make it in the papers.
+	do run("[sound] [play] [voice] [Pepper_Cia_conclude_1.wav] [0] [0] [9]")
+	Cia: I prefer to keep my name out of public knowledge.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [pepper_wilde.png] [wait]"])
+	: [i]Pepper enters the tent.[/i]
+	=> END
+- I can give you some privileged information on previous competitors without the need to bother my current employer. It would be much safer for you. [if info >= 7 /]
+	do mark_left()
+	do run("[sound] [play] [voice] [PepperConcludingR3.wav] [0] [0] [3.7]")
+	Pepper: Oooo, you're ratting out the competition? What did you do before?
+	do run("[sound] [play] [voice] [Pepper_Cia_conclude_2.wav] [0] [0] [7.5]")
+	Cia: I killed people.
+	do run("[actor] [expression] [pepper_wilde_serious.png] [center] [wait]")
+	do run("[sound] [play] [voice] [PepperConcludingR4.wav] [0] [0] [1.9]")
+	Pepper: O-Oh! That's cool. I'm totally cool with that.
+	do run("[sound] [play] [voice] [Pepper_Cia_conclude_3.wav] [0] [0] [8.25]")
+	Cia: And knowing that, I trust you'll have the appropriate amount of discretion when digging around.
+	do run("[sound] [play] [voice] [PepperConcludingR5.wav] [0] [0] [1.5]")
+	Pepper: Y-Yeah, of course.
+	do run("[sound] [play] [voice] [PepperConcludingR6.wav] [0] [0] [2.9]")
+	Pepper: Gee, this whole spirit thing must be dangerous if you think ratting on gangsters would be safer…
+	do run("[sound] [play] [voice] [Pepper_Cia_conclude_4.wav] [0] [0] [6.5]")
+	Cia: I cannot say.
+	do run("[sound] [play] [sfx] [sfx_writing_pen.wav] [0] [0] [11.213]")
+	: [i]Sound of writing[/i]
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [pepper_wilde.png] [wait]"])
+	: [i]Pepper leaves.[/i]
+	=> END
+- You won't find anything here you couldn't find in Plainwell. [if info >= 10 /]
+	do mark_left()
+	do run("[actor] [expression] [pepper_wilde_serious.png] [center]")
+	do run("[sound] [play] [voice] [PepperConcludingR7.wav] [0] [0] [3.5]")
+	Pepper: You're… serious?
+	do run("[sound] [play] [voice] [PepperConcludingR8.wav] [0] [0] [3.2]")
+	Pepper: Maybe spirits aren't all that bad.
+	do run("[sound] [play] [voice] [Pepper_Cia_conclude_5.wav] [0] [0] [8]")
+	Cia: Not quite what I was going for.
+	do run("[sound] [play] [voice] [PepperConcludingR9.wav] [0] [0] [3.3]")
+	Pepper: I know, you meant Plainwell's all right. I'll visit more, but that's all you're getting.
+	do run("[actor] [expression] [pepper_wilde.png] [center] [wait]")
+	do run("[sound] [play] [voice] [PepperConcludingR10.wav] [0] [0] [2.5]")
+	Pepper: I'll get my own King Tut, but better.
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [pepper_wilde.png] [wait]"])
+	: [i]Pepper leaves.[/i]
+	=> END

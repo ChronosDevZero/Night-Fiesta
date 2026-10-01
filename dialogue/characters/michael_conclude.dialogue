@@ -1,0 +1,47 @@
+~ start
+do run("[sound] [play] [voice] [michael american.wav] [0] [0] [4.9]")
+Michael: You're American.
+do run("[sound] [play] [voice] [Michael_Cia_conclude_1.wav] [0] [0] [7.25]")
+Cia: Yes.
+do run_many(["[sound] [play] [sfx] [sfx_gun_raise_1911.wav] [0] [0] [0.5]", "[sound] [play] [voice] [michael 1911.wav] [0] [0] [5.5]"])
+Michael: You've got a gun in there. 1911.
+do run("[sound] [play] [voice] [Michael_Cia_conclude_2.wav] [0] [0] [7.5]")
+Cia: I keep myself protected.
+do run("[sound] [play] [voice] [michael did you.wav] [0] [0] [7.75]")
+Michael: Did you…?
+do run("[sound] [play] [voice] [Michael_Cia_conclude_3.wav] [0] [0] [6.75]")
+Cia: I'm a woman, Michael. I did the books for the army, but I never left Illinois. I was lucky to do that much.
+=> endings
+
+~ endings
+- Come inside and rest. You've clearly needed it for a long time.
+	do mark_joined()
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center] [wait]")
+	do run("[sound] [play] [voice] [michael i have.wav] [0] [0] [8.25]")
+	Michael: I have. I really have.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [michael_gumont.png] [wait]"])
+	: [i]Michael enters the tent.[/i]
+	=> END
+- You need a philosopher, not a medium. Have you heard of Gasset? [if info >= 10 /]
+	do mark_left()
+	do run("[sound] [play] [voice] [michael looking.wav] [0] [0] [7.75]")
+	Michael: I… hadn't been looking, ma'am.
+	do run("[sound] [play] [voice] [Michael_Cia_conclude_4.wav] [0] [0] [6]")
+	Cia: Find his work, and come back if you're still unsure.
+	do run("[sound] [play] [voice] [michael thank you 1.wav] [0] [0] [9.5]")
+	Michael: Thank you.
+	do run("[sound] [play] [voice] [michael thank you 2.wav] [0] [0] [10.5]")
+	Michael: …thank you.
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [michael_gumont.png] [wait]"])
+	: [i]Michael leaves.[/i]
+	do run("[sound] [play] [voice] [Michael_Cia_conclude_5.wav] [0] [0] [8]")
+	Cia: [i]I doubt he'll be back. Even if he can read it himself, it'll take him ages to get through that much material. And maybe it'll help after all.[/i]
+	=> END
+- You need to go back to the real world.
+	do mark_joined()
+	do run("[actor] [expression] [michael_gumont_sadface.png] [center] [wait]")
+	do run("[sound] [play] [voice] [michael left .wav] [0] [0] [9]")
+	Michael: No, ma'am. I left a long time ago.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [michael_gumont.png] [wait]"])
+	: [i]Michael enters the tent.[/i]
+	=> END

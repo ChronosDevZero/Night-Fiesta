@@ -4,6 +4,7 @@ extends RefCounted
 
 
 const DEFAULT_DURATION: float = 0.5
+const EXPRESSION_DURATION: float = 0.5
 
 var _host: Node
 var _tween: Tween
@@ -47,6 +48,70 @@ func play_fade_out(target: CanvasItem, duration: float = DEFAULT_DURATION) -> bo
 	if completed:
 		target.visible = false
 	return completed
+
+
+## New fades in on top while old stays at 100%. Only after new is fully opaque does old fade out.
+## Guarantees something is always fully opaque during the swap.
+func play_expression_crossfade(
+	old_target: CanvasItem,
+	new_target: CanvasItem,
+	duration: float = EXPRESSION_DURATION,
+) -> bool:
+	if new_target == null:
+		push_error("ActorAnimator.play_expression_crossfade: new_target is null")
+		return false
+	if old_target == null:
+		return await play_fade_in(new_target, duration)
+	_stop()
+	var half: float = duration * 0.5
+	old_target.visible = true
+	new_target.visible = true
+	var parent: Node = new_target.get_parent()
+	if parent != null:
+		parent.move_child(new_target, -1)
+	# Lock old at full opacity for the whole new fade-in.
+	var old_modulate: Color = old_target.modulate
+	old_modulate.a = 1.0
+	old_target.modulate = old_modulate
+	var new_modulate: Color = new_target.modulate
+	new_modulate.a = 0.0
+	new_target.modulate = new_modulate
+	print(
+		"[ActorAnimator] expression: new fade-in start (old a=%.2f new a=%.2f)"
+		% [old_target.modulate.a, new_target.modulate.a]
+	)
+	_tween = _host.create_tween()
+	_tween.set_trans(Tween.TRANS_LINEAR)
+	_tween.set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_property(new_target, NodePath("modulate:a"), 1.0, half)
+	if not await _wait_tween():
+		print("[ActorAnimator] expression: new fade-in aborted")
+		return false
+	var locked_new: Color = new_target.modulate
+	locked_new.a = 1.0
+	new_target.modulate = locked_new
+	print(
+		"[ActorAnimator] expression: new at 100%%, old fade-out start (old a=%.2f new a=%.2f)"
+		% [old_target.modulate.a, new_target.modulate.a]
+	)
+	_tween = _host.create_tween()
+	_tween.set_trans(Tween.TRANS_LINEAR)
+	_tween.set_ease(Tween.EASE_IN_OUT)
+	_tween.tween_property(old_target, NodePath("modulate:a"), 0.0, half)
+	if not await _wait_tween():
+		print("[ActorAnimator] expression: old fade-out aborted")
+		return false
+	var settled_old: Color = old_target.modulate
+	settled_old.a = 0.0
+	old_target.modulate = settled_old
+	old_target.visible = false
+	print(
+		"[ActorAnimator] expression: done (old a=%.2f new a=%.2f) — safe to free old"
+		% [old_target.modulate.a, new_target.modulate.a]
+	)
+	if _host.is_inside_tree():
+		await _host.get_tree().process_frame
+	return true
 
 
 func stop() -> void:

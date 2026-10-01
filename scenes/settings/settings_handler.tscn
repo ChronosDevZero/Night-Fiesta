@@ -1,0 +1,404 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/settings/settings_handler.gd" id="1_handler"]
+[ext_resource type="Texture2D" uid="uid://diprvsg5lb1d3" path="res://assets/ui/settings_icon.png" id="2_settings_icon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_root"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0, 0, 0, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.7, 0.12, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_content"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.04, 0.03, 0.02, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.7, 0.12, 0.55)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_text_preview"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.7, 0.12, 0.85)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="SettingsHandler" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_handler")
+
+[node name="RootPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -320.0
+offset_right = 400.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_root")
+
+[node name="Margin" type="MarginContainer" parent="RootPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="MainColumn" type="VBoxContainer" parent="RootPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TitleRow" type="HBoxContainer" parent="RootPanel/Margin/MainColumn"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleIcon" type="TextureRect" parent="RootPanel/Margin/MainColumn/TitleRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_settings_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="RootPanel/Margin/MainColumn/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="TabRow" type="HBoxContainer" parent="RootPanel/Margin/MainColumn"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="TabInput" type="Label" parent="RootPanel/Margin/MainColumn/TabRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "Input"
+horizontal_alignment = 1
+
+[node name="TabSound" type="Label" parent="RootPanel/Margin/MainColumn/TabRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "Sound"
+horizontal_alignment = 1
+
+[node name="TabUi" type="Label" parent="RootPanel/Margin/MainColumn/TabRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "UI"
+horizontal_alignment = 1
+
+[node name="TabText" type="Label" parent="RootPanel/Margin/MainColumn/TabRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "Text"
+horizontal_alignment = 1
+
+[node name="ContentFrame" type="PanelContainer" parent="RootPanel/Margin/MainColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_content")
+
+[node name="ContentHost" type="Control" parent="RootPanel/Margin/MainColumn/ContentFrame"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+
+[node name="InputSection" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BindRows" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/InputSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OptRestoreInput" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/InputSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "Restore input defaults"
+horizontal_alignment = 1
+
+[node name="DupeWarning" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/InputSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.44, 0.56, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SoundSection" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SoundRows" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/SoundSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OptRestoreSound" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/SoundSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "Restore sound defaults"
+horizontal_alignment = 1
+
+[node name="UiSection" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="UiRows" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/UiSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OptRestoreUi" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/UiSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "Restore UI defaults"
+horizontal_alignment = 1
+
+[node name="TextSection" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TextRows" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextPreviewBox" type="PanelContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_text_preview")
+
+[node name="PreviewMargin" type="MarginContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="PreviewColumn" type="VBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox/PreviewMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PreviewHeader" type="HBoxContainer" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox/PreviewMargin/PreviewColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextPreviewReplay" type="Button" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox/PreviewMargin/PreviewColumn/PreviewHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.88, 0.44, 0.56, 1)
+theme_override_font_sizes/font_size = 14
+text = "▶"
+flat = true
+
+[node name="TextPreviewCaption" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox/PreviewMargin/PreviewColumn/PreviewHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 16
+text = "Preview"
+horizontal_alignment = 0
+
+[node name="TextPreviewSample" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection/TextPreviewBox/PreviewMargin/PreviewColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 22
+text = "Sample text"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="OptRestoreText" type="Label" parent="RootPanel/Margin/MainColumn/ContentFrame/ContentHost/TextSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "Restore text defaults"
+horizontal_alignment = 1
+
+[node name="OptBack" type="Label" parent="RootPanel/Margin/MainColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 28
+text = "Back"
+horizontal_alignment = 1
+
+[node name="RebindModal" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.02, 0.02, 0.72)
+
+[node name="ModalPanel" type="PanelContainer" parent="RebindModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -130.0
+offset_right = 280.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_root")
+
+[node name="ModalMargin" type="MarginContainer" parent="RebindModal/ModalPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ModalColumn" type="VBoxContainer" parent="RebindModal/ModalPanel/ModalMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ModalTitle" type="Label" parent="RebindModal/ModalPanel/ModalMargin/ModalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 28
+text = "Press a key…"
+horizontal_alignment = 1
+
+[node name="ModalLastKey" type="Label" parent="RebindModal/ModalPanel/ModalMargin/ModalColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 32
+text = "—"
+horizontal_alignment = 1
+
+[node name="ModalRow" type="HBoxContainer" parent="RebindModal/ModalPanel/ModalMargin/ModalColumn"]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="ModalCancel" type="Label" parent="RebindModal/ModalPanel/ModalMargin/ModalColumn/ModalRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "Cancel"
+horizontal_alignment = 1
+
+[node name="ModalConfirm" type="Label" parent="RebindModal/ModalPanel/ModalMargin/ModalColumn/ModalRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.7, 0.12, 1)
+theme_override_font_sizes/font_size = 26
+text = "Confirm"
+horizontal_alignment = 1

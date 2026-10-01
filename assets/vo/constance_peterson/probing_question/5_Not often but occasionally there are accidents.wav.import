@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bp3jfbvps6w05"
+path="res://.godot/imported/5_Not often but occasionally there are accidents.wav-851609cbe16ddabaceae5d350dc6e0c1.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/probing_question/5_Not often but occasionally there are accidents.wav"
+dest_files=["res://.godot/imported/5_Not often but occasionally there are accidents.wav-851609cbe16ddabaceae5d350dc6e0c1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

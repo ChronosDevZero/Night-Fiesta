@@ -1,0 +1,23 @@
+~ start
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_michael_already_dead_drone.wav] [0] [0] [2.75]", "[delay] [2700] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Michael ThisOneIsDead).wav] [0] [0] [4.4]")
+Medium: This one is dead already. He haunts the earth better than any ghost.
+do run("[sound] [play] [voice] [Medium(Michael ABrokenSoul).wav] [0] [0] [6.25]")
+Medium: A broken soul, of little use.
+do run("[sound] [play] [voice] [Michael_Cia_Medium_1.wav] [0] [0] [7.25]")
+Cia: I didn't know you were such a connoisseur of souls.
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [voice] [Medium(Michael WeTakeWhatWeCan).wav] [0] [0] [2.9]")
+Medium: We take what we can, don't we, Cia?
+do run("[sound] [play] [sfx] [amb_tent_canvas_breathe_3.wav] [0] [0] [0.25]")
+do run("[sound] [play] [sfx] [amb_tent_wood_settle_1.wav] [0] [0] [2.25]")
+: [i]The Medium enters a trance.[/i]
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_talking_to_dead.wav] [0] [0] [4.9]", "[delay] [3200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Michael Trance).wav] [0] [0] [2.2]")
+Medium: I call upon the power of the dead. Whisper to me the secrets of the grave, so I may entice another.
+do run_many(["[sound] [play] [sfx] [sfx_michael_somme_distant.wav] [0] [0] [4.0]", "[sound] [play] [voice] [Medium(Michael ISmellAThickHaze).wav] [0] [0] [4.7]"])
+Medium: I smell a thick haze of spirits and chlorine. This one wishes to discharge his mortal coil with the artillery of the Great War.
+do run("[sound] [play] [voice] [Medium(Michael HeIsAlreadyDead).wav] [0] [0] [1.9]")
+Medium: He's already dead. You need offer rest, and nothing more.
+=> END

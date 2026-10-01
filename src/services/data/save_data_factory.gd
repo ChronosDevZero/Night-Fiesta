@@ -3,8 +3,11 @@ class_name SaveDataFactory
 
 # Static enum → SaveData script. Add a row when you add a DataType.
 const _scripts_by_type: Dictionary[Enums.DataType, Script] = {
-	# Enums.DataType.GAME_STATE: preload("res://test/data/game_state.gd"),
-	# Enums.DataType.CLIENT: preload("res://test/data/client.gd"),
+	Enums.DataType.GAME_STATE: preload("res://src/services/data/game_state_save_data.gd"),
+	Enums.DataType.META: preload("res://src/services/data/meta_save_data.gd"),
+	Enums.DataType.BOOKMARK: preload("res://src/services/data/bookmark_save_data.gd"),
+	Enums.DataType.LOG: preload("res://src/services/data/log_save_data.gd"),
+	Enums.DataType.SETTINGS: preload("res://src/services/data/settings_save_data.gd"),
 }
 
 

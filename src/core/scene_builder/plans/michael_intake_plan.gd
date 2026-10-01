@@ -1,0 +1,61 @@
+class_name MichaelIntakePlan
+extends RefCounted
+## Asset map for SceneId.MICHAEL_INTAKE. Keys are AssetLibrary filenames.
+
+
+static func asset_map() -> Dictionary:
+	return {
+		Enums.AssetType.BACKGROUND: [&"line_bg.png"],
+		Enums.AssetType.ACTOR_SPRITE: [&"michael_gumont.png", &"michael_gumont_sadface.png"],
+		Enums.AssetType.DIALOGUE: [&"michael_intake.dialogue"],
+		Enums.AssetType.PACKED_SCENE: [&"novel_handler.tscn"],
+		Enums.AssetType.BGM: [&"conversation_theme_demo_v1.mp3"],
+		Enums.AssetType.SFX: [
+			&"amb_line_night_wind.wav",
+			&"amb_line_carnival_far_early_night.wav",
+			&"sfx_cliff_gravel_step.wav",
+			&"sfx_client_next_chime.wav",
+			&"sfx_line_client_arrive.wav",
+			&"sfx_owl_distant_2.wav",
+		],
+		Enums.AssetType.VOICE: [
+			&"Michael_Cia_1.wav",
+			&"Michael_Cia_2.wav",
+			&"Michael_Cia_3.wav",
+			&"Michael_Cia_4.wav",
+			&"Michael_Cia_5.wav",
+			&"Michael_Cia_6.wav",
+			&"Michael_Cia_7.wav",
+			&"Michael_Cia_8.wav",
+			&"Michael_Cia_9.wav",
+			&"Michael_Cia_10.wav",
+			&"Michael_Cia_11.wav",
+			&"Michael_Cia_12.wav",
+			&"Michael_Cia_13.wav",
+			&"Michael_Cia_14.wav",
+			&"Michael_Cia_15.wav",
+			&"Michael_Cia_16.wav",
+			&"Michael_Cia_17.wav",
+			&"Michael_Cia_18.wav",
+			&"Michael_Cia_19.wav",
+			&"Michael_hello.wav",
+			&"Michael_NoI..want to see.wav",
+			&"Michael_theyare.wav",
+			&"michael_gumont.wav",
+			&"michael 27.wav",
+			&"michael yes.wav",
+			&"michael right now.wav",
+			&"michael not talk.wav",
+			&"michael granada.wav",
+			&"michael klaus.wav",
+			&"michael 1916.wav",
+			&"michael wonderful.wav",
+			&"michael cathedrals .wav",
+			&"michael dont believe.wav",
+			&"michael no.wav",
+			&"michael alternatives.wav",
+			&"michael i just.wav",
+			&"michael understands.wav",
+			&"michael options.wav"
+		],
+	}

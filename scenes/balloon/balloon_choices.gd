@@ -17,6 +17,15 @@ var _tween: Tween
 func _ready() -> void:
 	menu.next_action = _DISABLED_NEXT_ACTION
 	menu.hide_failed_responses = true
+	resized.connect(_refresh_settings_pivot)
+
+
+func apply_settings(values: SettingsValues) -> void:
+	SettingsUiApplier.apply_choices_host(self, menu, values)
+
+
+func _refresh_settings_pivot() -> void:
+	SettingsUiApplier.refresh_center_pivot(self)
 
 
 func hide_immediate() -> void:
@@ -44,11 +53,36 @@ func _rest_position() -> Vector2:
 func set_responses(responses: Array) -> void:
 	menu.responses = responses
 	_strip_addon_accept()
+	_reapply_choice_fonts()
+	_fit_menu_width_to_items()
+
+
+func _fit_menu_width_to_items() -> void:
+	var widest: float = 480.0
+	for item: Variant in menu.get_menu_items():
+		var choice_item: BalloonChoiceItem = item as BalloonChoiceItem
+		if choice_item != null:
+			choice_item.fit_to_text()
+			widest = maxf(widest, choice_item.custom_minimum_size.x)
+			continue
+		var control: Control = item as Control
+		if control != null:
+			widest = maxf(widest, control.custom_minimum_size.x)
+	menu.custom_minimum_size.x = widest
+
+
+func _reapply_choice_fonts() -> void:
+	var service: SettingsService = ServicesManager.get_service(Enums.ServiceType.SETTINGS) as SettingsService
+	if service == null:
+		return
+	SettingsUiApplier.apply_choices_host(self, menu, service.get_committed())
+	_fit_menu_width_to_items()
 
 
 func play_in() -> void:
 	_stop_animation()
 	is_open = true
+	UiSfxPlayer.play(&"sfx_choice_menu_in.wav")
 	menu.show()
 	menu.modulate.a = 0.0
 	await get_tree().process_frame

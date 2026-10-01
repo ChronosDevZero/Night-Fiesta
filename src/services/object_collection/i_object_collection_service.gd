@@ -13,3 +13,8 @@ func unregister(_ref: RefObject) -> void:
 func request(_needs: Dictionary, _host_token_or_node: Variant) -> RefRequestRegistration:
 	push_error("IObjectCollectionService.request must be overridden")
 	return null
+
+
+func get_object(_name: Enums.RefObjectName) -> Object:
+	push_error("IObjectCollectionService.get_object must be overridden")
+	return null

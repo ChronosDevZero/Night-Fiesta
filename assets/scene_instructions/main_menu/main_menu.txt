@@ -1,0 +1,8 @@
+[builder] [wait_resource] [packed_scene] [main_menu_handler.tscn] [wait]
+[spawner] [ensure] [main_menu_handler.tscn] [wait]
+[builder] [wait_resource] [background] [main_menu_bg.png] [wait]
+[builder] [wait_resource] [bgm] [Night_Fiesta_Main_Theme_v3.mp3] [wait]
+[builder] [wait_resource] [sfx] [amb_title_void_hum.wav] [wait]
+[main_menu] [configure] [wait]
+[transition] [fade_from_black] [wait]
+[main_menu] [await] [wait]

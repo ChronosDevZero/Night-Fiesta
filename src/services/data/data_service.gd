@@ -4,6 +4,7 @@ extends IDataService
 const SAVE_DIR: String = "user://saves"
 const SAVE_PATH: String = SAVE_DIR + "/save.json"
 const SAVE_TEMP_PATH: String = SAVE_DIR + "/save.json.temp"
+const SAVE_BACK_PATH: String = SAVE_DIR + "/save.back"
 const FILE_FORMAT: int = 1
 
 var _factory := SaveDataFactory.new()
@@ -13,17 +14,31 @@ var _entries: Dictionary[String, SaveData] = {}
 func _init() -> void:
 	_load_file_into_entries()
 
+
 func _load_file_into_entries() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if _try_load_path(SAVE_PATH):
 		return
-	var json_data: Dictionary = _json_to_dict(SAVE_PATH)
+	if _try_load_path(SAVE_BACK_PATH):
+		return
+
+
+## Returns true if the path was missing (empty start) or loaded successfully.
+## Returns false if the path exists but is corrupt / unusable (caller may try backup).
+func _try_load_path(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var json_data: Dictionary = _json_to_dict(path)
+	if json_data.is_empty():
+		push_error("DataService: unusable save at %s" % path)
+		return false
 	if json_data.get("format") == null or json_data.get("format") != FILE_FORMAT:
-		push_error("this file format is not intended or not created yet")
-		return
+		push_error("this file format is not intended or not created yet (%s)" % path)
+		return false
 	var entries: Variant = json_data.get("entries")
 	if entries == null or entries is not Dictionary:
-		push_error("the file %s is not well formatted" % SAVE_PATH)
-		return
+		push_error("the file %s is not well formatted" % path)
+		return false
+	_entries.clear()
 	var dict_entries: Dictionary = entries
 	for save_id: String in dict_entries.keys():
 		var entry: Variant = dict_entries.get(save_id)
@@ -51,9 +66,12 @@ func _load_file_into_entries() -> void:
 		if save_data == null:
 			continue
 		_entries[save_id] = save_data
+	return true
 
 func _json_to_dict(path: String) -> Dictionary:
 	var text: String = _get_str_from_file(path)
+	if text.is_empty():
+		return {}
 	var json := JSON.new()
 	var error: Error = json.parse(text)
 	if error != OK:
@@ -119,29 +137,64 @@ func load_data(
 
 
 func save() -> void:
-	if not FileHelper.ensure_dir(SAVE_DIR):
-		return
+	var envelope: Dictionary = build_save_envelope()
+	write_save_envelope(envelope)
+
+
+## Pack owners on the calling thread (main). Deep-copies entry data for a worker.
+func build_save_envelope() -> Dictionary:
 	var json_entries: Dictionary = {}
 	for save_id: String in _entries:
 		var current_save_data: SaveData = _entries[save_id]
 		if current_save_data.owner != null and is_instance_valid(current_save_data.owner):
 			current_save_data.set_data()
+		var packed_data: Dictionary = current_save_data.data.duplicate(true)
 		json_entries[save_id] = {
 			"type": DataTypeMap.enum_to_string(current_save_data.save_type),
 			"version": current_save_data.version,
-			"data": current_save_data.data,
+			"data": packed_data,
 		}
-	var content: String = JSON.stringify({
+	return {
 		"format": FILE_FORMAT,
 		"entries": json_entries,
-	})
+	}
+
+
+## Write a packed envelope. Safe for a BackgroundTask worker (JSON + FileAccess only).
+## Returns false if cancelled or I/O failed.
+func write_save_envelope(
+	envelope: Dictionary,
+	token: CancellationToken = null,
+) -> bool:
+	if _is_save_cancelled(token):
+		return false
+	if not FileHelper.ensure_dir(SAVE_DIR):
+		return false
+	if _is_save_cancelled(token):
+		return false
+	var content: String = JSON.stringify(envelope)
 	var temp_file := FileAccess.open(SAVE_TEMP_PATH, FileAccess.WRITE)
 	if temp_file == null:
 		push_error("failed to open %s" % SAVE_TEMP_PATH)
-		return
+		return false
 	if not temp_file.store_string(content):
 		push_error("failed to write %s" % SAVE_TEMP_PATH)
 		temp_file.close()
-		return
+		return false
 	temp_file.close()
-	FileHelper.replace_file(SAVE_PATH, SAVE_TEMP_PATH)
+	if _is_save_cancelled(token):
+		_remove_temp_save()
+		return false
+	return FileHelper.promote_temp_with_backup(SAVE_PATH, SAVE_TEMP_PATH, SAVE_BACK_PATH)
+
+
+func _is_save_cancelled(token: CancellationToken) -> bool:
+	return token != null and token.is_cancellation_requested()
+
+
+func _remove_temp_save() -> void:
+	if not FileAccess.file_exists(SAVE_TEMP_PATH):
+		return
+	var remove_error: Error = DirAccess.remove_absolute(SAVE_TEMP_PATH)
+	if remove_error != OK:
+		push_error("failed to remove cancelled temp %s" % SAVE_TEMP_PATH)

@@ -1,0 +1,12 @@
+~ start
+do run("[sound] [play] [voice] [Medium(Sinner Ending_CiaMyOldFriend).wav] [0] [0] [1.5]")
+Medium: Cia, my old friend.
+do run_many(["[sound] [volume] [nf_bad_end_v2.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_soul_contract_seal.wav] [0] [0] [6.0]", "[sound] [play] [voice] [Medium(Sinner Ending_LooksLikeYouCameUpShort).wav] [0] [0] [1.7]"])
+Medium: Looks like your balance sheet came up short. I'll be extending your contract as long as I like.
+do run("[sound] [play] [voice] [Sinner_Cia_1.wav] [0] [0] [3.5]")
+Cia: I just need more time. I can get you as many souls as you want, just please, give me more time!
+do run_many(["[sound] [volume] [nf_bad_end_v2.mp3] [1] [0.4]", "[sound] [play] [voice] [Medium(Sinner Ending_After12HundredYears).wav] [0] [0] [2.2]"])
+Medium: Oh, Cia. After twelve hundred years in the business, there's one thing I've learned.
+do run("[sound] [play] [voice] [Medium(Sinner Ending_NotEnoughTime).wav] [0] [0] [4.7]")
+Medium: No one ever gets enough time.
+=> END

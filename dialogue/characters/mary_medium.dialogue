@@ -1,0 +1,27 @@
+~ start
+do run("[sound] [play] [voice] [Medium(Mary_ShesClever).wav] [0] [0] [4]")
+Medium: She's clever. Full of potential.
+do run("[sound] [play] [voice] [Cia_Medium_1.wav] [0] [0] [8.75]")
+Cia: We are not running a daycare, and I am not a babysitter.
+do run("[sound] [play] [sfx] [amb_tent_canvas_breathe_2.wav] [0] [0] [0.25]")
+do run("[sound] [play] [voice] [Medium(Mary_SheSeemsVeryConfident).wav] [0] [0] [3.6]")
+Medium: She seems very confident that her mother is here. I'm sure she would be happy to oblige.
+do run("[sound] [play] [voice] [Cia_Medium_2.wav] [0] [0] [4.1]")
+Cia: Or she'd be devastated to know her daughter had joined her.
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run("[sound] [play] [voice] [Medium(Mary May_YouWoundMe).wav] [0] [0] [2]")
+Medium: Oh, Cia! You wound me. Haven't I taken good care of you?
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [voice] [Cia_Medium_3.wav] [0] [0] [9.25]")
+Cia: My contract requires I agree.
+do run("[sound] [play] [sfx] [amb_tent_wood_settle_3.wav] [0] [0] [3.5]")
+: [i]The Medium enters a trance.[/i]
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_talking_to_dead.wav] [0] [0] [4.9]", "[delay] [3200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Mary May_Trance).wav] [0] [0] [3.9]")
+Medium: I call upon the power of the dead. Whisper to me the secrets of the grave, so I may entice another.
+do run("[sound] [play] [voice] [Medium(Mary May SweetTaste).wav] [0] [0] [2.2]")
+Medium: A syrupy sweet taste, thick on the tongue, from this one. Her goals are noble, her intentions pure. Disgusting. I see why you find her irritating.
+do run_many(["[sound] [play] [sfx] [sfx_mary_mom_presence.wav] [0] [0] [3.0]", "[sound] [play] [voice] [Medium(Mary May YetStrange).wav] [0] [0] [1.9]"])
+Medium: Yet, strange. She feels assured her goals are already met. Yet I know I hold her mother's contract within my archives.
+do run("[sound] [stop] [sfx_mary_mom_presence.wav] [0.5]")
+=> END

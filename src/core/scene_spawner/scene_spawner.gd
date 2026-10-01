@@ -64,6 +64,16 @@ func despawn_packed_not_in(plan: Dictionary) -> void:
 		_cancel_and_drop(file_name)
 
 
+func get_instance(file_name: StringName) -> Node:
+	if not _instances.has(file_name):
+		return null
+	var instance: Node = _instances[file_name]
+	if not is_instance_valid(instance):
+		_instances.erase(file_name)
+		return null
+	return instance
+
+
 func despawn_all() -> void:
 	despawn_packed_not_in({})
 

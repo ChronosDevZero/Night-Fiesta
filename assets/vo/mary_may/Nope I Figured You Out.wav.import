@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b5awv1h44ldws"
+path="res://.godot/imported/Nope I Figured You Out.wav-db35b1f5a5c286aa29083f51ef8c83ce.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/Nope I Figured You Out.wav"
+dest_files=["res://.godot/imported/Nope I Figured You Out.wav-db35b1f5a5c286aa29083f51ef8c83ce.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

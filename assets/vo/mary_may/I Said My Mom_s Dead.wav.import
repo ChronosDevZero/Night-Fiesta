@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bpbqi8y3dnm5w"
+path="res://.godot/imported/I Said My Mom_s Dead.wav-676385f0c117ecbc61e493f4d23961fb.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/I Said My Mom_s Dead.wav"
+dest_files=["res://.godot/imported/I Said My Mom_s Dead.wav-676385f0c117ecbc61e493f4d23961fb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

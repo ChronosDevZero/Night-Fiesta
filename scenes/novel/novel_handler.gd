@@ -1,24 +1,31 @@
 class_name NovelHandler
 extends Node
 
-## VN presentation root: Background / Actors / Transition / Dialogue / Log / Pause.
+## VN presentation root: Background / Actors / Dialogue / Log / Pause.
+## TransitionHandler is shell-owned (ObjectCollection RefObjectName.TRANSITION_HANDLER).
 
 
 @onready var background_stage: BackgroundStage = $BackgroundStage
+@onready var overlay_stage: OverlayStage = $OverlayStage
 @onready var actor_handler: ActorHandler = $ActorHandler
-@onready var transition_handler: TransitionHandler = $TransitionHandler
+@onready var screen_text_stage: ScreenTextStage = $ScreenTextStage
 @onready var dialogue_runner: DialogueRunner = $DialogueRunner
 @onready var log_handler: LogHandler = $LogHandler
 @onready var pause_menu_handler: PauseMenuHandler = $PauseMenuHandler
+@onready var sound_handler: SoundHandler = $SoundHandler
+
+const _CREDITS_SCENE: PackedScene = preload("res://scenes/credits/credits_handler.tscn")
 
 var _cancelable := CancelableObject.new()
 var _ref_request: RefRequestRegistration
 var _director: SceneDirector
+var _transition_handler: TransitionHandler
 var _log_push_mover: LogPushMover
 var _log_effect_generation: int = 0
 var _pause_effect_generation: int = 0
 var _pause_block_pushed: bool = false
 var _input_service: InputService
+var _credits: CreditsHandler
 
 
 func bind_scene_token(parent_token: CancellationToken = null) -> void:
@@ -40,8 +47,9 @@ func get_object_token() -> CancellationToken:
 func _pass_object_token_to_children() -> void:
 	var token: CancellationToken = _cancelable.object_token
 	_bind_child_object_token(get_node_or_null("BackgroundStage"), token)
+	_bind_child_object_token(get_node_or_null("OverlayStage"), token)
 	_bind_child_object_token(get_node_or_null("ActorHandler"), token)
-	_bind_child_object_token(get_node_or_null("TransitionHandler"), token)
+	_bind_child_object_token(get_node_or_null("ScreenTextStage"), token)
 	_bind_child_object_token(get_node_or_null("DialogueRunner"), token)
 	_bind_child_object_token(get_node_or_null("LogHandler"), token)
 	_bind_child_object_token(get_node_or_null("PauseMenuHandler"), token)
@@ -58,16 +66,29 @@ func _bind_child_object_token(child: Node, token: CancellationToken) -> void:
 
 func _ready() -> void:
 	dialogue_runner.set_log_handler(log_handler)
-	transition_handler.set_covered(true)
 	_log_push_mover = LogPushMover.new(self)
 	_input_service = ServicesManager.get_service(Enums.ServiceType.INPUT) as InputService
+	_inject_sound_handler()
 	_wire_log()
 	_wire_pause()
-	_request_director()
+	_request_refs()
 	# Spawner binds before add_child (fans out to children). Standalone: self-root here.
 	if _cancelable.object_token == null:
 		_cancelable.ensure_bound(_on_cancelled)
 		_pass_object_token_to_children()
+
+
+func _inject_sound_handler() -> void:
+	if sound_handler == null:
+		push_error("NovelHandler: SoundHandler missing")
+		return
+	var service: SoundService = (
+		ServicesManager.get_service(Enums.ServiceType.SOUND) as SoundService
+	)
+	if service == null:
+		push_error("NovelHandler: SoundService not registered")
+		return
+	service.set_handler(sound_handler)
 
 
 func _exit_tree() -> void:
@@ -86,7 +107,7 @@ func _on_cancelled() -> void:
 	queue_free()
 
 
-func _request_director() -> void:
+func _request_refs() -> void:
 	var service: IObjectCollectionService = ServicesManager.get_service(
 		Enums.ServiceType.OBJECT_COLLECTION
 	) as IObjectCollectionService
@@ -98,12 +119,17 @@ func _request_director() -> void:
 		host = _cancelable.object_token
 	var needs: Dictionary = {
 		Enums.RefObjectName.DIRECTOR: _on_ref_director,
+		Enums.RefObjectName.TRANSITION_HANDLER: _on_ref_transition_handler,
 	}
 	_ref_request = service.request(needs, host)
 
 
 func _on_ref_director(obj: Object) -> void:
 	_director = obj as SceneDirector
+
+
+func _on_ref_transition_handler(obj: Object) -> void:
+	_transition_handler = obj as TransitionHandler
 
 
 func _wire_log() -> void:
@@ -117,9 +143,23 @@ func _wire_pause() -> void:
 	pause_menu_handler.quit_confirmed.connect(_on_pause_quit_confirmed)
 
 
+func _on_pause_quit_confirmed() -> void:
+	# Snap pause UI; save; fade; hand off to Orchestrator (return to title).
+	UiSfxPlayer.play(&"sfx_title_back.wav")
+	pause_menu_handler.force_close(false)
+	if _director != null:
+		_director.request_save()
+	if _transition_handler != null:
+		await _transition_handler.start_transition(Enums.TransitionId.FADE_TO_BLACK)
+	await get_tree().create_timer(1.0).timeout
+	if _director != null:
+		_director.request_return_to_menu()
+
+
 func _on_log_open_started() -> void:
 	_log_effect_generation += 1
 	var generation: int = _log_effect_generation
+	_pause_vo()
 	if _director != null:
 		_director.set_paused_by_log(true)
 	var balloon: BalloonHandler = dialogue_runner.get_balloon()
@@ -136,6 +176,8 @@ func _on_log_open_started() -> void:
 func _on_log_close_started() -> void:
 	_log_effect_generation += 1
 	var generation: int = _log_effect_generation
+	_stop_log_vo_replay()
+	_resume_vo_unless_pause_open()
 	var balloon: BalloonHandler = dialogue_runner.get_balloon()
 	_log_push_mover.stop()
 	if balloon != null and is_instance_valid(balloon):
@@ -156,6 +198,7 @@ func _on_log_close_started() -> void:
 
 func _on_pause_open_started() -> void:
 	_pause_effect_generation += 1
+	_pause_vo()
 	if _director != null:
 		_director.set_paused_by_pause_menu(true)
 	var balloon: BalloonHandler = dialogue_runner.get_balloon()
@@ -172,19 +215,44 @@ func _on_pause_close_started() -> void:
 		_director.set_paused_by_pause_menu(false)
 	if log_handler != null and log_handler.is_open():
 		return
+	_resume_vo()
 	var balloon: BalloonHandler = dialogue_runner.get_balloon()
 	if balloon != null and is_instance_valid(balloon):
 		balloon.set_presentation_frozen(false)
 		balloon.set_input_blocked(false)
 
 
-func _on_pause_quit_confirmed() -> void:
-	# Snap menu UI only — keep director/balloon/gate frozen until process exits.
-	pause_menu_handler.force_close(false)
-	if transition_handler != null:
-		await transition_handler.start_transition(Enums.TransitionId.FADE_TO_BLACK)
-	if _director != null:
-		_director.force_end_game()
+func _pause_vo() -> void:
+	var helper: SoundCueHelper = _get_sound_helper()
+	if helper == null:
+		return
+	helper.pause_vo()
+
+
+func _resume_vo() -> void:
+	var helper: SoundCueHelper = _get_sound_helper()
+	if helper == null:
+		return
+	helper.resume_vo()
+
+
+func _resume_vo_unless_pause_open() -> void:
+	if _is_pause_menu_open():
+		return
+	_resume_vo()
+
+
+func _stop_log_vo_replay() -> void:
+	var helper: SoundCueHelper = _get_sound_helper()
+	if helper == null:
+		return
+	helper.stop_log_vo()
+
+
+func _get_sound_helper() -> SoundCueHelper:
+	if _director == null:
+		return null
+	return _director.get_sound_helper()
 
 
 func _push_pause_gate() -> void:
@@ -218,3 +286,29 @@ func _viewport_height() -> float:
 
 func _is_pause_menu_open() -> bool:
 	return pause_menu_handler != null and pause_menu_handler.is_active()
+
+
+## Ending / menu credits overlay. Keeps Novel alive; blocks pause for the run.
+## Credits sit above the shell wipe (layer 101) so endings can stay fade-to-black.
+func play_credits(meta: MetaProgress, save_coordinator: SaveCoordinator = null) -> void:
+	if _credits != null and is_instance_valid(_credits) and _credits.is_playing():
+		push_error("NovelHandler.play_credits: already playing")
+		return
+	var instance: Node = _CREDITS_SCENE.instantiate()
+	var credits: CreditsHandler = instance as CreditsHandler
+	if credits == null:
+		push_error("NovelHandler.play_credits: scene is not CreditsHandler")
+		if instance != null:
+			instance.free()
+		return
+	_credits = credits
+	credits.bind_object_token(_cancelable.object_token)
+	add_child(credits)
+	await credits.play(meta, save_coordinator, pause_menu_handler)
+	if is_instance_valid(credits):
+		credits.queue_free()
+	if _credits == credits:
+		_credits = null
+	# Stay on black for the hop to menu — no flash of ending art.
+	if _transition_handler != null:
+		_transition_handler.set_covered(true)

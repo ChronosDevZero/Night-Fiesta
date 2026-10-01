@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://yjqdi0nbo5m8"
+path="res://.godot/imported/Cia you_ve always been my favorite.wav-6fb19c2cfc912a3734d372f5c2c208f6.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Cia you_ve always been my favorite.wav"
+dest_files=["res://.godot/imported/Cia you_ve always been my favorite.wav-6fb19c2cfc912a3734d372f5c2c208f6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

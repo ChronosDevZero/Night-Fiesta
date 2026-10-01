@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c7csun6q1w5us"
+path="res://.godot/imported/Is There Another Guy There With You.wav-e8c400dbc1f3eb4e7d6f35abb8d65154.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/Is There Another Guy There With You.wav"
+dest_files=["res://.godot/imported/Is There Another Guy There With You.wav-e8c400dbc1f3eb4e7d6f35abb8d65154.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

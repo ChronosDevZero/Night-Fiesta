@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bjokaial8eu05"
+path="res://.godot/imported/1_Easter Sunday.wav-c46f539cd132734f900a27f1a16f87d1.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/opening_question/1_Easter Sunday.wav"
+dest_files=["res://.godot/imported/1_Easter Sunday.wav-c46f539cd132734f900a27f1a16f87d1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

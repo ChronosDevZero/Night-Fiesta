@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cpjqjnjtwndft"
+path="res://.godot/imported/5_I understand, my calling.wav-37763447419a90fb19ec72d81198adcb.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/concluding_response/5_I understand, my calling.wav"
+dest_files=["res://.godot/imported/5_I understand, my calling.wav-37763447419a90fb19ec72d81198adcb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

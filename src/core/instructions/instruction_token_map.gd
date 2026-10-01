@@ -11,6 +11,7 @@ const _ACTOR_TRANSITION_TO_STR: Dictionary[int, String] = {
 	Enums.ActorTransitionId.NONE: "none",
 	Enums.ActorTransitionId.FADE_IN: "fade_in",
 	Enums.ActorTransitionId.FADE_OUT: "fade_out",
+	Enums.ActorTransitionId.EXPRESSION: "expression",
 }
 
 const _ACTOR_SLOT_TO_STR: Dictionary[int, String] = {
@@ -29,6 +30,13 @@ const _ASSET_TYPE_TO_STR: Dictionary[int, String] = {
 	Enums.AssetType.DIALOGUE: "dialogue",
 	Enums.AssetType.PACKED_SCENE: "packed_scene",
 	Enums.AssetType.VOICE: "voice",
+}
+
+const _SOUND_KIND_TO_STR: Dictionary[int, String] = {
+	Enums.SoundKind.NONE: "none",
+	Enums.SoundKind.OST: "ost",
+	Enums.SoundKind.SFX: "sfx",
+	Enums.SoundKind.VO: "voice",
 }
 
 
@@ -82,3 +90,16 @@ static func asset_type_to_string(asset_type: Enums.AssetType) -> String:
 	if not _ASSET_TYPE_TO_STR.has(asset_type):
 		return ""
 	return _ASSET_TYPE_TO_STR[asset_type]
+
+
+static func sound_kind_from_string(name: String) -> Enums.SoundKind:
+	var key: Variant = _SOUND_KIND_TO_STR.find_key(name)
+	if key == null:
+		return Enums.SoundKind.NONE
+	return key as Enums.SoundKind
+
+
+static func sound_kind_to_string(kind: Enums.SoundKind) -> String:
+	if not _SOUND_KIND_TO_STR.has(kind):
+		return ""
+	return _SOUND_KIND_TO_STR[kind]

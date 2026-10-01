@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://8tcc7lvplua2"
+path="res://.godot/imported/I Like To Talk To My Mom And Play Games.wav-532c1493fd4e68bf81085e4909c46824.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/I Like To Talk To My Mom And Play Games.wav"
+dest_files=["res://.godot/imported/I Like To Talk To My Mom And Play Games.wav-532c1493fd4e68bf81085e4909c46824.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

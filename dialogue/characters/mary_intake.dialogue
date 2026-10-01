@@ -1,0 +1,153 @@
+~ start
+do reset_for_client("mary", 2)
+do run("[sound] [play] [voice] [Excuse Me, Hey Up There.wav] [0] [0] [9.25]")
+Mary: Excuse me! Hey, up there!
+do run("[sound] [play] [voice] [Mary_Cia_1.wav] [0] [0] [2.4]")
+Cia: What on Earth...
+do run("[sound] [play] [voice] [Yeah I Know You Can Hear Me.wav] [0] [0] [6.75]")
+Mary: Yeah, I know you can hear me!
+do run("[sound] [play] [voice] [Mary_Cia_2.wav] [0] [0] [4.5]")
+Cia: Aren't you a little young to be out here unsupervised, miss...
+do run("[sound] [play] [voice] [Yeah Yeah, I_m Mary.wav] [0] [0] [9]")
+Mary: Yeah, yeah. I'm Mary, and you're going to let me talk to my mom again.
+do run("[sound] [play] [voice] [Mary_Cia_3.wav] [0] [0] [7.5]")
+Cia: I see. Thus the lack of chaperone.
+do run_many(["[sound] [play] [sfx] [sfx_mary_mom_presence.wav] [0] [0] [3.0]", "[sound] [play] [voice] [I Said My Mom_s Dead.wav] [0] [0] [7]"])
+Mary: No, I said my mom's dead. You always ask a bunch of questions, right? Well start asking!
+=> opening
+
+~ opening
+- How old are you exactly, Miss Mary?
+	do add_info(1)
+	do run("[sound] [play] [voice] [Twelve And A Quarter.wav] [0] [0] [8]")
+	Mary: Twelve and a quarter! My birthday was just a couple months ago.
+	=> probing
+- What's your occupation?
+	do run("[sound] [play] [voice] [What_s That.wav] [0] [0] [11.5]")
+	Mary: What's that?
+	do run("[sound] [play] [voice] [Mary_Cia_4.wav] [0] [0] [7]")
+	Cia: A job.
+	do run("[sound] [play] [voice] [I Don_t Have Any Of That.wav] [0] [0] [7.75]")
+	Mary: I don't have any of that! I just have chores.
+	do run("[sound] [play] [voice] [Mary_Cia_5.wav] [0] [0] [9.25]")
+	Cia: Right. I should have expected.
+	=> probing
+- Where were you born?
+	do add_info(1)
+	do run("[sound] [play] [voice] [I Was Born In An Oil Field.wav] [0] [0] [7]")
+	Mary: I was born in an oil field! Mom said I've got oil for blood!
+	do run("[sound] [play] [voice] [Mary_Cia_6.wav] [0] [0] [8.75]")
+	Cia: Sure. But what city?
+	do run("[sound] [play] [voice] [Oh Witchita.wav] [0] [0] [8.5]")
+	Mary: Oh. Wichita!
+	=> probing
+
+~ probing
+- Where's your dad?
+	do add_info(2)
+	do run("[actor] [expression] [mary_may_pount.png] [center]")
+	do run("[sound] [play] [voice] [How Should I Know.wav] [0] [0] [11.5]")
+	Mary: How should I know?
+	do run("[actor] [expression] [mary_may.png] [center]")
+	do run("[sound] [play] [voice] [Mary_Cia_7.wav] [0] [0] [7]")
+	Cia: Typically children know their-
+	do run("[sound] [play] [voice] [Mary_Cia_8.wav] [0] [0] [11]")
+	Cia: Never mind. I'll assume he's absent.
+	do run("[sound] [play] [voice] [Do You Know Your Dad.wav] [0] [0] [10.5]")
+	Mary: Do you know your dad?
+	do run("[sound] [play] [voice] [Mary_Cia_9.wav] [0] [0] [9]")
+	Cia: Not for some time.
+	=> piercing
+- Where have you been living?
+	do add_info(4)
+	do run("[sound] [play] [voice] [I Thought You Knew.wav] [0] [0] [11]")
+	Mary: I thought you knew. I'm with my aunt now.
+	do run("[sound] [play] [voice] [Mary_Cia_10.wav] [0] [0] [8.25]")
+	Cia: Why would I know that?
+	do run("[sound] [play] [voice] [Is There Another Guy There With You.wav] [0] [0] [11.5]")
+	Mary: Ohhhhh! Is there another guy in there with you?
+	do run("[sound] [play] [voice] [Mary_Cia_11.wav] [0] [0] [8.25]")
+	Cia: Yes, I'm just the translator for the Medium.
+	do run("[sound] [play] [voice] [Mary_Cia_12.wav] [0] [0] [7.5]")
+	Cia: Why would the-
+	do run("[actor] [expression] [mary_may_pount.png] [center]")
+	do run("[sound] [play] [voice] [So You Don_t Do Anything.wav] [0] [0] [10]")
+	Mary: So you don't even do anything?
+	do run("[sound] [play] [voice] [Mary_Cia_13.wav] [0] [0] [7]")
+	Cia: What? No, my job is important.
+	do run("[actor] [expression] [mary_may.png] [center]")
+	do run("[sound] [play] [voice] [Okay If You Say So.wav] [0] [0] [8.25]")
+	Mary: Okay! If you say so!
+	do run("[sound] [play] [voice] [Mary_Cia_14.wav] [0] [0] [8.75]")
+	Cia: [i]Does that mean she already knew about the Medium?[/i]
+	=> piercing
+- What do you... like to do for fun?
+	do run("[sound] [play] [voice] [Mary_Cia_15.wav] [0] [0] [5.25]")
+	Cia: Ugh, I shouldn't have to work with children.
+	do run_many(["[sound] [play] [sfx] [sfx_mary_mom_presence.wav] [0] [0] [3.0]", "[sound] [play] [voice] [I Like To Talk To My Mom And Play Games.wav] [0] [0] [9]"])
+	Mary: I like to talk to my mom and play games together!
+	do run("[actor] [expression] [mary_may_pount.png] [center]")
+	do run("[sound] [play] [voice] [Oh Wait She_s Dead.wav] [0] [0] [5.5]")
+	Mary: Oh, wait, my mom's dead and you're not helping me talk to her.
+	do run("[sound] [play] [voice] [I Heard You Can Bring My Mom Back.wav] [0] [0] [6.5]")
+	Mary: I heard you can bring my momma back. Don't fool with me, you have to tell the truth.
+	do run("[actor] [expression] [mary_may.png] [center]")
+	do run("[sound] [play] [voice] [Mary_Cia_16.wav] [0] [0] [6.25]")
+	Cia: I'm not lying, and this isn't a daycare.
+	=> piercing
+
+~ piercing
+- You seem very familiar with my employer. From where do you know them? [if info >= 5 /]
+	do add_info(10)
+	do run("[sound] [stop] [sfx_mary_mom_presence.wav] [0.5]")
+	do run("[sound] [play] [voice] [It Killed My Mom.wav] [0] [0] [6.25]")
+	Mary: It killed my mom!
+	do run("[sound] [play] [voice] [Mary_Cia_17.wav] [0] [0] [3.4]")
+	Cia: What??
+	do run("[sound] [play] [voice] [Yup Took Her Away.wav] [0] [0] [8]")
+	Mary: Yup! Took her away one night and she never came back.
+	do run("[sound] [play] [voice] [Not Forever Right.wav] [0] [0] [8]")
+	Mary: But not forever, right? You'd help me get her back?
+	do run("[sound] [play] [voice] [Mary_Cia_18.wav] [0] [0] [5.75]")
+	Cia: The rules are very strict.
+	do run("[sound] [play] [voice] [Really Not Even You.wav] [0] [0] [8.5]")
+	Mary: Really? Not even you could escape?
+	do run("[sound] [play] [voice] [Mary_Cia_19.wav] [0] [0] [5.25]")
+	Cia: Well-
+	do run("[sound] [play] [voice] [Uh Huh.wav] [0] [0] [10.5]")
+	Mary: Uh-huh, I thought so.
+	=> END
+- You said I always ask a bunch of questions. How do you know that? [if info >= 2 /]
+	do add_info(4)
+	do run_many(["[sound] [play] [sfx] [sfx_mary_mom_presence.wav] [0] [0] [1.5]", "[sound] [play] [voice] [I_ve Been Watching.wav] [0] [0] [9.25]"])
+	Mary: I've been watching!
+	do run("[sound] [play] [voice] [Circuses Are Fun.wav] [0] [0] [9.5]")
+	Mary: Circuses are fun, but this one's different.
+	do run("[sound] [play] [voice] [You're Different.wav] [0] [0] [8.75]")
+	Mary: You're different, aren't you, Cia?
+	do run("[sound] [play] [voice] [Mary_Cia_20.wav] [0] [0] [4.3]")
+	Cia: What? What are you talking about?
+	do run("[sound] [play] [voice] [Go Into Your Tent Thing.wav] [0] [0] [8]")
+	Mary: Go into your tent thingy. I wanna see mom.
+	=> END
+- Did you come here with payment in mind?
+	do add_info(4)
+	do run("[sound] [play] [voice] [You Take Souls Right.wav] [0] [0] [7]")
+	Mary: You take souls, right? You're like the Devil or something.
+	do run("[sound] [play] [voice] [I_ll Pay With One Of Those.wav] [0] [0] [6]")
+	Mary: I'll pay with one of those.
+	do run("[sound] [play] [voice] [Mary_Cia_21.wav] [0] [0] [6]")
+	Cia: Well, I'm not the Devil.
+	do run("[sound] [play] [voice] [OH You Work For Him.wav] [0] [0] [8]")
+	Mary: Ohhh, you work for him?
+	do run("[sound] [play] [voice] [Mary_Cia_22.wav] [0] [0] [7.5]")
+	Cia: Not exactly.
+	do run("[sound] [play] [voice] [But It_s Close.wav] [0] [0] [5.25]")
+	Mary: But it's close, right?
+	do run("[sound] [play] [voice] [Mary_Cia_23.wav] [0] [0] [6.5]")
+	Cia: Why don't I have a word with my employer.
+	do run("[sound] [play] [voice] [Okay.wav] [0] [0] [7.25]")
+	Mary: Okay!
+	=> END
+- Say nothing.
+	=> END

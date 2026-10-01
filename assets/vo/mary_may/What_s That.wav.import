@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://g6ouf6cq5dtq"
+path="res://.godot/imported/What_s That.wav-a3f575a6f6398cbc23ca4f9211216ddc.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/What_s That.wav"
+dest_files=["res://.godot/imported/What_s That.wav-a3f575a6f6398cbc23ca4f9211216ddc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,37 @@
+~ start
+- I don't have your answers. But my employer does.
+	do mark_joined()
+	do run("[sound] [play] [voice] [Constance_Cia_conclude_1.wav] [0] [0] [8.5]")
+	Cia: Step inside, and I'm sure he'll be able to help.
+	do run("[actor] [expression] [constance_peterson_smile.png] [center] [wait]")
+	do run("[sound] [play] [voice] [1_Salvation at last.wav] [0] [0] [2.75]")
+	Constance: Salvation at last… Thank you.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [constance_peterson.png] [wait]"])
+	: [i]Constance enters the tent.[/i]
+	=> END
+- My curse would be a lot harder for you to break than the one you have now. [if info >= 8 /]
+	do mark_left()
+	do run("[sound] [play] [voice] [2_You are cursed as well.wav] [0] [0] [4]")
+	Constance: You are cursed as well?
+	do run("[sound] [play] [voice] [Constance_Cia_conclude_2.wav] [0] [0] [10.5]")
+	Cia: And I can't say any more than that.
+	do run("[actor] [expression] [constance_peterson_smile.png] [center] [wait]")
+	do run("[sound] [play] [voice] [3_I understand thank you.wav] [0] [0] [2.75]")
+	Constance: I understand. Thank you.
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [constance_peterson.png] [wait]"])
+	: [i]Constance leaves.[/i]
+	=> END
+- Help break my curse, and you'll be redeemed. [if info >= 14 /]
+	do mark_redeemed()
+	do run("[sound] [play] [voice] [4_Your own curse.wav] [0] [0] [2.75]")
+	Constance: Your own curse?
+	do run("[sound] [play] [voice] [Constance_Cia_conclude_3.wav] [0] [0] [11]")
+	Cia: And I can't say any more than that.
+	do run("[actor] [expression] [constance_peterson_smile.png] [center] [wait]")
+	do run("[sound] [play] [voice] [5_I understand, my calling.wav] [0] [0] [2]")
+	Constance: I understand. My calling has always been to help those in need.
+	do run("[sound] [play] [voice] [6_It seems this will be my greatest test yet.wav] [0] [0] [2.25]")
+	Constance: It seems this will be my greatest test yet.
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [constance_peterson.png] [wait]"])
+	: [i]Constance leaves.[/i]
+	=> END
