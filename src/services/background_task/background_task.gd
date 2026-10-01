@@ -27,9 +27,24 @@ func start(work: Callable) -> void:
 	if not _validate_work_callable(work):
 		call_deferred("_complete_failed")
 		return
-	
+
 	_state = Enums.BackgroundTaskState.RUNNING
-	_thread.start(_worker.bind(work))
+	# Single-threaded web exports (itch.io default) cannot start Thread workers.
+	# Thread.start() fails and the task never settles — save icon / scene loads hang.
+	if not _can_use_thread():
+		call_deferred("_worker", work)
+		return
+	var start_error: Error = _thread.start(_worker.bind(work))
+	if start_error != OK:
+		push_error(
+			"BackgroundTask: Thread.start failed (%s); running on main thread"
+			% error_string(start_error)
+		)
+		call_deferred("_worker", work)
+
+func _can_use_thread() -> bool:
+	# Desktop/mobile always have threads. Web only when export "Thread Support" is on.
+	return not OS.has_feature("web") or OS.has_feature("threads")
 
 func _validate_work_callable(work: Callable) -> bool:
 	if not work.is_valid():

@@ -2,7 +2,8 @@ class_name SceneMidLoadHelper
 extends RefCounted
 ## Replays a SceneNode to a [DialogueBookmark] under black cover.
 ## Freezes [GameState], mutes log, skips delays / cold-open mix / one-shot SFX,
-## snaps bg+actors, auto-advances dialogue. Looping SFX beds still start.
+## snaps bg+actors, auto-advances dialogue. Looping SFX beds still start;
+## matching stop / stop_loops instructions still run (missing id is a no-op).
 
 
 var _director: SceneDirector
@@ -110,14 +111,16 @@ func should_skip_step(step: InstructionStep) -> bool:
 			return true
 		"clear_log":
 			return true
-		"run_sound_stop", "run_sound_stop_all", "run_sound_volume":
+		"run_sound_stop_all", "run_sound_volume":
 			return true
 		"run_sound_play":
 			return _sound_play_should_skip(step.action)
 		"run_sound_stop_kind":
 			return _sound_stop_kind_is_non_ost(step.action)
-		"run_sound_stop_loops":
-			return true
+		"run_sound_stop", "run_sound_stop_loops":
+			# Beds start during catch-up — honor stops so they do not leak past
+			# their cut (SoundHandler.stop already returns if id is missing).
+			return false
 		"run_overlay_show", "run_overlay_hide", "run_overlay_clear":
 			return true
 		"run_overlay_fade_in", "run_overlay_fade_out":
