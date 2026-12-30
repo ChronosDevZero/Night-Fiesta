@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1ffg4ud8ogyb"
+path="res://.godot/imported/Medium(Randy INeedToTalk).wav-5fabc603e5ce4e404bc740e16e48b9bc.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Medium(Randy INeedToTalk).wav"
+dest_files=["res://.godot/imported/Medium(Randy INeedToTalk).wav-5fabc603e5ce4e404bc740e16e48b9bc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

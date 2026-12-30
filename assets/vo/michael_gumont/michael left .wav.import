@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dkq1uks7ldm8x"
+path="res://.godot/imported/michael left .wav-0539d89f27e608b89df09b3d0ceaeca6.sample"
+
+[deps]
+
+source_file="res://assets/vo/michael_gumont/michael left .wav"
+dest_files=["res://.godot/imported/michael left .wav-0539d89f27e608b89df09b3d0ceaeca6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

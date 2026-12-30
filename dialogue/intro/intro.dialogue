@@ -1,0 +1,92 @@
+~ deal
+do run("[sound] [play] [sfx] [sfx_gun_raise_1911.wav] [0] [0] [0.5]")
+: [i]Cia raises her gun to the Medium.[/i]
+do run_many(["[sound] [stop] [amb_title_void_hum.wav] [0.5]", "[sound] [stop] [amb_tent_canvas_breathe_1.wav] [0.5]", "[sound] [stop] [sfx_cliff_gravel_step.wav] [0.3]", "[overlay] [black] [hide]", "[background] [fade_in] [tent_bg.png] [0.8] [wait]"])
+do run_many(["[sound] [play] [sfx] [sfx_spotlight_hit.wav] [0] [0] [2.0]", "[actor] [fade_in] [medium.png] [center] [0.81] [wait]", "[sound] [play] [voice] [Opening Line_Cia_1.wav] [0] [0] [7.25]"])
+Cia: Medical supplies. I'll make it worth your while.
+do run_many(["[sound] [play] [ost] [medium_v1.mp3] [2.0] [0] [0.23]", "[sound] [play] [voice] [I_ll bet you_d like a place to hide.wav] [0] [0] [4.8]"])
+Medium: I'll bet you'd like a place to hide, too?
+do run("[sound] [play] [voice] [Opening Line_Cia_2.wav] [0] [0] [5.75]")
+Cia: Fascinating deduction skills, but I don't think a circus is the best place for someone like me to hide.
+do run("[sound] [play] [voice] [Opening Line_Cia_3.wav] [0] [0] [12.5]")
+Cia: I'd make an awful clown.
+do run("[sound] [play] [voice] [We take all types here.wav] [0] [0] [4.8]")
+Medium: We take all types here, I assure you.
+do run_many(["[sound] [play] [sfx] [sfx_spotlight_hit.wav] [0] [0] [1.0]", "[flash] [blue] [0.28] [0.2] [0.8]"])
+: [i]The energy is pleased[/i]
+do run("[sound] [play] [voice] [Come work for me.wav] [0] [0] [4.3]")
+Medium: Come work for me, and I'll make it worth your while. I could use someone with your skills.
+do run("[sound] [play] [voice] [Opening Line_Cia_4.wav] [0] [0] [7.75]")
+Cia: Not many circuses in need of a triggermen.
+do run("[sound] [play] [voice] [I was referring to your professionalism.wav] [0] [0] [4.4]")
+Medium: I was referring to your professionalism. A soul, if you will. I want it.
+do run("[sound] [play] [voice] [Opening Line_Cia_5.wav] [0] [0] [11.5]")
+Cia: I gave up on religion a long time ago.
+do run("[sound] [play] [voice] [Good. Then this will be easy.wav] [0] [0] [3.9]")
+Medium: Good. Then this will be easy for you.
+do run("[sound] [play] [voice] [Work for me and I_ll keep you safe.wav] [0] [0] [3.9]")
+Medium: Work for me, and I'll keep you safe. In fact, I'll make sure no one remembers you wronged them at all.
+do run("[sound] [play] [voice] [Oh and those medical supplies.wav] [0] [0] [4.1]")
+Medium: Oh, and those medical supplies you were after. Consider it a sign-on bonus.
+do run("[sound] [play] [voice] [Steady work where you don_t ask questions.wav] [0] [0] [4]")
+Medium: Steady work where you don't ask questions, and I give you a place to stay. Is it any worse than your current profession?
+do run("[sound] [play] [sfx] [sfx_gun_holster.wav] [0] [0] [1.75]")
+: [i]Cia puts the gun away.[/i]
+do run("[sound] [play] [voice] [Opening Line_Cia_6.wav] [0] [0] [6.75]")
+Cia: I'm looking for a new employer anyway. Let's do business.
+- Shake hand
+	do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_soul_contract_seal.wav] [0] [0] [6.0]", "[delay] [5200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+	: [i]The two shake hands, and a spiritual energy escapes and binds Cia.[/i]
+	do run_many(["[actor] [expression] [medium_sadface.png] [center] [wait]", "[sound] [play] [voice] [Two years Cia.wav] [0] [0] [4.7]"])
+	Medium: Two years, Cia. And the deal will be permanent.
+	=> END
+
+~ renegotiate
+do run("[sound] [play] [voice] [Opening Line_Cia_7.wav] [0] [0] [9]")
+Cia: I've come to renegotiate.
+do run("[actor] [fade_in] [medium.png] [center] [0.81] [wait]")
+do run("[sound] [play] [voice] [Two years are up.wav] [0] [0] [5]")
+Medium: Your two years are up.
+do run("[sound] [play] [voice] [Opening Line_Cia_8.wav] [0] [0] [8.5]")
+Cia: Next week.
+do run("[delay] [600] [wait]")
+: [i]The Medium seems to consider.[/i]
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run("[sound] [play] [voice] [Cia you_ve always been my favorite.wav] [0] [0] [5.75]")
+Medium: Cia, you've always been my favorite...
+do run("[sound] [play] [voice] [Opening Line_Cia_9.wav] [0] [0] [9]")
+Cia: I'm not looking to renew my contract.
+do run("[sound] [play] [voice] [You promised your soul.wav] [0] [0] [3.5]")
+Medium: You promised your soul, Cia. Don't tell me you're backing out now.
+do run("[sound] [play] [voice] [Opening Line_Cia_10.wav] [0] [0] [7.25]")
+Cia: You said it wasn't permanent until two years. I'm backing out.
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [ritualv1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_chains_appear.wav] [0] [0] [4.25]", "[delay] [2200] [wait]", "[sound] [volume] [ritualv1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+: [i]Chains appear around Cia.[/i]
+do run("[sound] [play] [voice] [Since when were you in a position to negotiate.wav] [0] [0] [4]")
+Medium: Oh, Cia. Since when were you in a position to negotiate?
+do run("[sound] [play] [voice] [Opening Line_Cia_11.wav] [0] [0] [7]")
+Cia: What if I got you more?
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [voice] [Oh_.wav] [0] [0] [6.25]")
+Medium: Oh?
+do run("[sound] [play] [voice] [Opening Line_Cia_12.wav] [0] [0] [8.25]")
+Cia: You asked for a soul, not mine.
+do run("[sound] [play] [voice] [Oh hoho this is why.wav] [0] [0] [3.7]")
+Medium: Oh hoho, this is why you've always been my favorite. So meticulous.
+do run("[sound] [play] [voice] [Opening Line_Cia_13.wav] [0] [0] [13]")
+Cia: Do we have a deal or not?
+do run("[sound] [play] [voice] [Have some self-respect.wav] [0] [0] [3.4]")
+Medium: Come now, Cia, have some self respect! You're worth far more than just one soul.
+do run("[sound] [play] [voice] [Get me two within the week.wav] [0] [0] [5.25]")
+Medium: Get me two within the week, and I'll consider your contract over.
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [ritualv1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_soul_contract_seal.wav] [0] [0] [6.0]", "[delay] [5200] [wait]", "[sound] [volume] [ritualv1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+: [i]The two shake hands again, and the same binding energy appears around Cia.[/i]
+do run("[sound] [play] [voice] [And if you ever want to renew.wav] [0] [0] [5.5]")
+Medium: And if you ever want to renew your contract, you'll always be able to find me.
+do run("[sound] [play] [voice] [Opening Line_Cia_14.wav] [0] [0] [13]")
+Cia: I'm sure.
+: [i]Cia starts working as the Medium's translator.[/i]
+: [i]Many souls will come seeking help.[/i]
+: [i]What Cia will tell those poor souls...[/i]
+: [i]Only time can tell...[/i]
+=> END

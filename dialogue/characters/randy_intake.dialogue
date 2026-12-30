@@ -1,0 +1,148 @@
+~ start
+do reset_for_client("randy", 4)
+do set_speaker("Randy")
+do run("[sound] [play] [voice] [Line 1.wav] [0] [0] [3.5]")
+Randy: Evening madam, I was hoping you could help me out with the predicament I'm in.
+do run("[sound] [play] [voice] [Line 2.wav] [0] [0] [4]")
+Randy: My name is Randy, and I'm a locksmith by trade. My wife, Angela, passed away a few weeks ago and I've been wracked with grief. Won't you help me talk to her one last time?
+do run("[sound] [play] [voice] [Randy_Cia_1.wav] [0] [0] [8]")
+Cia: I'll see what I can do. I have a few questions before we get started.
+do run("[sound] [play] [voice] [Randy_Cia_2.wav] [0] [0] [7.75]")
+Cia: [i]A locksmith, huh? Could be legit, but I've known plenty of safecrackers and burglars who used that cover story.[/i]
+=> opening
+
+~ opening
+- Age?
+	do add_info(1)
+	do run("[sound] [play] [voice] [Line 3.wav] [0] [0] [3.75]")
+	Randy: Forty six years old. Born in 1881.
+	do run("[sound] [play] [voice] [Randy_Cia_3.wav] [0] [0] [6.5]")
+	Cia: [i]I didn't ask the year, but he offered anyway.[/i]
+	=> probing
+- Occupation?
+	do add_info(2)
+	do run("[sound] [play] [voice] [Line 4.wav] [0] [0] [4.25]")
+	Randy: Weren't you listening? I said I'm a locksmith.
+	do run("[sound] [play] [voice] [Randy_Cia_4.wav] [0] [0] [7.25]")
+	Cia: Are you sure that's all?
+	do run("[sound] [play] [voice] [Line 5.wav] [0] [0] [4.5]")
+	Randy: My good lady, I'm not entirely sure what you're suggesting.
+	do run("[actor] [expression] [randy_sommers_smile.png] [center]")
+	do run("[sound] [play] [voice] [Line 6.wav] [0] [0] [4.75]")
+	Randy: I'm a humble locksmith, nothing more. Just as you're a humble carnival worker who happens to be armed.
+	do run("[actor] [expression] [randy_sommers.png] [center]")
+	do run("[sound] [play] [voice] [Randy_Cia_5.wav] [0] [0] [8.5]")
+	Cia: Of course. My apologies.
+	do run("[sound] [play] [voice] [Randy_Cia_6.wav] [0] [0] [8.25]")
+	Cia: [i]He's irritatingly observant, I'll give him that.[/i]
+	=> probing
+- Place of birth?
+	do run("[sound] [play] [voice] [Line 7.wav] [0] [0] [4]")
+	Randy: Charleston. I'm not sure why that's relevant.
+	do run("[sound] [play] [voice] [Randy_Cia_7.wav] [0] [0] [7.5]")
+	Cia: It's a standard question.
+	do run("[sound] [play] [voice] [Randy_Cia_8.wav] [0] [0] [6.25]")
+	Cia: [i]And not especially helpful, in this case.[/i]
+	=> probing
+
+~ probing
+- How did your wife die?
+	do add_info(2)
+	do run("[sound] [play] [voice] [Line 8.wav] [0] [0] [4.75]")
+	Randy: Why don't you ask her? This is the spirit medium tent, isn't it?
+	do run("[sound] [play] [voice] [Randy_Cia_9.wav] [0] [0] [6.5]")
+	Cia: My employer is the medium. I'm the forward face of the business.
+	do run("[sound] [play] [voice] [Line 9.wav] [0] [0] [3.75]")
+	Randy: Is that so? I have to say, I'm surprised. Forgive me for saying, but it seems like your talents lie elsewhere. If you're not the medium…
+	do run("[sound] [play] [voice] [Randy_Cia_10.wav] [0] [0] [9]")
+	Cia: I have many talents.
+	do run("[sound] [play] [voice] [Line 10.wav] [0] [0] [3.75]")
+	Randy: Forgive me. This all seems a bit beneath you.
+	do run("[sound] [play] [voice] [Randy_Cia_11.wav] [0] [0] [5]")
+	Cia: It is.
+	do run("[sound] [play] [voice] [Randy_Cia_12.wav] [0] [0] [8]")
+	Cia: [i]Nosy bastard.[/i]
+	=> after_probing
+- What are you hoping to ask the deceased?
+	do add_info(2)
+	do run("[sound] [play] [voice] [Line 11.wav] [0] [0] [4]")
+	Randy: I was hoping to ask her about the one-five-oh. She'll know what that means.
+	do run("[sound] [play] [voice] [Randy_Cia_13.wav] [0] [0] [7]")
+	Cia: You know, that doesn't seem like the kind of thing someone would ask their deceased loved ones.
+	do run("[sound] [play] [voice] [Line 12.wav] [0] [0] [3.5]")
+	Randy: I'm one of a kind. What do they usually ask?
+	do run("[sound] [play] [voice] [Randy_Cia_14.wav] [0] [0] [5.5]")
+	Cia: I wouldn't know. My employer is the medium.
+	do run("[sound] [play] [voice] [Line 13.wav] [0] [0] [4.5]")
+	Randy: Is that so? I have to say, I'm surprised. Forgive me for saying, but it seems like your talents lie elsewhere. If you're not the medium…
+	do run("[sound] [play] [voice] [Randy_Cia_15.wav] [0] [0] [4.6]")
+	Cia: I have many talents.
+	do run("[sound] [play] [voice] [Line 14.wav] [0] [0] [3.25]")
+	Randy: Forgive me. This all seems a bit beneath you.
+	do run("[sound] [play] [voice] [Randy_Cia_16.wav] [0] [0] [4.9]")
+	Cia: It is.
+	do run("[sound] [play] [voice] [Randy_Cia_17.wav] [0] [0] [10.5]")
+	Cia: [i]Nosy bastard.[/i]
+	=> after_probing
+- You might as well tell me your real job now. It'll come out anyway. [if info >= 2 /]
+	do add_info(4)
+	do run("[sound] [play] [voice] [Line 15.wav] [0] [0] [4]")
+	Randy: Come on, you and I both know what locksmith means.
+	do run("[sound] [play] [voice] [Randy_Cia_18.wav] [0] [0] [5.5]")
+	Cia: Do I? You seem a cut above your average thief. And I've known plenty.
+	do run("[sound] [play] [voice] [Line 16.wav] [0] [0] [4]")
+	Randy: And you seem a cut above your average medium.
+	do run("[sound] [play] [voice] [Randy_Cia_19.wav] [0] [0] [4.6]")
+	Cia: My employer is the medium. I'm the carney.
+	do run("[sound] [play] [voice] [Line 17.wav] [0] [0] [4.25]")
+	Randy: You're no ordinary carney, and I've known plenty.
+	do run("[sound] [play] [voice] [Randy_Cia_20.wav] [0] [0] [5]")
+	Cia: You spend a lot of time at the carnival?
+	do run("[sound] [play] [voice] [Line 18.wav] [0] [0] [4]")
+	Randy: Maybe. I go to all kinds of places.
+	=> after_probing
+
+~ after_probing
+if info >= 6:
+	do run("[sound] [play] [voice] [Randy_Cia_21.wav] [0] [0] [7]")
+	Cia: [i]He's putting on an act, that much is clear. But what's he trying to hide? He's suspiciously hard to read.[/i]
+=> piercing
+
+~ piercing
+- You ask a lot of questions for someone answering them.
+	do run("[sound] [play] [voice] [Line 19.wav] [0] [0] [3.25]")
+	Randy: I'm just a curious person, that's all. You reach for your gun a lot for a receptionist.
+	do run("[sound] [play] [voice] [Randy_Cia_22.wav] [0] [0] [5]")
+	Cia: Spirit translator.
+	do run("[sound] [play] [voice] [Line 20.wav] [0] [0] [3.75]")
+	Randy: Of course.
+	=> END
+- What made you come to a medium if you won't trust them?
+	do run("[sound] [play] [voice] [Line 21.wav] [0] [0] [5]")
+	Randy: I want to be sure I get what I'm paying for.
+	do run("[sound] [play] [voice] [Randy_Cia_23.wav] [0] [0] [6.5]")
+	Cia: The reading is free.
+	do run("[sound] [play] [voice] [Line 22.wav] [0] [0] [4.25]")
+	Randy: I'm sure there's a price, even if it isn't up front.
+	do run("[sound] [play] [voice] [Line 23.wav] [0] [0] [4]")
+	Randy: But I'm here to do business, not pry where I shouldn't.
+	do run("[sound] [play] [voice] [Randy_Cia_24.wav] [0] [0] [7]")
+	Cia: I'm sure.
+	=> END
+- Who are you really, "Randy"? Not a lot of locksmiths working at the circus. [if info >= 6 /]
+	do add_info(6)
+	do reveal_randy_as_harry()
+	do run("[actor] [expression] [randy_sommers_smile.png] [center] [wait]")
+	do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [conversation_theme_demo_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_houdini_reveal.wav] [0] [0] [7.25]", "[delay] [1700] [wait]", "[balloon] [show] [wait]", "[sound] [play] [voice] [Line 24.wav] [0] [0] [3]"])
+	Randy: No sense keeping the act, is there? Harry Houdini, at your service.
+	do run_many(["[sound] [volume] [conversation_theme_demo_v1.mp3] [1] [0.4]", "[sound] [play] [voice] [Line 25.wav] [0] [0] [3.5]"])
+	Harry: Professional skeptic, among other things. I'd still like to have a chat with your employer about their methods.
+	do run("[sound] [play] [voice] [Randy_Cia_25.wav] [0] [0] [6]")
+	Cia: You mean debunk them.
+	do run("[sound] [play] [voice] [Line 26.wav] [0] [0] [3.25]")
+	Harry: Only if they're a fraud, my good lady. Surely the genuine article could pass any test I devise?
+	do run("[sound] [play] [voice] [Randy_Cia_26.wav] [0] [0] [4.5]")
+	Cia: Your funeral. Be my guest.
+	=> END
+- Say nothing.
+	=> END

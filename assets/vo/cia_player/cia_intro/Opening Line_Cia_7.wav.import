@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cj1rsn6va5jda"
+path="res://.godot/imported/Opening Line_Cia_7.wav-d001aca5999b5feb0023e7a4ca164bcf.sample"
+
+[deps]
+
+source_file="res://assets/vo/cia_player/cia_intro/Opening Line_Cia_7.wav"
+dest_files=["res://.godot/imported/Opening Line_Cia_7.wav-d001aca5999b5feb0023e7a4ca164bcf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

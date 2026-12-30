@@ -1,0 +1,22 @@
+~ start
+do run("[sound] [play] [voice] [Medium(Constance ADifficultSoul).wav] [0] [0] [5]")
+Medium: A difficult soul to entice, yet undoubtedly one of much strength.
+do run("[sound] [play] [voice] [Constance_Cia_Medium_1.wav] [0] [0] [6.5]")
+Cia: This one's on you. I can't convince a damn nun to give up her soul.
+do run("[sound] [play] [voice] [Medium(Constance YouAlwaysHadCharm).wav] [0] [0] [2.2]")
+Medium: You've always had your special charm.
+do run("[sound] [play] [voice] [Constance_Cia_Medium_2.wav] [0] [0] [7.75]")
+Cia: Hilarious.
+do run("[sound] [play] [sfx] [amb_tent_canvas_breathe_2.wav] [0] [0] [0.25]")
+do run("[sound] [play] [sfx] [amb_tent_wood_settle_2.wav] [0] [0] [1.5]")
+: [i]The Medium enters a trance.[/i]
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_talking_to_dead.wav] [0] [0] [4.9]", "[delay] [3200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Constance Trance).wav] [0] [0] [3.1]")
+Medium: I call upon the power of the dead. Whisper to me the secrets of the grave, so I may entice another.
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run_many(["[sound] [play] [sfx] [sfx_constance_curse_presence.wav] [0] [0] [0.8]", "[sound] [play] [voice] [Medium(Constance TheAirClatters).wav] [0] [0] [2.8]"])
+Medium: The air clatters with the sound of rosaries, suffocated with prayer.
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [voice] [Medium(Constance SheWantsToBelieve).wav] [0] [0] [2.2]")
+Medium: She wants to believe in a higher power? Let it be me. Faith is easy to direct once pointed in the right direction.
+=> END

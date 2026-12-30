@@ -1,0 +1,10 @@
+~ start
+do run("[sound] [play] [voice] [Sacrifice_Cia_1.wav] [0] [0] [10]")
+Cia: I've made plenty of mistakes in my life. One of them is still lodged in my gut.
+do run("[sound] [play] [voice] [Sacrifice_Cia_2.wav] [0] [0] [8]")
+Cia: I'm a professional. I take care of business and I don't ask questions.
+do run_many(["[sound] [play] [sfx] [sfx_chains_appear.wav] [0] [0] [3.45]", "[sound] [play] [voice] [Sacrifice_Cia_3.wav] [0] [0] [7.5]"])
+Cia: For the first time in my life, I quit. And I always knew that would come with consequences.
+do run_many(["[sound] [stop] [amb_line_night_wind.wav] [0.8]", "[sound] [play] [voice] [Sacrifice_Cia_4.wav] [0] [0] [10]"])
+Cia: But at least no one will have to come with me.
+=> END

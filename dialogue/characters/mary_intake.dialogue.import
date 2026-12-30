@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://gn0o57fisd1a"
+path="res://.godot/imported/mary_intake.dialogue-290e85bde3b98f8b33321f10e08117e1.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/mary_intake.dialogue"
+dest_files=["res://.godot/imported/mary_intake.dialogue-290e85bde3b98f8b33321f10e08117e1.tres"]
+
+[params]
+
+defaults=true

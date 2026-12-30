@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bk4x2lsfxo1vn"
+path="res://.godot/imported/Steady work where you don_t ask questions.wav-4d3dcc6ae44feddad11b8615c0fbfc38.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Steady work where you don_t ask questions.wav"
+dest_files=["res://.godot/imported/Steady work where you don_t ask questions.wav-4d3dcc6ae44feddad11b8615c0fbfc38.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

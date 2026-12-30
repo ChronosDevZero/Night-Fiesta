@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://biaic56jqncwe"
+path="res://.godot/imported/apocalypse_ending.dialogue-3e278b8c2eba6578e30df833d72d62fa.tres"
+
+[deps]
+
+source_file="res://dialogue/endings/apocalypse_ending.dialogue"
+dest_files=["res://.godot/imported/apocalypse_ending.dialogue-3e278b8c2eba6578e30df833d72d62fa.tres"]
+
+[params]
+
+defaults=true

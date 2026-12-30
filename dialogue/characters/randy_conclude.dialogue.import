@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://6qmfnj1iknjd"
+path="res://.godot/imported/randy_conclude.dialogue-d2c9bb5da66e2854e2cdd66199b93ab2.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/randy_conclude.dialogue"
+dest_files=["res://.godot/imported/randy_conclude.dialogue-d2c9bb5da66e2854e2cdd66199b93ab2.tres"]
+
+[params]
+
+defaults=true

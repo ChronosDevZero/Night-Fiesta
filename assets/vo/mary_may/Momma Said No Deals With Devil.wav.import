@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwefptcfd5dq5"
+path="res://.godot/imported/Momma Said No Deals With Devil.wav-b7d3c5d6a9505443c292c0e1cfbbc433.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/Momma Said No Deals With Devil.wav"
+dest_files=["res://.godot/imported/Momma Said No Deals With Devil.wav-b7d3c5d6a9505443c292c0e1cfbbc433.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

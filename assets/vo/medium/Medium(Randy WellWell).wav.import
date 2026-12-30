@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cuefuy5qvorcn"
+path="res://.godot/imported/Medium(Randy WellWell).wav-ae18f6e15301a7a814a6bb22cc580511.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Medium(Randy WellWell).wav"
+dest_files=["res://.godot/imported/Medium(Randy WellWell).wav-ae18f6e15301a7a814a6bb22cc580511.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

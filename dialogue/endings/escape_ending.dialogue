@@ -1,0 +1,10 @@
+~ start
+do run("[sound] [play] [voice] [Escape_Cia_1.wav] [0] [0] [6.25]")
+Cia: Rain.
+do run("[sound] [play] [voice] [Escape_Cia_2.wav] [0] [0] [7.75]")
+Cia: I'd forgotten how it tasted. It gets into your mouth and settles, like a morning dew.
+do run("[sound] [play] [voice] [Escape_Cia_3.wav] [0] [0] [6.5]")
+Cia: In New Orleans, no one will know who I am or what I've done. Not many people get a fresh start.
+do run("[sound] [play] [voice] [Escape_Cia_4.wav] [0] [0] [8]")
+Cia: Just remember: everyone's a sinner, and everyone had it coming. It's the only way to survive in my profession.
+=> END

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dekrwwg7540d4"
+path="res://.godot/imported/michael thank you 1.wav-668fd7c844c124ee9ce094123de8b077.sample"
+
+[deps]
+
+source_file="res://assets/vo/michael_gumont/michael thank you 1.wav"
+dest_files=["res://.godot/imported/michael thank you 1.wav-668fd7c844c124ee9ce094123de8b077.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

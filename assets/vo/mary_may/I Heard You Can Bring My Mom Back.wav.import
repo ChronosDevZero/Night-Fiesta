@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://qsx46ten8gnx"
+path="res://.godot/imported/I Heard You Can Bring My Mom Back.wav-54037ec1bdb430e50abb8ddef674a0ae.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/I Heard You Can Bring My Mom Back.wav"
+dest_files=["res://.godot/imported/I Heard You Can Bring My Mom Back.wav-54037ec1bdb430e50abb8ddef674a0ae.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d0djh1e68bg5x"
+path="res://.godot/imported/constance_intake.dialogue-00b6090c48be431035d39c197e7bfe86.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/constance_intake.dialogue"
+dest_files=["res://.godot/imported/constance_intake.dialogue-00b6090c48be431035d39c197e7bfe86.tres"]
+
+[params]
+
+defaults=true

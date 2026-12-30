@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cvndm8dfjiona"
+path="res://.godot/imported/Oh Wait She_s Dead.wav-0e2fa845601b3ebbd3ad31d9a0a4b012.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/Oh Wait She_s Dead.wav"
+dest_files=["res://.godot/imported/Oh Wait She_s Dead.wav-0e2fa845601b3ebbd3ad31d9a0a4b012.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

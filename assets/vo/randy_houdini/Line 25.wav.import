@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://3b0rx2dy4cr2"
+path="res://.godot/imported/Line 25.wav-bd4614c7bf5032af59ba7a2427bf1921.sample"
+
+[deps]
+
+source_file="res://assets/vo/randy_houdini/Line 25.wav"
+dest_files=["res://.godot/imported/Line 25.wav-bd4614c7bf5032af59ba7a2427bf1921.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

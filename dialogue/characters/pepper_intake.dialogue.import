@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b1stiubhkjqqk"
+path="res://.godot/imported/pepper_intake.dialogue-302bab437d27d0bb37f74718cfeebca1.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/pepper_intake.dialogue"
+dest_files=["res://.godot/imported/pepper_intake.dialogue-302bab437d27d0bb37f74718cfeebca1.tres"]
+
+[params]
+
+defaults=true

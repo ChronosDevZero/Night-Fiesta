@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b3iyarpddm05l"
+path="res://.godot/imported/michael_medium.dialogue-da65a877e8c1cca95b22def1062590b4.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/michael_medium.dialogue"
+dest_files=["res://.godot/imported/michael_medium.dialogue-da65a877e8c1cca95b22def1062590b4.tres"]
+
+[params]
+
+defaults=true

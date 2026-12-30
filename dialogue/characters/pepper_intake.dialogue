@@ -1,0 +1,124 @@
+~ start
+do reset_for_client("pepper", 0)
+do run("[sound] [play] [voice] [PepperIntro1.wav] [0] [0] [1.8]")
+Pepper: I'm Pepper! Pepper Wilde. Because I'm spicy, and wild!
+do run("[sound] [play] [voice] [Pepper_Cia_1.wav] [0] [0] [10.5]")
+Cia: What an ignominious start.
+do run("[sound] [play] [voice] [PepperIntro2.wav] [0] [0] [2.6]")
+Pepper: Whatever you say! I hear you can talk to dead people. I'll bet that'd show up the people at the King Tut excavation.
+do run("[sound] [play] [voice] [Pepper_Cia_2.wav] [0] [0] [10]")
+Cia: I'm sure my employer would be happy to help. I have a few questions before we get started.
+=> opening
+
+~ opening
+- Age, please.
+	do add_info(1)
+	do run("[sound] [play] [voice] [PepperOpeningQ1.wav] [0] [0] [2.2]")
+	Pepper: Hehe, you know that's impolite to ask a lady.
+	do run("[sound] [play] [voice] [Pepper_Cia_3.wav] [0] [0] [6.5]")
+	Cia: Miss Pepper, both of us have some work to do before we live up to that title.
+	do run("[sound] [play] [voice] [PepperOpeningQ2.wav] [0] [0] [3.7]")
+	Pepper: Yeah, yeah. I was born in '07, so I'm twenty now.
+	do run("[sound] [play] [voice] [Pepper_Cia_4.wav] [0] [0] [7.5]")
+	Cia: [i]Interesting. Very young to be showing up the King Tut excavation, or to be on expeditions in the first place.[/i]
+	=> probing
+- Occupation?
+	do add_info(1)
+	do run("[sound] [play] [voice] [PepperOpeningQ3.wav] [0] [0] [2.5]")
+	Pepper: Student of archaeology at the University of Pennsylvania! Soon to be adventurer!
+	do run("[sound] [play] [voice] [Pepper_Cia_5.wav] [0] [0] [7.25]")
+	Cia: Of course. And clearly not afraid of spiritual consequences.
+	do run("[sound] [play] [voice] [PepperOpeningQ4.wav] [0] [0] [2.3]")
+	Pepper: That's because I'm the bravest.
+	do run("[sound] [play] [voice] [Pepper_Cia_6.wav] [0] [0] [7.5]")
+	Cia: That's a word for it.
+	do run("[sound] [play] [voice] [Pepper_Cia_7.wav] [0] [0] [10]")
+	Cia: [i]Hm, I probably could have guessed that from her previous answer.[/i]
+	=> probing
+- Place of birth?
+	do add_info(2)
+	do run("[sound] [play] [voice] [PepperOpeningQ5.wav] [0] [0] [2.4]")
+	Pepper: Oh, um… Is that really necessary?
+	do run("[sound] [play] [voice] [Pepper_Cia_8.wav] [0] [0] [10]")
+	Cia: It helps the process, yes.
+	do run("[actor] [expression] [pepper_wilde_serious.png] [center]")
+	do run("[sound] [play] [voice] [PepperOpeningQ6.wav] [0] [0] [4.4]")
+	Pepper: It's Plainwell, Michigan…
+	do run("[sound] [play] [voice] [PepperOpeningQ6-2.wav] [0] [0] [3.2]")
+	Pepper: Promise not to tell anyone?
+	do run("[actor] [expression] [pepper_wilde.png] [center]")
+	do run("[sound] [play] [voice] [Pepper_Cia_9.wav] [0] [0] [10]")
+	Cia: Outside my employer, yes.
+	do run("[sound] [play] [voice] [Pepper_Cia_10.wav] [0] [0] [8.75]")
+	Cia: [i]That was an oddly cagey response. I wonder if she's hiding anything else.[/i]
+	=> probing
+
+~ probing
+- Who are you hoping to contact?
+	do add_info(2)
+	do run_many(["[sound] [play] [sfx] [sfx_pepper_excavation_dig_fantasy.wav] [0] [0] [1.5]", "[sound] [play] [voice] [PepperProbingQ1.wav] [0] [0] [2.8]"])
+	Pepper: Oh, anyone important from a long time ago! Preferably someone that knows about primo dig sites.
+	do run("[sound] [play] [voice] [Pepper_Cia_11.wav] [0] [0] [7.75]")
+	Cia: You know, most people have someone in mind before they come here.
+	do run("[sound] [play] [voice] [PepperProbingQ2.wav] [0] [0] [1.4]")
+	Pepper: That's me! Full of surprises!
+	do run("[sound] [play] [voice] [Pepper_Cia_12.wav] [0] [0] [8.25]")
+	Cia: [i]She lacks direction. Someone interested in archaeology should be able to give a name.[/i]
+	=> piercing
+- What's your hometown like?
+	do add_info(4)
+	do run("[sound] [play] [voice] [PepperProbingQ3.wav] [0] [0] [2.8]")
+	Pepper: Well, Plainwell gave me this great opportunity to study in Pennsylvania.
+	do run("[sound] [play] [voice] [PepperProbingQ4.wav] [0] [0] [2.7]")
+	Pepper: Wouldn't be here if it wasn't for them, right?
+	do run("[sound] [play] [voice] [Pepper_Cia_13.wav] [0] [0] [8.25]")
+	Cia: [i]Very insecure about her hometown. That might be my opening.[/i]
+	=> piercing
+- Where exactly did you get that coat?
+	do add_info(1)
+	do run("[sound] [play] [voice] [PepperProbingQ5.wav] [0] [0] [2.1]")
+	Pepper: Oh, this old thing?
+	do run_many(["[sound] [play] [sfx] [sfx_pepper_magazine_flip.wav] [0] [0] [2.5]", "[sound] [play] [voice] [PepperProbingQ6.wav] [0] [0] [3]"])
+	Pepper: I got it off a magazine. Makes me look distinguished, doesn't it?
+	do run("[sound] [play] [voice] [Pepper_Cia_14.wav] [0] [0] [5.75]")
+	Cia: Of course.
+	do run("[sound] [play] [voice] [Pepper_Cia_15.wav] [0] [0] [9.5]")
+	Cia: [i]Sounds like she wants to be trendy, but doesn't know how.[/i]
+	=> piercing
+
+~ piercing
+- Why are you ashamed of your hometown? [if info >= 4 /]
+	do add_info(10)
+	do run_many(["[sound] [volume] [conversation_theme_demo_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_pepper_insecurity_crack.wav] [0] [0] [1.25]", "[delay] [1100] [wait]"])
+	do run("[sound] [play] [voice] [PepperPiercingQ1.wav] [0] [0] [1.7]")
+	Pepper: W-What? Hehe, I'm not…
+	do run("[sound] [play] [voice] [PepperPiercingQ2.wav] [0] [0] [2.2]")
+	Pepper: Um…
+	do run("[actor] [expression] [pepper_wilde_serious.png] [center]")
+	do run_many(["[sound] [volume] [conversation_theme_demo_v1.mp3] [1] [0.4]", "[sound] [play] [voice] [PepperPiercingQ3.wav] [0] [0] [2.9]"])
+	Pepper: I'm more than a Plainwell girl, aren't I?
+	do run("[actor] [expression] [pepper_wilde.png] [center] [wait]")
+	do run("[sound] [play] [voice] [Pepper_Cia_16.wav] [0] [0] [7.75]")
+	Cia: We'll find out.
+	=> END
+- Why come here instead of studying harder? [if info >= 3 /]
+	do add_info(4)
+	do run("[sound] [play] [voice] [PepperPiercingQ4.wav] [0] [0] [3.9]")
+	Pepper: Well, why not come to the source, right?
+	do run("[sound] [play] [voice] [PepperPiercingQ5.wav] [0] [0] [3]")
+	Pepper: Besides, this is better than reading some dusty old books.
+	do run("[sound] [play] [voice] [Pepper_Cia_17.wav] [0] [0] [6.25]")
+	Cia: A bold viewpoint for an academic.
+	=> END
+- What are you running from?
+	do run("[sound] [play] [voice] [PepperPiercingQ6.wav] [0] [0] [2.8]")
+	Pepper: What? I'm not running from anything.
+	do run("[sound] [play] [voice] [PepperPiercingQ7.wav] [0] [0] [1.4]")
+	Pepper: I'm running toward the future!
+	do run("[sound] [play] [voice] [Pepper_Cia_18.wav] [0] [0] [8.5]")
+	Cia: Right.
+	do run("[sound] [play] [voice] [Pepper_Cia_19.wav] [0] [0] [14]")
+	Cia: [i]That might have been projection on my part.[/i]
+	=> END
+- Say nothing.
+	=> END

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://40vuk6m3o68f"
+path="res://.godot/imported/You Take Souls Right.wav-bea1da24ea3a827a93b2c4d980cadabd.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/You Take Souls Right.wav"
+dest_files=["res://.godot/imported/You Take Souls Right.wav-bea1da24ea3a827a93b2c4d980cadabd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

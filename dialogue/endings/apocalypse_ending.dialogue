@@ -1,0 +1,8 @@
+~ start
+do run("[sound] [play] [voice] [Apocalypse_Cia_1.wav] [0] [0] [6.25]")
+Cia: I've killed plenty of people in my time. Some who deserved it, some who didn't.
+do run("[sound] [play] [voice] [Apocalypse_Cia_2.wav] [0] [0] [6.25]")
+Cia: When you're a professional, you keep your head down and do your job. It's never pulled me astray.
+do run("[sound] [play] [voice] [Apocalypse_Cia_3.wav] [0] [0] [5.5]")
+Cia: I just hope when I die, that's the end of it. I'd hate to hear someone's been keeping score.
+=> END

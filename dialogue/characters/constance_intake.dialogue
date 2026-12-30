@@ -1,0 +1,130 @@
+~ start
+do reset_for_client("constance", 3)
+do run("[sound] [play] [voice] [1_Santa Maria.wav] [0] [0] [1.75]")
+Constance: Santa Maria, what have I gotten myself into…
+do run_many(["[sound] [play] [sfx] [sfx_constance_curse_presence.wav] [0] [0] [0.8]", "[sound] [play] [voice] [2_You are familiar with curses.wav] [0] [0] [2]"])
+Constance: You are familiar with curses, I trust?
+do run("[sound] [play] [voice] [Constance_Cia_1.wav] [0] [0] [7.75]")
+Cia: Intimately.
+do run("[sound] [stop] [sfx_constance_curse_presence.wav] [0.8]")
+do run("[sound] [play] [voice] [3_Good, my name is constance.wav] [0] [0] [1.5]")
+Constance: Good. My name is Constance, perhaps you can help me.
+do run("[sound] [play] [voice] [Constance_Cia_2.wav] [0] [0] [12.5]")
+Cia: Perhaps. I'll need you to answer a few questions first.
+do run("[sound] [play] [voice] [4_Of course of course.wav] [0] [0] [2.25]")
+Constance: Of course. Of course.
+=> opening
+
+~ opening
+- What is your date of birth?
+	do add_info(1)
+	do run("[sound] [play] [voice] [1_Easter Sunday.wav] [0] [0] [2.75]")
+	Constance: Easter Sunday of 1891. I was a miracle.
+	do run("[sound] [play] [voice] [Constance_Cia_3.wav] [0] [0] [11]")
+	Cia: Noted.
+	=> after_opening
+- Your occupation?
+	do add_info(1)
+	do run("[sound] [play] [voice] [2_i give faith and hope.wav] [0] [0] [3.5]")
+	Constance: I give faith and hope to the dispossessed of Chaves.
+	do run("[sound] [play] [voice] [Constance_Cia_4.wav] [0] [0] [12.5]")
+	Cia: Missionary then?
+	do run("[sound] [play] [voice] [3_YES ALL MY LIFE.wav] [0] [0] [2.75]")
+	Constance: Yes, all my life.
+	=> after_opening
+- Your place of birth?
+	do add_info(1)
+	do run("[sound] [play] [voice] [4_San bruno madam.wav] [0] [0] [2.25]")
+	Constance: San Bruno, madam.
+	do run("[sound] [play] [voice] [Constance_Cia_5.wav] [0] [0] [11]")
+	Cia: Ever take a trip to the states?
+	do run("[sound] [play] [voice] [5_Yes, once to new orleans.wav] [0] [0] [3.25]")
+	Constance: Yes, once to New Orleans. It was all quite too much for me.
+	do run("[sound] [play] [voice] [Constance_Cia_6.wav] [0] [0] [9.5]")
+	Cia: Not surprising. New Orleans is a lot for anyone.
+	=> after_opening
+
+~ after_opening
+do run("[sound] [play] [voice] [Constance_Cia_7.wav] [0] [0] [9.75]")
+Cia: [i]What the hell is a nun doing in a place like this?[/i]
+=> probing
+
+~ probing
+- You asked if I knew about curses?
+	do add_info(4)
+	do run("[sound] [play] [voice] [1_Yes you do.wav] [0] [0] [3.5]")
+	Constance: Yes? You do?
+	do run("[sound] [play] [voice] [Constance_Cia_8.wav] [0] [0] [13.5]")
+	Cia: Are you asking for you or someone else?
+	do run("[sound] [play] [voice] [2_For myself I was hoping.wav] [0] [0] [3]")
+	Constance: For myself. I fear something terrible has gotten ahold of me, and I'm not powerful enough to stop it. I was hoping you were the lord's answer to my prayers.
+	do run("[sound] [play] [voice] [Constance_Cia_9.wav] [0] [0] [6]")
+	Cia: I'd be surprised.
+	do run("[sound] [play] [voice] [3_then you discount yourself.wav] [0] [0] [2.75]")
+	Constance: Then you discount yourself.
+	=> piercing
+- Tell me about your mission work.
+	do add_info(2)
+	do run("[sound] [play] [voice] [4_it is deeply fulfilling.wav] [0] [0] [2.25]")
+	Constance: It is deeply fulfilling, but spiritually dangerous.
+	do run("[sound] [play] [voice] [Constance_Cia_10.wav] [0] [0] [9.25]")
+	Cia: But not physically.
+	do run("[sound] [play] [voice] [5_Not often but occasionally there are accidents.wav] [0] [0] [3.25]")
+	Constance: Not often. But occasionally there are accidents.
+	=> piercing
+- What're you doing messing with spirit magic?
+	do add_info(4)
+	do run("[sound] [play] [voice] [6_i prayed and this place appeared.wav] [0] [0] [2.75]")
+	Constance: I prayed and this place appeared. I needed advice, and it seems you may hold the answer.
+	do run("[sound] [play] [voice] [Constance_Cia_11.wav] [0] [0] [8]")
+	Cia: What were you praying for advice about?
+	do run("[sound] [play] [voice] [7_a terrible curse that afflicts me.wav] [0] [0] [2.75]")
+	Constance: A terrible curse that afflicts me. I fear it is more than I can bear on my own.
+	=> piercing
+
+~ piercing
+- This curse. Do you know how you got it? [if info >= 6 /]
+	do add_info(10)
+	do run("[sound] [play] [voice] [1_I have my suspicions.wav] [0] [0] [3.25]")
+	Constance: I have my suspicions…
+	do run("[sound] [play] [voice] [Constance_Cia_12.wav] [0] [0] [9.5]")
+	Cia: I need to know before I pass this along to my employer.
+	do run_many(["[sound] [play] [sfx] [sfx_cliff_gravel_step.wav] [0] [0] [2.75]", "[sound] [play] [voice] [2_There was an accident one day.wav] [0] [0] [3]"])
+	Constance: There was an accident on the cliffside one day, and I… I fear the spirit blamed me.
+	do run("[sound] [play] [voice] [Constance_Cia_13.wav] [0] [0] [7.5]")
+	Cia: That sounds quite troubling. I can see why you came here.
+	do run("[actor] [expression] [constance_peterson_smile.png] [center]")
+	do run("[sound] [play] [voice] [3_I am glad you understand.wav] [0] [0] [4.75]")
+	Constance: I'm glad you understand. Perhaps you can fix this?
+	do run("[actor] [expression] [constance_peterson.png] [center] [wait]")
+	do run("[sound] [play] [voice] [Constance_Cia_14.wav] [0] [0] [12]")
+	Cia: [i]I've killed plenty of people and never been cursed. Mine weren't accidents, either.[/i]
+	=> END
+- Do you know anyone who would want to hurt you? [if info >= 4 /]
+	do add_info(4)
+	do run("[sound] [play] [voice] [4_not living no.wav] [0] [0] [3]")
+	Constance: Not living, no…
+	do run("[sound] [play] [voice] [Constance_Cia_15.wav] [0] [0] [8.25]")
+	Cia: Dead, then.
+	do run_many(["[sound] [play] [sfx] [sfx_cliff_gravel_step.wav] [0] [0] [2.75]", "[sound] [play] [voice] [5_There was an accident.wav] [0] [0] [2.75]"])
+	Constance: There was an accident on the cliffside… I may have been blamed.
+	do run("[sound] [play] [voice] [Constance_Cia_16.wav] [0] [0] [9]")
+	Cia: You think the spirit cursed you.
+	do run("[sound] [play] [voice] [6_IT HAS.wav] [0] [0] [2]")
+	Constance: It has! I swear it, things haven't been the same since that day.
+	do run("[sound] [play] [voice] [7_PLEASE you must be the divine intervention.wav] [0] [0] [2]")
+	Constance: Please, you are my last hope for redemption. You must be the divine intervention I prayed for.
+	do run("[sound] [play] [voice] [Constance_Cia_17.wav] [0] [0] [8.75]")
+	Cia: [i]I've killed plenty of people and never been cursed. Mine weren't accidents, either.[/i]
+	=> END
+- Do you know how much danger you're putting yourself in coming here?
+	do add_info(4)
+	do run("[sound] [play] [voice] [8_I am aware of the risk.wav] [0] [0] [2.25]")
+	Constance: I'm aware of the risk, there is no need to lecture me.
+	do run("[sound] [play] [voice] [9_I cannot abandon my mission.wav] [0] [0] [2.5]")
+	Constance: I cannot abandon my mission, yet you are my only supplier of spiritual weaponry.
+	do run("[sound] [play] [voice] [10_I cannot fight this curse alone.wav] [0] [0] [2.5]")
+	Constance: I cannot fight this curse alone.
+	=> END
+- Say nothing.
+	=> END

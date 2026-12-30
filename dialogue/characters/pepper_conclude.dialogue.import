@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d3o27t6pmpygb"
+path="res://.godot/imported/pepper_conclude.dialogue-9845252632785f6cea852c59856ea526.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/pepper_conclude.dialogue"
+dest_files=["res://.godot/imported/pepper_conclude.dialogue-9845252632785f6cea852c59856ea526.tres"]
+
+[params]
+
+defaults=true

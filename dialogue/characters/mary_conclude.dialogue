@@ -1,0 +1,68 @@
+~ start
+do run("[sound] [play] [voice] [What_d She Say.wav] [0] [0] [10.5]")
+Mary: What'd she say?
+do run("[sound] [play] [voice] [Mary_Cia_conclude_1.wav] [0] [0] [8.25]")
+Cia: We'll get to that.
+=> endings
+
+~ endings
+- Your mother has been reached. Head on in, and you'll be able to talk to her.
+	do mark_left()
+	do run("[sound] [play] [voice] [Nope I Figured You Out.wav] [0] [0] [8.25]")
+	Mary: Nope, I figured you out. I'm not going. I'm trading a soul, and my mom's coming with me.
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_2.wav] [0] [0] [7.75]")
+	Cia: If you're trading your soul, you'll need to go into the tent.
+	do run("[sound] [play] [voice] [I Only Said I_d Give Up A Soul.wav] [0] [0] [7.25]")
+	Mary: I only said I'd give up a soul. Didn't have to be mine.
+	do run("[actor] [expression] [mary_may_pount.png] [center] [wait]")
+	do run("[sound] [play] [voice] [How Dumb Do You Think I Am.wav] [0] [0] [9]")
+	Mary: How dumb do you think I am?
+	do run_many(["[sound] [volume] [nf_dark_conversation_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_soul_contract_seal.wav] [0] [0] [2.0]", "[sound] [play] [voice] [While You Were Talking.wav] [0] [0] [8.25]"])
+	Mary: While you were talking, I found how to get her back. She's coming with, and I made it your fault.
+	do run_many(["[sound] [volume] [nf_dark_conversation_v1.mp3] [1] [0.4]", "[sound] [play] [voice] [Mary_Cia_conclude_3.wav] [0] [0] [5.5]"])
+	Cia: What on Earth are you talking about?
+	do run("[sound] [play] [voice] [You Can Trade People For People.wav] [0] [0] [6.25]")
+	Mary: You can trade people for people. Now it's your problem!
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_4.wav] [0] [0] [6.75]")
+	Cia: What? You can't do that!
+	do run("[sound] [play] [voice] [Too Bad, Byeeee.wav] [0] [0] [6.75]")
+	Mary: Too bad! Bye!
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [mary_may.png] [wait]"])
+	: [i]Mary leaves.[/i]
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_5.wav] [0] [0] [5.25]")
+	Cia: You can't just do that, you little gremlin!
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_6.wav] [0] [0] [2.7]")
+	Cia: You'd better hope I don't make it out of here!
+	=> END
+- I know you think your mom is gone forever, but it's not as bad as you think. Come inside and you can be with her again. [if info >= 10 /]
+	do mark_joined()
+	do run("[actor] [expression] [mary_may_pount.png] [center]")
+	do run("[sound] [play] [voice] [Fineee.wav] [0] [0] [13.5]")
+	Mary: Fine.
+	do run("[sound] [play] [voice] [Momma Said No Deals With Devil.wav] [0] [0] [10]")
+	Mary: Momma said not to make deals with the devil, but she's not around any more.
+	do run("[actor] [expression] [mary_may.png] [center] [wait]")
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_7.wav] [0] [0] [4.9]")
+	Cia: Trust me, the devil is far from the only game in town.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [mary_may.png] [wait]"])
+	: [i]Mary enters the tent.[/i]
+	=> END
+- Look, the only way to escape the circus is to take someone else in. I'm already damned, so... It'll be on me. [if info >= 10 /]
+	do mark_left()
+	do run("[sound] [play] [voice] [That_s Super Nice Of You.wav] [0] [0] [8.75]")
+	Mary: That's super nice of you!
+	do run("[sound] [play] [voice] [I Already Stole My Mom Back.wav] [0] [0] [7.25]")
+	Mary: I already stole my mom back, but-
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_8.wav] [0] [0] [4.7]")
+	Cia: Wait, what do you mean "stole her back"?
+	do run("[sound] [play] [voice] [While You Were Talking I Figured It Out (Oil Sellers).wav] [0] [0] [7.25]")
+	Mary: While you were talking I figured it out. There's a bunch of contracts like the oil sellers made.
+	do run("[sound] [play] [voice] [You_re Really Nice To Trade For My Mom.wav] [0] [0] [9.75]")
+	Mary: You're really nice to try trading my mom back though. I'll try to help you get out too.
+	do run("[sound] [play] [voice] [Mary_Cia_conclude_9.wav] [0] [0] [2.6]")
+	Cia: That's not a thing you can do.
+	do run("[sound] [play] [voice] [If You Say So...wav] [0] [0] [7.25]")
+	Mary: If you say so! Bye!
+	do run_many(["[sound] [play] [sfx] [sfx_mary_left_relief.wav] [0] [0] [8.25]", "[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[actor] [fade_out] [mary_may.png] [wait]"])
+	: [i]Mary leaves.[/i]
+	=> END

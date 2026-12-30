@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c3rhnmejv7yvf"
+path="res://.godot/imported/2_You are familiar with curses.wav-7d1d8313b16b2253d75d1f90d1ad95fd.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/introduction/2_You are familiar with curses.wav"
+dest_files=["res://.godot/imported/2_You are familiar with curses.wav-7d1d8313b16b2253d75d1f90d1ad95fd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/save/save_indicator_handler.gd" id="1_handler"]
+[ext_resource type="Texture2D" uid="uid://c7ewknr6amvxc" path="res://assets/ui/save_icon.png" id="2_icon"]
+
+[node name="SaveIndicatorHandler" type="CanvasLayer"]
+layer = 105
+script = ExtResource("1_handler")
+
+[node name="Icon" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("2_icon")
+expand_mode = 1
+stretch_mode = 5
+pivot_offset = Vector2(28, 28)

@@ -1,0 +1,46 @@
+class_name SfxStoryAssetMap
+extends RefCounted
+## Story / ambient SFX paths. Keys are AssetLibrary filenames.
+
+
+static func path_map() -> Dictionary:
+	return {
+		&"amb_title_void_hum.wav": "res://assets/sfx/story/amb_title_void_hum.wav",
+		&"amb_line_night_wind.wav": "res://assets/sfx/story/amb_line_night_wind.wav",
+		&"amb_line_carnival_far_early_dawn.wav": "res://assets/sfx/story/amb_line_carnival_far_early_dawn.wav",
+		&"amb_line_carnival_far_early_night.wav": "res://assets/sfx/story/amb_line_carnival_far_early_night.wav",
+		&"amb_tent_canvas_breathe_1.wav": "res://assets/sfx/story/amb_tent_canvas_breathe_1.wav",
+		&"amb_tent_canvas_breathe_2.wav": "res://assets/sfx/story/amb_tent_canvas_breathe_2.wav",
+		&"amb_tent_canvas_breathe_3.wav": "res://assets/sfx/story/amb_tent_canvas_breathe_3.wav",
+		&"amb_tent_wood_settle_1.wav": "res://assets/sfx/story/amb_tent_wood_settle_1.wav",
+		&"amb_tent_wood_settle_2.wav": "res://assets/sfx/story/amb_tent_wood_settle_2.wav",
+		&"amb_tent_wood_settle_3.wav": "res://assets/sfx/story/amb_tent_wood_settle_3.wav",
+		&"sfx_gunshoot.wav": "res://assets/sfx/story/sfx_gunshoot.wav",
+		&"sfx_gun_raise_1911.wav": "res://assets/sfx/story/sfx_gun_raise_1911.wav",
+		&"sfx_gun_holster.wav": "res://assets/sfx/story/sfx_gun_holster.wav",
+		&"sfx_spotlight_hit.wav": "res://assets/sfx/story/sfx_spotlight_hit.wav",
+		&"sfx_tent_flap.wav": "res://assets/sfx/story/sfx_tent_flap.wav",
+		&"sfx_cliff_gravel_step.wav": "res://assets/sfx/story/sfx_cliff_gravel_step.wav",
+		&"sfx_year_card_1927.wav": "res://assets/sfx/story/sfx_year_card_1927.wav",
+		&"sfx_chains_appear.wav": "res://assets/sfx/story/sfx_chains_appear.wav",
+		&"sfx_soul_contract_seal.wav": "res://assets/sfx/story/sfx_soul_contract_seal.wav",
+		&"sfx_line_client_arrive.wav": "res://assets/sfx/story/sfx_line_client_arrive.wav",
+		&"sfx_line_client_leave_footsteps.wav": "res://assets/sfx/story/sfx_line_client_leave_footsteps.wav",
+		&"sfx_client_next_chime.wav": "res://assets/sfx/story/sfx_client_next_chime.wav",
+		&"sfx_outcome_joined.wav": "res://assets/sfx/story/sfx_outcome_joined.wav",
+		&"sfx_outcome_left.wav": "res://assets/sfx/story/sfx_outcome_left.wav",
+		&"sfx_owl_distant_1.wav": "res://assets/sfx/story/sfx_owl_distant_1.wav",
+		&"sfx_owl_distant_2.wav": "res://assets/sfx/story/sfx_owl_distant_2.wav",
+		&"sfx_dog_bark_town_far.wav": "res://assets/sfx/story/sfx_dog_bark_town_far.wav",
+		&"sfx_talking_to_dead.wav": "res://assets/sfx/story/sfx_talking_to_dead.wav",
+		&"sfx_pepper_insecurity_crack.wav": "res://assets/sfx/story/sfx_pepper_insecurity_crack.wav",
+		&"sfx_pepper_magazine_flip.wav": "res://assets/sfx/story/sfx_pepper_magazine_flip.wav",
+		&"sfx_pepper_excavation_dig_fantasy.wav": "res://assets/sfx/story/sfx_pepper_excavation_dig_fantasy.wav",
+		&"sfx_writing_pen.wav": "res://assets/sfx/story/sfx_writing_pen.wav",
+		&"sfx_michael_already_dead_drone.wav": "res://assets/sfx/story/sfx_michael_already_dead_drone.wav",
+		&"sfx_michael_somme_distant.wav": "res://assets/sfx/story/sfx_michael_somme_distant.wav",
+		&"sfx_constance_curse_presence.wav": "res://assets/sfx/story/sfx_constance_curse_presence.wav",
+		&"sfx_houdini_reveal.wav": "res://assets/sfx/story/sfx_houdini_reveal.wav",
+		&"sfx_mary_mom_presence.wav": "res://assets/sfx/story/sfx_mary_mom_presence.wav",
+		&"sfx_mary_left_relief.wav": "res://assets/sfx/story/sfx_mary_left_relief.wav",
+	}

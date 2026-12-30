@@ -1,0 +1,22 @@
+~ start
+do run("[sound] [play] [voice] [Medium(Pepper AhInsecurity).wav] [0] [0] [2.7]")
+Medium: Ah, insecurity! Breathe it in, Cia. This will be an easy one.
+do run("[sound] [play] [voice] [Pepper_Cia_Medium_1.wav] [0] [0] [8.25]")
+Cia: You're always far more confident in success than me.
+do run("[sound] [play] [sfx] [amb_tent_canvas_breathe_2.wav] [0] [0] [0.25]")
+do run("[actor] [expression] [medium_sadface.png] [center]")
+do run("[sound] [play] [voice] [Medium(Pepper YouShareHerDefect).wav] [0] [0] [3.2]")
+Medium: You share her defect. I'm sure you'll get along.
+do run("[actor] [expression] [medium.png] [center]")
+do run("[sound] [play] [sfx] [amb_tent_wood_settle_1.wav] [0] [0] [2.25]")
+: [i]The Medium enters a trance.[/i]
+do run_many(["[balloon] [hide] [wait]", "[sound] [volume] [medium_v1.mp3] [0.3] [0.2]", "[sound] [play] [sfx] [sfx_talking_to_dead.wav] [0] [0] [4.9]", "[delay] [3200] [wait]", "[sound] [volume] [medium_v1.mp3] [1] [0.4]", "[balloon] [show] [wait]"])
+do run("[sound] [play] [voice] [Medium(Pepper Trance).wav] [0] [0] [2.8]")
+Medium: I call upon the power of the dead. Whisper to me the secrets of the grave, so I may entice another.
+do run("[sound] [play] [voice] [Medium(Pepper IFeelTheFinePowder).wav] [0] [0] [3.7]")
+Medium: I feel the fine powder of ancient bone dust upon all this one touches. She seeks knowledge overflowing, so thick it would crack her skull wide open.
+do run("[sound] [play] [voice] [Medium(Pepper PromiseHer).wav] [0] [0] [2.2]")
+Medium: Promise her the find of a lifetime, and she'll bend to your will.
+do run("[sound] [play] [voice] [Pepper_Cia_Medium_2.wav] [0] [0] [7]")
+Cia: As you say.
+=> END

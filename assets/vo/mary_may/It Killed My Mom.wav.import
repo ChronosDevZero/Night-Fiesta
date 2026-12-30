@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bpb11yrcqe3qb"
+path="res://.godot/imported/It Killed My Mom.wav-6301c68a814d3fbe2de848e719470fb0.sample"
+
+[deps]
+
+source_file="res://assets/vo/mary_may/It Killed My Mom.wav"
+dest_files=["res://.godot/imported/It Killed My Mom.wav-6301c68a814d3fbe2de848e719470fb0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

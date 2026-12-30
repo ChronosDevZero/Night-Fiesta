@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dr2a5wsob8cp1"
+path="res://.godot/imported/5_Yes, once to new orleans.wav-317899b74e3da1ce8ccbc175abdbcd94.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/opening_question/5_Yes, once to new orleans.wav"
+dest_files=["res://.godot/imported/5_Yes, once to new orleans.wav-317899b74e3da1ce8ccbc175abdbcd94.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

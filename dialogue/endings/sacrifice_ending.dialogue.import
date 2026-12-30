@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c2v6hevpvki07"
+path="res://.godot/imported/sacrifice_ending.dialogue-3e4b312cfb322535890321e503d31a77.tres"
+
+[deps]
+
+source_file="res://dialogue/endings/sacrifice_ending.dialogue"
+dest_files=["res://.godot/imported/sacrifice_ending.dialogue-3e4b312cfb322535890321e503d31a77.tres"]
+
+[params]
+
+defaults=true

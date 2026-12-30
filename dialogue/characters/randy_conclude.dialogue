@@ -1,0 +1,38 @@
+~ start
+do sync_randy_speaker()
+do run_many(["[sound] [play] [sfx] [sfx_gun_holster.wav] [0] [0] [0.5]", "[sound] [play] [voice] [Line 27.wav] [0] [0] [3.25]"])
+{{ client_speaker }}: Promise you won't shoot me on the way out?
+do run("[sound] [play] [voice] [Randy_Cia_conclude_1.wav] [0] [0] [9.25]")
+Cia: I'm not the one you need to worry about.
+=> endings
+
+~ endings
+- You're right, we're a rum running front. But there's not an investigator in town who'll do anything about it. [if info >= 12 /]
+	do mark_left()
+	do run("[sound] [play] [voice] [Line 28.wav] [0] [0] [4]")
+	{{ client_speaker }}: Disappointing, but not surprising. I only wish you'd find a more respectable front.
+	do run("[sound] [play] [voice] [Line 29.wav] [0] [0] [3.25]")
+	{{ client_speaker }}: Trading in spirits is one thing, but convincing folks you can talk to them?
+	do run("[actor] [expression] [randy_sommers_smile.png] [center] [wait]")
+	do run("[sound] [play] [voice] [Line 30.wav] [0] [0] [3]")
+	{{ client_speaker }}: Have a nice day, madam.
+	do run("[sound] [play] [voice] [Randy_Cia_conclude_2.wav] [0] [0] [6.25]")
+	Cia: Likewise.
+	do run_many(["[sound] [play] [sfx] [sfx_line_client_leave_footsteps.wav] [0] [0] [35.0]", "[sound] [play] [sfx] [sfx_outcome_left.wav] [0] [0] [2.75]", "[actor] [fade_out] [randy_sommers.png] [wait]"])
+	: [i]{{ client_speaker }} leaves.[/i]
+	=> END
+- My employer accepts your challenge. Head on in. [if info >= 12 /]
+	do mark_joined()
+	do run("[actor] [expression] [randy_sommers_smile.png] [center] [wait]")
+	do run("[sound] [play] [voice] [Line 31.wav] [0] [0] [3.5]")
+	{{ client_speaker }}: I'm so glad.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [2.0]", "[actor] [fade_out] [randy_sommers.png] [wait]"])
+	: [i]{{ client_speaker }} heads inside the tent.[/i]
+	=> END
+- Whatever your business, it's none of mine. Head on in.
+	do mark_joined()
+	do run("[sound] [play] [voice] [Line 32.wav] [0] [0] [4.25]")
+	{{ client_speaker }}: I'm sure I haven't the faintest idea what you mean.
+	do run_many(["[sound] [play] [sfx] [sfx_tent_flap.wav] [0] [0] [0.75]", "[sound] [play] [sfx] [sfx_outcome_joined.wav] [0] [0] [1.5]", "[actor] [fade_out] [randy_sommers.png] [wait]"])
+	: [i]{{ client_speaker }} heads inside the tent.[/i]
+	=> END

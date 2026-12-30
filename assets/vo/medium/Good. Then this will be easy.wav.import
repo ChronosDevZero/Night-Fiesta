@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://u1l8gj640jxi"
+path="res://.godot/imported/Good. Then this will be easy.wav-9722a3b4b79187032d2e571b3d889829.sample"
+
+[deps]
+
+source_file="res://assets/vo/medium/Good. Then this will be easy.wav"
+dest_files=["res://.godot/imported/Good. Then this will be easy.wav-9722a3b4b79187032d2e571b3d889829.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

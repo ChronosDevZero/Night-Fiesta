@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://c3ejp8ey8a280"]
+
+[ext_resource type="Script" uid="uid://dtmsgwihwkmbv" path="res://scenes/main_menu/main_menu_handler.gd" id="1_handler"]
+[ext_resource type="PackedScene" path="res://scenes/settings/settings_handler.tscn" id="2_settings"]
+[ext_resource type="PackedScene" uid="uid://3qfo6i2pla57" path="res://scenes/sound/sound_handler.tscn" id="3_sound"]
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu_endings_gallery.gd" id="4_gallery"]
+
+[sub_resource type="FontVariation" id="FontVariation_chunky"]
+variation_embolden = 1.15
+spacing_glyph = 2
+spacing_top = -4
+spacing_bottom = -4
+
+[node name="MainMenuHandler" type="Node" unique_id=451537938]
+script = ExtResource("1_handler")
+
+[node name="SoundHandler" parent="." unique_id=1073809438 instance=ExtResource("3_sound")]
+
+[node name="Root" type="CanvasLayer" parent="." unique_id=193527543]
+unique_name_in_owner = true
+layer = 10
+
+[node name="Background" type="TextureRect" parent="Root" unique_id=1939890221]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainPanel" type="VBoxContainer" parent="Root" unique_id=1434959791]
+unique_name_in_owner = true
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 206.0
+offset_top = -300.0
+offset_right = 780.0
+offset_bottom = 300.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="OptContinue" type="Label" parent="Root/MainPanel" unique_id=710588014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Continue"
+vertical_alignment = 1
+
+[node name="OptNewGame" type="Label" parent="Root/MainPanel" unique_id=152079100]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "New Game"
+vertical_alignment = 1
+
+[node name="OptSettings" type="Label" parent="Root/MainPanel" unique_id=964064625]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Settings"
+vertical_alignment = 1
+
+[node name="OptCredits" type="Label" parent="Root/MainPanel" unique_id=1245831962]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Credits"
+vertical_alignment = 1
+
+[node name="OptDiscord" type="Label" parent="Root/MainPanel" unique_id=1418572230]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Discord"
+vertical_alignment = 1
+
+[node name="OptQuit" type="Label" parent="Root/MainPanel" unique_id=256117639]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Quit"
+vertical_alignment = 1
+
+[node name="ConfirmPanel" type="VBoxContainer" parent="Root" unique_id=2003196056]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 206.0
+offset_top = -160.0
+offset_right = 780.0
+offset_bottom = 160.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ConfirmPrompt" type="Label" parent="Root/ConfirmPanel" unique_id=432563409]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 5
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 50
+text = "Quit Night Fiesta?"
+
+[node name="ConfirmRow" type="HBoxContainer" parent="Root/ConfirmPanel" unique_id=1397237909]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="OptNo" type="Label" parent="Root/ConfirmPanel/ConfirmRow" unique_id=991216308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "No"
+vertical_alignment = 1
+
+[node name="OptYes" type="Label" parent="Root/ConfirmPanel/ConfirmRow" unique_id=2010336648]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 72)
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.92, 1, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.32, 0.28, 0.8)
+theme_override_colors/font_outline_color = Color(0.28, 0.62, 0.78, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_chunky")
+theme_override_font_sizes/font_size = 65
+text = "Yes"
+vertical_alignment = 1
+
+[node name="EndingsGallery" type="Control" parent="Root" unique_id=1882441101]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -280.0
+offset_right = -60.0
+offset_bottom = 280.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_gallery")
+
+[node name="EndingsStack" type="VBoxContainer" parent="Root/EndingsGallery" unique_id=1882441102]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="SettingsHandler" parent="Root" unique_id=1904458373 instance=ExtResource("2_settings")]
+unique_name_in_owner = true

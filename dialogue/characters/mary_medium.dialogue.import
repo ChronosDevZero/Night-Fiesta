@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://6eqlsqrlxtdk"
+path="res://.godot/imported/mary_medium.dialogue-2dc5b39ccbafad89897fbf2775d74ce1.tres"
+
+[deps]
+
+source_file="res://dialogue/characters/mary_medium.dialogue"
+dest_files=["res://.godot/imported/mary_medium.dialogue-2dc5b39ccbafad89897fbf2775d74ce1.tres"]
+
+[params]
+
+defaults=true

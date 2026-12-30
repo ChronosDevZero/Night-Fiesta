@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dn4qmfyim6o00"
+path="res://.godot/imported/2_For myself I was hoping.wav-0bf1a864c9087f8743839501e031239f.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/probing_question/2_For myself I was hoping.wav"
+dest_files=["res://.godot/imported/2_For myself I was hoping.wav-0bf1a864c9087f8743839501e031239f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

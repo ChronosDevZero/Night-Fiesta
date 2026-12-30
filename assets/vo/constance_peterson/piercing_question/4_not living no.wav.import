@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cwv0yo5huprik"
+path="res://.godot/imported/4_not living no.wav-e499fcd8bb4a62e416e4128b4ed5e4e1.sample"
+
+[deps]
+
+source_file="res://assets/vo/constance_peterson/piercing_question/4_not living no.wav"
+dest_files=["res://.godot/imported/4_not living no.wav-e499fcd8bb4a62e416e4128b4ed5e4e1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
